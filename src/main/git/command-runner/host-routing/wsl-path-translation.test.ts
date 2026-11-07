@@ -1,7 +1,7 @@
 import { expect, it, onTestFinished } from 'vitest'
 import { composeWorktreeId } from '../../../../shared/worktree/id'
 import { translateWorktreePath } from '../../worktrees/catalog/worktree-path-comparison'
-import { translateWslOutputPath } from './wsl-path-translation'
+import { translateWslOutputPath, translateWslOutputPaths } from './wsl-path-translation'
 
 // Windows Git lists `C:/…`; WSL Git's `/mnt/c/…` must translate to the same spelling (#57602).
 it('translates a WSL drive path to the forward-slash spelling Windows Git lists', () => {
@@ -31,4 +31,22 @@ it('spells the main checkout as Windows Git does under WSL Git', () => {
     'C:/Users/dev/repo'
   )
   expect(translateWorktreePath('C:/Users/dev/repo', repoPath, {})).toBe('C:/Users/dev/repo')
+})
+
+// Fork: a repo inside the distro keeps its /mnt/<drive> worktrees on the distro UNC path.
+it('keeps drvfs worktrees of a repo inside the distro on the distro UNC path', () => {
+  const realPlatform = process.platform
+  Object.defineProperty(process, 'platform', { configurable: true, value: 'win32' })
+  onTestFinished(() => {
+    Object.defineProperty(process, 'platform', { configurable: true, value: realPlatform })
+  })
+  expect(
+    translateWslOutputPaths(
+      'worktree /home/me/repo\nworktree /mnt/c/Projects/repo-content\n',
+      '\\\\wsl.localhost\\Ubuntu\\home\\me\\repo'
+    )
+  ).toBe(
+    'worktree \\\\wsl.localhost\\Ubuntu\\home\\me\\repo\n' +
+      'worktree \\\\wsl.localhost\\Ubuntu\\mnt\\c\\Projects\\repo-content\n'
+  )
 })
