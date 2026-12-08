@@ -3,6 +3,7 @@ import {
   downloadRemoteTerminalFile,
   downloadRemoteTerminalFolder
 } from './terminal-remote-file-download-open'
+import { openInOsViewer } from './terminal-os-viewer-file-open'
 import { isMissingRuntimePathError } from '@/runtime/files/metadata/runtime-file-metadata-client'
 import { useAppStore } from '@/store/index'
 import {
@@ -266,6 +267,11 @@ export function openDetectedFilePath(
 
     if (deps.openInSourceGroupSurface === 'browser') {
       refuseExplicitNonEditorRoute()
+      return
+    }
+
+    // A plain click on a binary the editor cannot display opens it in the app the OS registers.
+    if (await openInOsViewer(deps, fileContext, mappedFilePath, hostGrant, isCurrentRequest)) {
       return
     }
 
