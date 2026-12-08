@@ -28,6 +28,7 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { shouldIgnoreTerminalMenuPointerDownOutside } from './terminal-context-menu-dismiss'
 import type { TerminalQuickCommand } from '../../../../../shared/terminal/quick-commands/terminal-quick-command-types'
+import { TerminalSelectionAskMenuItem } from '../selection-ask/TerminalSelectionAskMenuItem'
 import type { ExecutionHostId } from '../../../../../shared/execution-host/execution-host'
 import {
   formatOptionalPrimaryShortcutLabel,
@@ -149,6 +150,7 @@ export default function TerminalContextMenu(props: TerminalContextMenuProps): Re
           outsideDismissAtRef.current = Date.now()
         }}
       >
+        <TerminalSelectionAskMenuItem onOpenChange={onOpenChange} keybindings={props.keybindings} />
         <TerminalContextMenuItems {...props} />
       </DropdownMenuContent>
     </DropdownMenu>
