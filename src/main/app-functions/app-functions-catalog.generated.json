@@ -113,7 +113,7 @@
       }
     },
     "aiVault:cancelListSessions": {
-      "source": "src/main/ipc/ai-vault/ai-vault.ts:265",
+      "source": "src/main/ipc/ai-vault/ai-vault.ts:271",
       "params": [
         {
           "name": "args",
@@ -124,7 +124,7 @@
       ],
       "preload": {
         "api": "window.api.aiVault.cancelListSessions",
-        "source": "src/preload/api/ai-vault/ai-vault-bridge.ts:58",
+        "source": "src/preload/api/ai-vault/ai-vault-bridge.ts:60",
         "params": [
           {
             "name": "args",
@@ -137,17 +137,17 @@
       }
     },
     "aiVault:clearSearchIndex": {
-      "source": "src/main/ipc/ai-vault/ai-vault-search.ts:83",
+      "source": "src/main/ipc/ai-vault/ai-vault-search.ts:82",
       "params": [],
       "preload": {
         "api": "window.api.aiVault.clearSearchIndex",
-        "source": "src/preload/api/ai-vault/ai-vault-bridge.ts:53",
+        "source": "src/preload/api/ai-vault/ai-vault-bridge.ts:55",
         "params": [],
         "returns": "Promise<void>"
       }
     },
     "aiVault:deleteSession": {
-      "source": "src/main/ipc/ai-vault/ai-vault-delete.ts:40",
+      "source": "src/main/ipc/ai-vault/ai-vault-delete.ts:42",
       "params": [
         {
           "name": "args",
@@ -158,7 +158,7 @@
       ],
       "preload": {
         "api": "window.api.aiVault.deleteSession",
-        "source": "src/preload/api/ai-vault/ai-vault-bridge.ts:68",
+        "source": "src/preload/api/ai-vault/ai-vault-bridge.ts:70",
         "params": [
           {
             "name": "args",
@@ -171,7 +171,7 @@
       }
     },
     "aiVault:getFirstUserPrompt": {
-      "source": "src/main/ipc/ai-vault/ai-vault.ts:279",
+      "source": "src/main/ipc/ai-vault/ai-vault.ts:285",
       "params": [
         {
           "name": "args",
@@ -182,7 +182,7 @@
       ],
       "preload": {
         "api": "window.api.aiVault.getFirstUserPrompt",
-        "source": "src/preload/api/ai-vault/ai-vault-bridge.ts:66",
+        "source": "src/preload/api/ai-vault/ai-vault-bridge.ts:68",
         "params": [
           {
             "name": "args",
@@ -195,7 +195,7 @@
       }
     },
     "aiVault:getScanProgress": {
-      "source": "src/main/ipc/ai-vault/ai-vault-scan-progress-broadcast.ts:12",
+      "source": "src/main/ipc/ai-vault/ai-vault-scan-progress-broadcast.ts:21",
       "params": [
         {
           "name": "scanKey",
@@ -206,7 +206,7 @@
       ],
       "preload": {
         "api": "window.api.aiVault.getScanProgress",
-        "source": "src/preload/api/ai-vault/ai-vault-bridge.ts:75",
+        "source": "src/preload/api/ai-vault/ai-vault-bridge.ts:77",
         "params": [
           {
             "name": "scanKey",
@@ -219,7 +219,7 @@
       }
     },
     "aiVault:listSessions": {
-      "source": "src/main/ipc/ai-vault/ai-vault.ts:240",
+      "source": "src/main/ipc/ai-vault/ai-vault.ts:246",
       "params": [
         {
           "name": "args",
@@ -230,7 +230,7 @@
       ],
       "preload": {
         "api": "window.api.aiVault.listSessions",
-        "source": "src/preload/api/ai-vault/ai-vault-bridge.ts:54",
+        "source": "src/preload/api/ai-vault/ai-vault-bridge.ts:56",
         "params": [
           {
             "name": "args",
@@ -243,7 +243,7 @@
       }
     },
     "aiVault:listSubagentSessions": {
-      "source": "src/main/ipc/ai-vault/ai-vault.ts:274",
+      "source": "src/main/ipc/ai-vault/ai-vault.ts:280",
       "params": [
         {
           "name": "args",
@@ -254,7 +254,7 @@
       ],
       "preload": {
         "api": "window.api.aiVault.listSubagentSessions",
-        "source": "src/preload/api/ai-vault/ai-vault-bridge.ts:64",
+        "source": "src/preload/api/ai-vault/ai-vault-bridge.ts:66",
         "params": [
           {
             "name": "args",
@@ -278,7 +278,7 @@
       ],
       "preload": {
         "api": "window.api.aiVault.prepareSessionHandoff",
-        "source": "src/preload/api/ai-vault/ai-vault-bridge.ts:62",
+        "source": "src/preload/api/ai-vault/ai-vault-bridge.ts:64",
         "params": [
           {
             "name": "args",
@@ -302,7 +302,7 @@
       ],
       "preload": {
         "api": "window.api.aiVault.prepareSessionResume",
-        "source": "src/preload/api/ai-vault/ai-vault-bridge.ts:60",
+        "source": "src/preload/api/ai-vault/ai-vault-bridge.ts:62",
         "params": [
           {
             "name": "args",
@@ -315,7 +315,7 @@
       }
     },
     "aiVault:resolveSessionTitles": {
-      "source": "src/main/ipc/ai-vault/ai-vault.ts:260",
+      "source": "src/main/ipc/ai-vault/ai-vault.ts:266",
       "params": [
         {
           "name": "args",
@@ -326,7 +326,7 @@
       ],
       "preload": {
         "api": "window.api.aiVault.resolveSessionTitles",
-        "source": "src/preload/api/ai-vault/ai-vault-bridge.ts:56",
+        "source": "src/preload/api/ai-vault/ai-vault-bridge.ts:58",
         "params": [
           {
             "name": "args",
@@ -339,7 +339,7 @@
       }
     },
     "aiVault:searchSessions": {
-      "source": "src/main/ipc/ai-vault/ai-vault-search.ts:67",
+      "source": "src/main/ipc/ai-vault/ai-vault-search.ts:66",
       "params": [
         {
           "name": "raw",
@@ -356,7 +356,7 @@
       ],
       "preload": {
         "api": null,
-        "source": "src/preload/api/ai-vault/ai-vault-bridge.ts:37",
+        "source": "src/preload/api/ai-vault/ai-vault-bridge.ts:39",
         "params": [
           {
             "name": "method",
@@ -375,7 +375,7 @@
       }
     },
     "aiVault:searchStatus": {
-      "source": "src/main/ipc/ai-vault/ai-vault-search.ts:75",
+      "source": "src/main/ipc/ai-vault/ai-vault-search.ts:74",
       "params": [
         {
           "name": "rawScope",
@@ -386,7 +386,7 @@
       ],
       "preload": {
         "api": null,
-        "source": "src/preload/api/ai-vault/ai-vault-bridge.ts:38",
+        "source": "src/preload/api/ai-vault/ai-vault-bridge.ts:40",
         "params": [
           {
             "name": "method",
@@ -405,7 +405,7 @@
       }
     },
     "aiVault:setSearchEnabled": {
-      "source": "src/main/ipc/ai-vault/ai-vault-search.ts:79",
+      "source": "src/main/ipc/ai-vault/ai-vault-search.ts:78",
       "params": [
         {
           "name": "rawScope",
@@ -422,7 +422,7 @@
       ],
       "preload": {
         "api": "window.api.aiVault.setSearchEnabled",
-        "source": "src/preload/api/ai-vault/ai-vault-bridge.ts:52",
+        "source": "src/preload/api/ai-vault/ai-vault-bridge.ts:54",
         "params": [
           {
             "name": "executionHostId",
@@ -455,7 +455,7 @@
       "params": [],
       "preload": {
         "api": "window.api.app.awaitFirstWindowStartupServices",
-        "source": "src/preload/api/app-bridge.ts:72",
+        "source": "src/preload/api/app-bridge.ts:80",
         "params": [],
         "returns": "Promise<void>"
       }
@@ -465,13 +465,13 @@
       "params": [],
       "preload": {
         "api": "window.api.app.awaitGitEnvironmentStartupBarrier",
-        "source": "src/preload/api/app-bridge.ts:74",
+        "source": "src/preload/api/app-bridge.ts:82",
         "params": [],
         "returns": "Promise<void>"
       }
     },
     "app:getFeatureWallAssetBaseUrl": {
-      "source": "src/main/ipc/app.ts:183",
+      "source": "src/main/ipc/app.ts:195",
       "params": [],
       "preload": {
         "api": "window.api.app.getFeatureWallAssetBaseUrl",
@@ -481,17 +481,17 @@
       }
     },
     "app:getFloatingMarkdownDirectory": {
-      "source": "src/main/ipc/app.ts:308",
+      "source": "src/main/ipc/app.ts:329",
       "params": [],
       "preload": {
         "api": "window.api.app.getFloatingMarkdownDirectory",
-        "source": "src/preload/api/app-bridge.ts:109",
+        "source": "src/preload/api/app-bridge.ts:117",
         "params": [],
         "returns": "Promise<string>"
       }
     },
     "app:getFloatingTerminalCwd": {
-      "source": "src/main/ipc/app.ts:299",
+      "source": "src/main/ipc/app.ts:320",
       "params": [
         {
           "name": "args",
@@ -502,7 +502,7 @@
       ],
       "preload": {
         "api": "window.api.app.getFloatingTerminalCwd",
-        "source": "src/preload/api/app-bridge.ts:107",
+        "source": "src/preload/api/app-bridge.ts:115",
         "params": [
           {
             "name": "args",
@@ -515,7 +515,7 @@
       }
     },
     "app:getIdentity": {
-      "source": "src/main/ipc/app.ts:185",
+      "source": "src/main/ipc/app.ts:198",
       "params": [],
       "preload": {
         "api": "window.api.app.getIdentity",
@@ -525,23 +525,33 @@
       }
     },
     "app:getKeyboardInputSourceId": {
-      "source": "src/main/ipc/app.ts:225",
+      "source": "src/main/ipc/app.ts:239",
       "params": [],
       "preload": {
         "api": "window.api.app.getKeyboardInputSourceId",
-        "source": "src/preload/api/app-bridge.ts:94",
+        "source": "src/preload/api/app-bridge.ts:102",
         "params": [],
         "returns": "Promise<string | null>"
       }
     },
     "app:getKeyboardLayoutSnapshot": {
-      "source": "src/main/ipc/app.ts:241",
+      "source": "src/main/ipc/app.ts:255",
       "params": [],
       "preload": {
         "api": "window.api.app.getKeyboardLayoutSnapshot",
-        "source": "src/preload/api/app-bridge.ts:97",
+        "source": "src/preload/api/app-bridge.ts:105",
         "params": [],
         "returns": null
+      }
+    },
+    "app:getLocalHostname": {
+      "source": "src/main/ipc/app.ts:196",
+      "params": [],
+      "preload": {
+        "api": "window.api.app.getLocalHostname",
+        "source": "src/preload/api/app-bridge.ts:44",
+        "params": [],
+        "returns": "Promise<string>"
       }
     },
     "app:getMacCapturedDigitRowChords": {
@@ -549,13 +559,13 @@
       "params": [],
       "preload": {
         "api": "window.api.app.getMacCapturedDigitRowChords",
-        "source": "src/preload/api/app-bridge.ts:96",
+        "source": "src/preload/api/app-bridge.ts:104",
         "params": [],
         "returns": "Promise<MacCapturedDigitRowChord[]>"
       }
     },
     "app:getMacosUpgradeSupport": {
-      "source": "src/main/ipc/app.ts:177",
+      "source": "src/main/ipc/app.ts:189",
       "params": [
         {
           "name": "minimumMacosVersion",
@@ -579,7 +589,7 @@
       }
     },
     "app:getSystemLanguageDetection": {
-      "source": "src/main/ipc/app.ts:155",
+      "source": "src/main/ipc/app.ts:167",
       "params": [
         {
           "name": "preferences",
@@ -603,7 +613,7 @@
       }
     },
     "app:getWindowsAdministratorStatus": {
-      "source": "src/main/ipc/app.ts:172",
+      "source": "src/main/ipc/app.ts:184",
       "params": [],
       "preload": {
         "api": "window.api.app.getWindowsAdministratorStatus",
@@ -617,13 +627,23 @@
       "params": [],
       "preload": {
         "api": "window.api.app.holdsStructuredAgentSessions",
-        "source": "src/preload/api/app-bridge.ts:78",
+        "source": "src/preload/api/app-bridge.ts:86",
+        "params": [],
+        "returns": "Promise<boolean>"
+      }
+    },
+    "app:isInstalledBundleReplaced": {
+      "source": "src/main/ipc/app.ts:282",
+      "params": [],
+      "preload": {
+        "api": "window.api.app.isInstalledBundleReplaced",
+        "source": "src/preload/api/app-bridge.ts:60",
         "params": [],
         "returns": "Promise<boolean>"
       }
     },
     "app:isProfileStateSaveDelayed": {
-      "source": "src/main/ipc/app.ts:154",
+      "source": "src/main/ipc/app.ts:166",
       "params": [],
       "preload": {
         "api": "window.api.app.isProfileStateSaveDelayed",
@@ -633,21 +653,21 @@
       }
     },
     "app:pickFloatingMarkdownDocument": {
-      "source": "src/main/ipc/app.ts:314",
+      "source": "src/main/ipc/app.ts:335",
       "params": [],
       "preload": {
         "api": "window.api.app.pickFloatingMarkdownDocument",
-        "source": "src/preload/api/app-bridge.ts:111",
+        "source": "src/preload/api/app-bridge.ts:119",
         "params": [],
         "returns": "Promise<MarkdownDocument | null>"
       }
     },
     "app:pickFloatingWorkspaceDirectory": {
-      "source": "src/main/ipc/app.ts:316",
+      "source": "src/main/ipc/app.ts:337",
       "params": [],
       "preload": {
         "api": "window.api.app.pickFloatingWorkspaceDirectory",
-        "source": "src/preload/api/app-bridge.ts:113",
+        "source": "src/preload/api/app-bridge.ts:121",
         "params": [],
         "returns": "Promise<string | null>"
       }
@@ -657,17 +677,17 @@
       "params": [],
       "preload": {
         "api": "window.api.app.prepareTerminalStartupRestoration",
-        "source": "src/preload/api/app-bridge.ts:76",
+        "source": "src/preload/api/app-bridge.ts:84",
         "params": [],
         "returns": "Promise<void>"
       }
     },
     "app:quit": {
-      "source": "src/main/ipc/app.ts:269",
+      "source": "src/main/ipc/app.ts:287",
       "params": [],
       "preload": {
         "api": "window.api.app.quit",
-        "source": "src/preload/api/app-bridge.ts:58",
+        "source": "src/preload/api/app-bridge.ts:66",
         "params": [],
         "returns": "Promise<void>"
       }
@@ -684,7 +704,7 @@
       ],
       "preload": {
         "api": "window.api.app.recoverLegacyWorkerTerminalsForRendererStartup",
-        "source": "src/preload/api/app-bridge.ts:88",
+        "source": "src/preload/api/app-bridge.ts:96",
         "params": [
           {
             "name": "options",
@@ -697,11 +717,11 @@
       }
     },
     "app:relaunch": {
-      "source": "src/main/ipc/app.ts:256",
+      "source": "src/main/ipc/app.ts:270",
       "params": [],
       "preload": {
         "api": "window.api.app.relaunch",
-        "source": "src/preload/api/app-bridge.ts:49",
+        "source": "src/preload/api/app-bridge.ts:50",
         "params": [],
         "returns": null
       }
@@ -717,17 +737,17 @@
       }
     },
     "app:restart": {
-      "source": "src/main/ipc/app.ts:271",
+      "source": "src/main/ipc/app.ts:289",
       "params": [],
       "preload": {
         "api": "window.api.app.restart",
-        "source": "src/preload/api/app-bridge.ts:55",
+        "source": "src/preload/api/app-bridge.ts:56",
         "params": [],
         "returns": null
       }
     },
     "app:restartAsAdministrator": {
-      "source": "src/main/ipc/app.ts:281",
+      "source": "src/main/ipc/app.ts:302",
       "params": [],
       "preload": {
         "api": "window.api.app.restartAsAdministrator",
@@ -737,7 +757,7 @@
       }
     },
     "app:setUnreadDockBadgeCount": {
-      "source": "src/main/ipc/app.ts:295",
+      "source": "src/main/ipc/app.ts:316",
       "params": [
         {
           "name": "count",
@@ -748,7 +768,7 @@
       ],
       "preload": {
         "api": "window.api.app.setUnreadDockBadgeCount",
-        "source": "src/preload/api/app-bridge.ts:105",
+        "source": "src/preload/api/app-bridge.ts:113",
         "params": [
           {
             "name": "count",
@@ -761,7 +781,7 @@
       }
     },
     "app:setWindowMaterialSuppressed": {
-      "source": "src/main/ipc/app.ts:247",
+      "source": "src/main/ipc/app.ts:261",
       "params": [
         {
           "name": "suppressed",
@@ -772,7 +792,7 @@
       ],
       "preload": {
         "api": "window.api.app.setWindowMaterialSuppressed",
-        "source": "src/preload/api/app-bridge.ts:45",
+        "source": "src/preload/api/app-bridge.ts:46",
         "params": [
           {
             "name": "suppressed",
@@ -802,7 +822,7 @@
       ],
       "preload": {
         "api": "window.api.app.startupDiagnostic",
-        "source": "src/preload/api/app-bridge.ts:91",
+        "source": "src/preload/api/app-bridge.ts:99",
         "params": [
           {
             "name": "event",
@@ -851,7 +871,7 @@
       }
     },
     "automations:listExternalManagerForOwner": {
-      "source": "src/main/ipc/automations.ts:66",
+      "source": "src/main/ipc/automations.ts:65",
       "params": [
         {
           "name": "request",
@@ -875,7 +895,7 @@
       }
     },
     "automations:retainExternalScopes": {
-      "source": "src/main/ipc/automations.ts:80",
+      "source": "src/main/ipc/automations.ts:79",
       "params": [
         {
           "name": "request",
@@ -899,7 +919,7 @@
       }
     },
     "automations:runExternalActionForOwner": {
-      "source": "src/main/ipc/automations.ts:74",
+      "source": "src/main/ipc/automations.ts:73",
       "params": [
         {
           "name": "request",
@@ -923,7 +943,7 @@
       }
     },
     "automations:snapshotWorkspaceName": {
-      "source": "src/main/ipc/automations.ts:86",
+      "source": "src/main/ipc/automations.ts:85",
       "params": [
         {
           "name": "args",
@@ -1122,7 +1142,7 @@
       ],
       "preload": {
         "api": "window.api.browser.notifyActiveTabChanged",
-        "source": "src/preload/api/browser/browser-bridge-page-interaction-and-sessions.ts:279",
+        "source": "src/preload/api/browser/browser-bridge-page-interaction-and-sessions.ts:285",
         "params": [
           {
             "name": "args",
@@ -1135,7 +1155,7 @@
       }
     },
     "browser:addWordToDictionary": {
-      "source": "src/main/ipc/browser/browser-guest-view-ipc.ts:173",
+      "source": "src/main/ipc/browser/browser-guest-view-ipc.ts:121",
       "params": [
         {
           "name": "args",
@@ -1146,7 +1166,7 @@
       ],
       "preload": {
         "api": "window.api.browser.addWordToDictionary",
-        "source": "src/preload/api/browser/browser-bridge-guest-registration-and-downloads.ts:120",
+        "source": "src/preload/api/browser/browser-bridge-guest-registration-and-downloads.ts:115",
         "params": [
           {
             "name": "args",
@@ -1156,6 +1176,54 @@
           }
         ],
         "returns": "Promise<boolean>"
+      }
+    },
+    "browser:askReadPage": {
+      "source": "src/main/ipc/browser/browser-ask-ipc.ts:40",
+      "params": [
+        {
+          "name": "args",
+          "type": "BrowserAskReadPageArgs",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "preload": {
+        "api": "window.api.browser.askReadPage",
+        "source": "src/preload/api/browser/browser-bridge-page-interaction-and-sessions.ts:223",
+        "params": [
+          {
+            "name": "args",
+            "type": "{ browserPageId: string; what: 'selection' | 'selection-elements' | 'page'; }",
+            "optional": false,
+            "rest": false
+          }
+        ],
+        "returns": null
+      }
+    },
+    "browser:askSaveAttachment": {
+      "source": "src/main/ipc/browser/browser-ask-ipc.ts:67",
+      "params": [
+        {
+          "name": "args",
+          "type": "BrowserAskSaveAttachmentArgs",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "preload": {
+        "api": "window.api.browser.askSaveAttachment",
+        "source": "src/preload/api/browser/browser-bridge-page-interaction-and-sessions.ts:225",
+        "params": [
+          {
+            "name": "args",
+            "type": "{ kind: 'text'; text: string; }",
+            "optional": false,
+            "rest": false
+          }
+        ],
+        "returns": "Promise<string | null>"
       }
     },
     "browser:awaitGrabSelection": {
@@ -1183,7 +1251,7 @@
       }
     },
     "browser:cancelDownload": {
-      "source": "src/main/ipc/browser/browser-guest-view-ipc.ts:308",
+      "source": "src/main/ipc/browser/browser-guest-view-ipc.ts:256",
       "params": [
         {
           "name": "args",
@@ -1327,7 +1395,7 @@
       }
     },
     "browser:closeDevTools": {
-      "source": "src/main/ipc/browser/browser-guest-view-ipc.ts:150",
+      "source": "src/main/ipc/browser/browser-guest-view-ipc.ts:98",
       "params": [
         {
           "name": "args",
@@ -1338,7 +1406,7 @@
       ],
       "preload": {
         "api": "window.api.browser.closeDevTools",
-        "source": "src/preload/api/browser/browser-bridge-guest-registration-and-downloads.ts:103",
+        "source": "src/preload/api/browser/browser-bridge-guest-registration-and-downloads.ts:98",
         "params": [
           {
             "name": "args",
@@ -1351,7 +1419,7 @@
       }
     },
     "browser:copyImageAt": {
-      "source": "src/main/ipc/browser/browser-guest-view-ipc.ts:184",
+      "source": "src/main/ipc/browser/browser-guest-view-ipc.ts:132",
       "params": [
         {
           "name": "args",
@@ -1362,7 +1430,7 @@
       ],
       "preload": {
         "api": "window.api.browser.copyImageAt",
-        "source": "src/preload/api/browser/browser-bridge-guest-registration-and-downloads.ts:124",
+        "source": "src/preload/api/browser/browser-bridge-guest-registration-and-downloads.ts:119",
         "params": [
           {
             "name": "args",
@@ -1458,7 +1526,7 @@
       ],
       "preload": {
         "api": "window.api.browser.getGuestMetadata",
-        "source": "src/preload/api/browser/browser-bridge-guest-registration-and-downloads.ts:33",
+        "source": "src/preload/api/browser/browser-bridge-guest-registration-and-downloads.ts:28",
         "params": [
           {
             "name": "args",
@@ -1471,7 +1539,7 @@
       }
     },
     "browser:getPageSiteDisplay": {
-      "source": "src/main/ipc/browser/browser-guest-view-ipc.ts:63",
+      "source": "src/main/ipc/browser/browser-site-display-ipc.ts:21",
       "params": [
         {
           "name": "args",
@@ -1482,7 +1550,7 @@
       ],
       "preload": {
         "api": "window.api.browser.getPageSiteDisplay",
-        "source": "src/preload/api/browser/browser-bridge-guest-registration-and-downloads.ts:132",
+        "source": "src/preload/api/browser/browser-bridge-site-display.ts:12",
         "params": [
           {
             "name": "args",
@@ -1523,7 +1591,7 @@
       "params": [],
       "preload": {
         "api": "window.api.browser.identityGet",
-        "source": "src/preload/api/browser/browser-bridge-page-interaction-and-sessions.ts:237",
+        "source": "src/preload/api/browser/browser-bridge-page-interaction-and-sessions.ts:243",
         "params": [],
         "returns": null
       }
@@ -1540,7 +1608,7 @@
       ],
       "preload": {
         "api": "window.api.browser.identitySet",
-        "source": "src/preload/api/browser/browser-bridge-page-interaction-and-sessions.ts:238",
+        "source": "src/preload/api/browser/browser-bridge-page-interaction-and-sessions.ts:244",
         "params": [
           {
             "name": "mode",
@@ -1564,7 +1632,7 @@
       ],
       "preload": {
         "api": "window.api.browser.insertDictationText",
-        "source": "src/preload/api/browser/browser-bridge-guest-registration-and-downloads.ts:126",
+        "source": "src/preload/api/browser/browser-bridge-guest-registration-and-downloads.ts:121",
         "params": [
           {
             "name": "args",
@@ -1588,7 +1656,7 @@
       ],
       "preload": {
         "api": "window.api.browser.isGuestRegistered",
-        "source": "src/preload/api/browser/browser-bridge-guest-registration-and-downloads.ts:48",
+        "source": "src/preload/api/browser/browser-bridge-guest-registration-and-downloads.ts:43",
         "params": [
           {
             "name": "args",
@@ -1635,7 +1703,7 @@
       }
     },
     "browser:openDevTools": {
-      "source": "src/main/ipc/browser/browser-guest-view-ipc.ts:136",
+      "source": "src/main/ipc/browser/browser-guest-view-ipc.ts:84",
       "params": [
         {
           "name": "args",
@@ -1646,7 +1714,7 @@
       ],
       "preload": {
         "api": "window.api.browser.openDevTools",
-        "source": "src/preload/api/browser/browser-bridge-guest-registration-and-downloads.ts:101",
+        "source": "src/preload/api/browser/browser-bridge-guest-registration-and-downloads.ts:96",
         "params": [
           {
             "name": "args",
@@ -1670,7 +1738,7 @@
       ],
       "preload": {
         "api": "window.api.browser.openStreamedExternalAppLink",
-        "source": "src/preload/api/browser/browser-bridge-guest-registration-and-downloads.ts:96",
+        "source": "src/preload/api/browser/browser-bridge-guest-registration-and-downloads.ts:91",
         "params": [
           {
             "name": "url",
@@ -1718,7 +1786,7 @@
       ],
       "preload": {
         "api": "window.api.browser.prepareSshWorkspacePartition",
-        "source": "src/preload/api/browser/browser-bridge-page-interaction-and-sessions.ts:232",
+        "source": "src/preload/api/browser/browser-bridge-page-interaction-and-sessions.ts:238",
         "params": [
           {
             "name": "args",
@@ -1742,7 +1810,7 @@
       ],
       "preload": {
         "api": "window.api.browser.proceedCertificate",
-        "source": "src/preload/api/browser/browser-bridge-guest-registration-and-downloads.ts:197",
+        "source": "src/preload/api/browser/browser-bridge-guest-registration-and-downloads.ts:181",
         "params": [
           {
             "name": "args",
@@ -1766,7 +1834,7 @@
       ],
       "preload": {
         "api": "window.api.browser.publishClientPageMetadata",
-        "source": "src/preload/api/browser/browser-bridge-guest-registration-and-downloads.ts:156",
+        "source": "src/preload/api/browser/browser-bridge-guest-registration-and-downloads.ts:140",
         "params": [
           {
             "name": "args",
@@ -1790,7 +1858,7 @@
       ],
       "preload": {
         "api": "window.api.browser.registerGuest",
-        "source": "src/preload/api/browser/browser-bridge-guest-registration-and-downloads.ts:46",
+        "source": "src/preload/api/browser/browser-bridge-guest-registration-and-downloads.ts:41",
         "params": [
           {
             "name": "args",
@@ -1862,7 +1930,7 @@
       ],
       "preload": {
         "api": "window.api.browser.repairGuestRegistration",
-        "source": "src/preload/api/browser/browser-bridge-guest-registration-and-downloads.ts:55",
+        "source": "src/preload/api/browser/browser-bridge-guest-registration-and-downloads.ts:50",
         "params": [
           {
             "name": "args",
@@ -1910,7 +1978,7 @@
       ],
       "preload": {
         "api": "window.api.browser.respondPagePrompt",
-        "source": "src/preload/api/browser/browser-bridge-guest-registration-and-downloads.ts:94",
+        "source": "src/preload/api/browser/browser-bridge-guest-registration-and-downloads.ts:89",
         "params": [
           {
             "name": "response",
@@ -1934,7 +2002,7 @@
       ],
       "preload": {
         "api": "window.api.browser.respondWebAuthnAccount",
-        "source": "src/preload/api/browser/browser-bridge-guest-registration-and-downloads.ts:80",
+        "source": "src/preload/api/browser/browser-bridge-guest-registration-and-downloads.ts:75",
         "params": [
           {
             "name": "response",
@@ -1958,7 +2026,7 @@
       ],
       "preload": {
         "api": "window.api.browser.sessionClearCookies",
-        "source": "src/preload/api/browser/browser-bridge-page-interaction-and-sessions.ts:265",
+        "source": "src/preload/api/browser/browser-bridge-page-interaction-and-sessions.ts:271",
         "params": [
           {
             "name": "args",
@@ -1982,7 +2050,7 @@
       ],
       "preload": {
         "api": "window.api.browser.sessionClearCookiesForClientHost",
-        "source": "src/preload/api/browser/browser-bridge-page-interaction-and-sessions.ts:267",
+        "source": "src/preload/api/browser/browser-bridge-page-interaction-and-sessions.ts:273",
         "params": [
           {
             "name": "args",
@@ -2006,7 +2074,7 @@
       ],
       "preload": {
         "api": "window.api.browser.sessionClearCookiesForSshHost",
-        "source": "src/preload/api/browser/browser-bridge-page-interaction-and-sessions.ts:269",
+        "source": "src/preload/api/browser/browser-bridge-page-interaction-and-sessions.ts:275",
         "params": [
           {
             "name": "args",
@@ -2030,7 +2098,7 @@
       ],
       "preload": {
         "api": "window.api.browser.sessionClearGoogleCookies",
-        "source": "src/preload/api/browser/browser-bridge-page-interaction-and-sessions.ts:263",
+        "source": "src/preload/api/browser/browser-bridge-page-interaction-and-sessions.ts:269",
         "params": [
           {
             "name": "target",
@@ -2054,7 +2122,7 @@
       ],
       "preload": {
         "api": "window.api.browser.sessionClientRouteImportSources",
-        "source": "src/preload/api/browser/browser-bridge-page-interaction-and-sessions.ts:259",
+        "source": "src/preload/api/browser/browser-bridge-page-interaction-and-sessions.ts:265",
         "params": [
           {
             "name": "args",
@@ -2078,7 +2146,7 @@
       ],
       "preload": {
         "api": "window.api.browser.sessionCreateProfile",
-        "source": "src/preload/api/browser/browser-bridge-page-interaction-and-sessions.ts:234",
+        "source": "src/preload/api/browser/browser-bridge-page-interaction-and-sessions.ts:240",
         "params": [
           {
             "name": "args",
@@ -2102,7 +2170,7 @@
       ],
       "preload": {
         "api": "window.api.browser.sessionDeleteProfile",
-        "source": "src/preload/api/browser/browser-bridge-page-interaction-and-sessions.ts:240",
+        "source": "src/preload/api/browser/browser-bridge-page-interaction-and-sessions.ts:246",
         "params": [
           {
             "name": "args",
@@ -2119,7 +2187,7 @@
       "params": [],
       "preload": {
         "api": "window.api.browser.sessionDetectBrowsers",
-        "source": "src/preload/api/browser/browser-bridge-page-interaction-and-sessions.ts:247",
+        "source": "src/preload/api/browser/browser-bridge-page-interaction-and-sessions.ts:253",
         "params": [],
         "returns": null
       }
@@ -2136,7 +2204,7 @@
       ],
       "preload": {
         "api": "window.api.browser.sessionDetectBrowsersForClientHost",
-        "source": "src/preload/api/browser/browser-bridge-page-interaction-and-sessions.ts:249",
+        "source": "src/preload/api/browser/browser-bridge-page-interaction-and-sessions.ts:255",
         "params": [
           {
             "name": "args",
@@ -2160,7 +2228,7 @@
       ],
       "preload": {
         "api": "window.api.browser.sessionEnsureManagedProfile",
-        "source": "src/preload/api/browser/browser-bridge-page-interaction-and-sessions.ts:236",
+        "source": "src/preload/api/browser/browser-bridge-page-interaction-and-sessions.ts:242",
         "params": [
           {
             "name": "args",
@@ -2184,7 +2252,7 @@
       ],
       "preload": {
         "api": "window.api.browser.sessionGoogleCookieClearTarget",
-        "source": "src/preload/api/browser/browser-bridge-page-interaction-and-sessions.ts:261",
+        "source": "src/preload/api/browser/browser-bridge-page-interaction-and-sessions.ts:267",
         "params": [
           {
             "name": "args",
@@ -2208,7 +2276,7 @@
       ],
       "preload": {
         "api": "window.api.browser.sessionImportCookies",
-        "source": "src/preload/api/browser/browser-bridge-page-interaction-and-sessions.ts:242",
+        "source": "src/preload/api/browser/browser-bridge-page-interaction-and-sessions.ts:248",
         "params": [
           {
             "name": "args",
@@ -2232,7 +2300,7 @@
       ],
       "preload": {
         "api": "window.api.browser.sessionImportCookiesForClientHost",
-        "source": "src/preload/api/browser/browser-bridge-page-interaction-and-sessions.ts:244",
+        "source": "src/preload/api/browser/browser-bridge-page-interaction-and-sessions.ts:250",
         "params": [
           {
             "name": "args",
@@ -2256,7 +2324,7 @@
       ],
       "preload": {
         "api": "window.api.browser.sessionImportDataFromBrowser",
-        "source": "src/preload/api/browser/browser-bridge-page-interaction-and-sessions.ts:254",
+        "source": "src/preload/api/browser/browser-bridge-page-interaction-and-sessions.ts:260",
         "params": [
           {
             "name": "args",
@@ -2280,7 +2348,7 @@
       ],
       "preload": {
         "api": "window.api.browser.sessionImportFromBrowser",
-        "source": "src/preload/api/browser/browser-bridge-page-interaction-and-sessions.ts:252",
+        "source": "src/preload/api/browser/browser-bridge-page-interaction-and-sessions.ts:258",
         "params": [
           {
             "name": "args",
@@ -2304,7 +2372,7 @@
       ],
       "preload": {
         "api": "window.api.browser.sessionImportFromBrowserForClientHost",
-        "source": "src/preload/api/browser/browser-bridge-page-interaction-and-sessions.ts:257",
+        "source": "src/preload/api/browser/browser-bridge-page-interaction-and-sessions.ts:263",
         "params": [
           {
             "name": "args",
@@ -2321,7 +2389,7 @@
       "params": [],
       "preload": {
         "api": "window.api.browser.sessionListProfiles",
-        "source": "src/preload/api/browser/browser-bridge-page-interaction-and-sessions.ts:220",
+        "source": "src/preload/api/browser/browser-bridge-page-interaction-and-sessions.ts:226",
         "params": [],
         "returns": null
       }
@@ -2338,7 +2406,7 @@
       ],
       "preload": {
         "api": "window.api.browser.sessionResolvePartition",
-        "source": "src/preload/api/browser/browser-bridge-page-interaction-and-sessions.ts:246",
+        "source": "src/preload/api/browser/browser-bridge-page-interaction-and-sessions.ts:252",
         "params": [
           {
             "name": "args",
@@ -2351,7 +2419,7 @@
       }
     },
     "browser:setAnnotationViewportBridge": {
-      "source": "src/main/ipc/browser/browser-guest-view-ipc.ts:264",
+      "source": "src/main/ipc/browser/browser-guest-view-ipc.ts:212",
       "params": [
         {
           "name": "args",
@@ -2362,7 +2430,7 @@
       ],
       "preload": {
         "api": "window.api.browser.setAnnotationViewportBridge",
-        "source": "src/preload/api/browser/browser-bridge-guest-registration-and-downloads.ts:154",
+        "source": "src/preload/api/browser/browser-bridge-guest-registration-and-downloads.ts:138",
         "params": [
           {
             "name": "args",
@@ -2375,7 +2443,7 @@
       }
     },
     "browser:setDevToolsDockBounds": {
-      "source": "src/main/ipc/browser/browser-guest-view-ipc.ts:156",
+      "source": "src/main/ipc/browser/browser-guest-view-ipc.ts:104",
       "params": [
         {
           "name": "args",
@@ -2386,7 +2454,7 @@
       ],
       "preload": {
         "api": "window.api.browser.setDevToolsDockBounds",
-        "source": "src/preload/api/browser/browser-bridge-guest-registration-and-downloads.ts:108",
+        "source": "src/preload/api/browser/browser-bridge-guest-registration-and-downloads.ts:103",
         "params": [
           {
             "name": "args",
@@ -2447,7 +2515,7 @@
       }
     },
     "browser:setPageAudioMuted": {
-      "source": "src/main/ipc/browser/browser-guest-view-ipc.ts:110",
+      "source": "src/main/ipc/browser/browser-guest-view-ipc.ts:58",
       "params": [
         {
           "name": "args",
@@ -2458,7 +2526,7 @@
       ],
       "preload": {
         "api": "window.api.browser.setPageAudioMuted",
-        "source": "src/preload/api/browser/browser-bridge-guest-registration-and-downloads.ts:143",
+        "source": "src/preload/api/browser/browser-bridge-guest-registration-and-downloads.ts:127",
         "params": [
           {
             "name": "args",
@@ -2471,7 +2539,7 @@
       }
     },
     "browser:setPageSiteColorScheme": {
-      "source": "src/main/ipc/browser/browser-guest-view-ipc.ts:93",
+      "source": "src/main/ipc/browser/browser-site-display-ipc.ts:44",
       "params": [
         {
           "name": "args",
@@ -2482,7 +2550,7 @@
       ],
       "preload": {
         "api": "window.api.browser.setPageSiteColorScheme",
-        "source": "src/preload/api/browser/browser-bridge-guest-registration-and-downloads.ts:141",
+        "source": "src/preload/api/browser/browser-bridge-site-display.ts:21",
         "params": [
           {
             "name": "args",
@@ -2494,8 +2562,32 @@
         "returns": "Promise<BrowserPageSiteDisplay | null>"
       }
     },
+    "browser:setPageSiteFitWidth": {
+      "source": "src/main/ipc/browser/browser-site-display-ipc.ts:59",
+      "params": [
+        {
+          "name": "args",
+          "type": "{ browserPageId: string; fitWidth: unknown; }",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "preload": {
+        "api": "window.api.browser.setPageSiteFitWidth",
+        "source": "src/preload/api/browser/browser-bridge-site-display.ts:26",
+        "params": [
+          {
+            "name": "args",
+            "type": "{ browserPageId: string; fitWidth: boolean; }",
+            "optional": false,
+            "rest": false
+          }
+        ],
+        "returns": "Promise<BrowserPageSiteDisplay | null>"
+      }
+    },
     "browser:setViewportOverride": {
-      "source": "src/main/ipc/browser/browser-guest-view-ipc.ts:196",
+      "source": "src/main/ipc/browser/browser-guest-view-ipc.ts:144",
       "params": [
         {
           "name": "args",
@@ -2506,7 +2598,7 @@
       ],
       "preload": {
         "api": "window.api.browser.setViewportOverride",
-        "source": "src/preload/api/browser/browser-bridge-guest-registration-and-downloads.ts:130",
+        "source": "src/preload/api/browser/browser-bridge-guest-registration-and-downloads.ts:125",
         "params": [
           {
             "name": "args",
@@ -2530,7 +2622,7 @@
       ],
       "preload": {
         "api": "window.api.browser.sitePermissionsList",
-        "source": "src/preload/api/browser/browser-bridge-page-interaction-and-sessions.ts:271",
+        "source": "src/preload/api/browser/browser-bridge-page-interaction-and-sessions.ts:277",
         "params": [
           {
             "name": "args",
@@ -2554,7 +2646,7 @@
       ],
       "preload": {
         "api": "window.api.browser.sitePermissionsSet",
-        "source": "src/preload/api/browser/browser-bridge-page-interaction-and-sessions.ts:277",
+        "source": "src/preload/api/browser/browser-bridge-page-interaction-and-sessions.ts:283",
         "params": [
           {
             "name": "args",
@@ -2578,7 +2670,7 @@
       ],
       "preload": {
         "api": "window.api.browser.unregisterGuest",
-        "source": "src/preload/api/browser/browser-bridge-guest-registration-and-downloads.ts:60",
+        "source": "src/preload/api/browser/browser-bridge-guest-registration-and-downloads.ts:55",
         "params": [
           {
             "name": "args",
@@ -2615,7 +2707,7 @@
       }
     },
     "browser:zoomPage": {
-      "source": "src/main/ipc/browser/browser-guest-view-ipc.ts:76",
+      "source": "src/main/ipc/browser/browser-site-display-ipc.ts:29",
       "params": [
         {
           "name": "args",
@@ -2626,7 +2718,7 @@
       ],
       "preload": {
         "api": "window.api.browser.zoomPage",
-        "source": "src/preload/api/browser/browser-bridge-guest-registration-and-downloads.ts:136",
+        "source": "src/preload/api/browser/browser-bridge-site-display.ts:16",
         "params": [
           {
             "name": "args",
@@ -4867,7 +4959,7 @@
       }
     },
     "e2e:menuBar": {
-      "source": "src/main/ipc/app.ts:126",
+      "source": "src/main/ipc/app.ts:138",
       "params": [
         {
           "name": "command",
@@ -5267,7 +5359,7 @@
       }
     },
     "ephemeralVm:resumeWorkspace": {
-      "source": "src/main/ipc/runtime.ts:53",
+      "source": "src/main/ipc/runtime.ts:44",
       "params": [
         {
           "name": "args",
@@ -5315,7 +5407,7 @@
       }
     },
     "ephemeralVm:suspendWorkspace": {
-      "source": "src/main/ipc/runtime.ts:59",
+      "source": "src/main/ipc/runtime.ts:50",
       "params": [
         {
           "name": "args",
@@ -5733,7 +5825,7 @@
       }
     },
     "fs:discardConvertedImages": {
-      "source": "src/main/ipc/filesystem/reads/filesystem-read-handlers.ts:235",
+      "source": "src/main/ipc/filesystem/reads/filesystem-read-handlers.ts:236",
       "params": [
         {
           "name": "paths",
@@ -5805,7 +5897,7 @@
       }
     },
     "fs:findSymlinkBelowRoot": {
-      "source": "src/main/ipc/filesystem/reads/filesystem-read-handlers.ts:241",
+      "source": "src/main/ipc/filesystem/reads/filesystem-read-handlers.ts:242",
       "params": [
         {
           "name": "args",
@@ -5853,7 +5945,7 @@
       }
     },
     "fs:grantRuntimeFilePreview": {
-      "source": "src/main/ipc/filesystem/reads/filesystem-read-handlers.ts:155",
+      "source": "src/main/ipc/filesystem/reads/filesystem-read-handlers.ts:156",
       "params": [
         {
           "name": "args",
@@ -5925,7 +6017,7 @@
       }
     },
     "fs:listMarkdownDocuments": {
-      "source": "src/main/ipc/filesystem/reads/filesystem-read-handlers.ts:163",
+      "source": "src/main/ipc/filesystem/reads/filesystem-read-handlers.ts:164",
       "params": [
         {
           "name": "args",
@@ -5949,7 +6041,7 @@
       }
     },
     "fs:pathExists": {
-      "source": "src/main/ipc/filesystem/reads/filesystem-read-handlers.ts:290",
+      "source": "src/main/ipc/filesystem/reads/filesystem-read-handlers.ts:291",
       "params": [
         {
           "name": "args",
@@ -5973,7 +6065,7 @@
       }
     },
     "fs:pathsExist": {
-      "source": "src/main/ipc/filesystem/reads/filesystem-read-handlers.ts:258",
+      "source": "src/main/ipc/filesystem/reads/filesystem-read-handlers.ts:259",
       "params": [
         {
           "name": "args",
@@ -6014,7 +6106,7 @@
       }
     },
     "fs:readDir": {
-      "source": "src/main/ipc/filesystem/reads/filesystem-read-handlers.ts:55",
+      "source": "src/main/ipc/filesystem/reads/filesystem-read-handlers.ts:56",
       "params": [
         {
           "name": "args",
@@ -6038,7 +6130,7 @@
       }
     },
     "fs:readFile": {
-      "source": "src/main/ipc/filesystem/reads/filesystem-read-handlers.ts:106",
+      "source": "src/main/ipc/filesystem/reads/filesystem-read-handlers.ts:107",
       "params": [
         {
           "name": "args",
@@ -6110,7 +6202,7 @@
       }
     },
     "fs:readPreviewRange": {
-      "source": "src/main/ipc/filesystem/reads/filesystem-read-handlers.ts:149",
+      "source": "src/main/ipc/filesystem/reads/filesystem-read-handlers.ts:150",
       "params": [
         {
           "name": "args",
@@ -6182,7 +6274,7 @@
       }
     },
     "fs:saveConvertedImage": {
-      "source": "src/main/ipc/filesystem/reads/filesystem-read-handlers.ts:224",
+      "source": "src/main/ipc/filesystem/reads/filesystem-read-handlers.ts:225",
       "params": [
         {
           "name": "args",
@@ -6326,7 +6418,7 @@
       }
     },
     "fs:stat": {
-      "source": "src/main/ipc/filesystem/reads/filesystem-read-handlers.ts:192",
+      "source": "src/main/ipc/filesystem/reads/filesystem-read-handlers.ts:193",
       "params": [
         {
           "name": "args",
@@ -6744,7 +6836,7 @@
       }
     },
     "gh:enqueuePRRefresh": {
-      "source": "src/main/ipc/source-control/github-pr-refresh-handlers.ts:171",
+      "source": "src/main/ipc/source-control/github-pr-refresh-handlers.ts:150",
       "params": [
         {
           "name": "args",
@@ -7224,7 +7316,7 @@
       }
     },
     "gh:prForBranch": {
-      "source": "src/main/ipc/source-control/github-pr-refresh-handlers.ts:73",
+      "source": "src/main/ipc/source-control/github-pr-refresh-handlers.ts:52",
       "params": [
         {
           "name": "args",
@@ -7296,7 +7388,7 @@
       }
     },
     "gh:refreshPRNow": {
-      "source": "src/main/ipc/source-control/github-pr-refresh-handlers.ts:150",
+      "source": "src/main/ipc/source-control/github-pr-refresh-handlers.ts:129",
       "params": [
         {
           "name": "args",
@@ -7392,7 +7484,7 @@
       }
     },
     "gh:reportVisiblePRRefreshCandidates": {
-      "source": "src/main/ipc/source-control/github-pr-refresh-handlers.ts:190",
+      "source": "src/main/ipc/source-control/github-pr-refresh-handlers.ts:169",
       "params": [
         {
           "name": "args",
@@ -7954,7 +8046,7 @@
       }
     },
     "git:appendGitignore": {
-      "source": "src/main/ipc/filesystem/source-control/filesystem-git-status-handlers.ts:186",
+      "source": "src/main/ipc/filesystem/source-control/filesystem-git-status-handlers.ts:193",
       "params": [
         {
           "name": "args",
@@ -8218,7 +8310,7 @@
       }
     },
     "git:cancelStatus": {
-      "source": "src/main/ipc/filesystem/source-control/filesystem-git-status-handlers.ts:120",
+      "source": "src/main/ipc/filesystem/source-control/filesystem-git-status-handlers.ts:127",
       "params": [
         {
           "name": "args",
@@ -8242,7 +8334,7 @@
       }
     },
     "git:checkIgnored": {
-      "source": "src/main/ipc/filesystem/source-control/filesystem-git-status-handlers.ts:157",
+      "source": "src/main/ipc/filesystem/source-control/filesystem-git-status-handlers.ts:164",
       "params": [
         {
           "name": "args",
@@ -8379,7 +8471,7 @@
       }
     },
     "git:conflictOperation": {
-      "source": "src/main/ipc/filesystem/source-control/filesystem-git-status-handlers.ts:195",
+      "source": "src/main/ipc/filesystem/source-control/filesystem-git-status-handlers.ts:202",
       "params": [
         {
           "name": "args",
@@ -8451,11 +8543,11 @@
       }
     },
     "git:diff": {
-      "source": "src/main/ipc/filesystem/source-control/filesystem-git-status-handlers.ts:231",
+      "source": "src/main/ipc/filesystem/source-control/filesystem-git-status-handlers.ts:238",
       "params": [
         {
           "name": "args",
-          "type": "{ worktreePath: string; filePath: string; staged: boolean; compareAgainstHead?: boolean; encoding?: GitDiffEncodingOptions; oldPath?: string; connectionId?: string; wakeWslDistro?: boolean; }",
+          "type": "{ worktreePath: string; filePath: string; staged: boolean; compareAgainstHead?: boolean; encoding?: GitDiffEncodingOptions; oldPath?: string; connectionId?: string; wakeWslDistro?: boolean; taskFolderWorktreeId?: string; }",
           "optional": false,
           "rest": false
         }
@@ -8571,7 +8663,7 @@
       }
     },
     "git:findHugeFoldersToIgnore": {
-      "source": "src/main/ipc/filesystem/source-control/filesystem-git-status-handlers.ts:178",
+      "source": "src/main/ipc/filesystem/source-control/filesystem-git-status-handlers.ts:185",
       "params": [
         {
           "name": "args",
@@ -8667,7 +8759,7 @@
       }
     },
     "git:mutationInFlight": {
-      "source": "src/main/ipc/filesystem/source-control/filesystem-git-status-handlers.ts:214",
+      "source": "src/main/ipc/filesystem/source-control/filesystem-git-status-handlers.ts:221",
       "params": [
         {
           "name": "args",
@@ -8934,7 +9026,7 @@
       }
     },
     "git:setStatusUpstreamRefWatch": {
-      "source": "src/main/ipc/filesystem/source-control/filesystem-git-status-handlers.ts:124",
+      "source": "src/main/ipc/filesystem/source-control/filesystem-git-status-handlers.ts:131",
       "params": [
         {
           "name": "args",
@@ -8982,7 +9074,7 @@
       }
     },
     "git:status": {
-      "source": "src/main/ipc/filesystem/source-control/filesystem-git-status-handlers.ts:53",
+      "source": "src/main/ipc/filesystem/source-control/filesystem-git-status-handlers.ts:57",
       "params": [
         {
           "name": "args",
@@ -9006,7 +9098,7 @@
       }
     },
     "git:submoduleStatus": {
-      "source": "src/main/ipc/filesystem/source-control/filesystem-git-status-handlers.ts:131",
+      "source": "src/main/ipc/filesystem/source-control/filesystem-git-status-handlers.ts:138",
       "params": [
         {
           "name": "args",
@@ -9102,7 +9194,7 @@
       }
     },
     "gitBash:isAvailable": {
-      "source": "src/main/ipc/app.ts:219",
+      "source": "src/main/ipc/app.ts:233",
       "params": [],
       "preload": {
         "api": "window.api.gitBash.isAvailable",
@@ -9844,7 +9936,7 @@
       }
     },
     "hooks:check": {
-      "source": "src/main/ipc/hooks/register-worktree-hook-check-handler.ts:22",
+      "source": "src/main/ipc/hooks/register-worktree-hook-check-handler.ts:21",
       "params": [
         {
           "name": "args",
@@ -9868,7 +9960,7 @@
       }
     },
     "hooks:inspectSetupScriptImports": {
-      "source": "src/main/ipc/hooks/register-worktree-hook-inspection-handler.ts:23",
+      "source": "src/main/ipc/hooks/register-worktree-hook-inspection-handler.ts:22",
       "params": [
         {
           "name": "args",
@@ -9892,7 +9984,7 @@
       }
     },
     "hooks:readIssueCommand": {
-      "source": "src/main/ipc/hooks/register-worktree-hook-file-handlers.ts:26",
+      "source": "src/main/ipc/hooks/register-worktree-hook-file-handlers.ts:25",
       "params": [
         {
           "name": "args",
@@ -9916,7 +10008,7 @@
       }
     },
     "hooks:writeIssueCommand": {
-      "source": "src/main/ipc/hooks/register-worktree-hook-file-handlers.ts:64",
+      "source": "src/main/ipc/hooks/register-worktree-hook-file-handlers.ts:63",
       "params": [
         {
           "name": "args",
@@ -11699,6 +11791,18 @@
         "returns": "Promise<{ available: false; reason?: 'network_exposure_failed'; guidance?: string; } | { available: true; pairingUrl: string; webClientUrl: string | null; endpoint: string; deviceId: string; expiresAt: number | null; }>"
       }
     },
+    "mobile:getRuntimeRelayPairingUrl": {
+      "source": "src/main/ipc/runtime-relay-pairing-ipc.ts:16",
+      "params": [
+        {
+          "name": "args",
+          "type": "{ rotate?: boolean; }",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "preload": null
+    },
     "mobile:getWindowsFirewallStatus": {
       "source": "src/main/ipc/mobile.ts:232",
       "params": [
@@ -11894,7 +11998,7 @@
       }
     },
     "notebook:createVenv": {
-      "source": "src/main/ipc/notebook.ts:126",
+      "source": "src/main/ipc/notebook.ts:141",
       "params": [
         {
           "name": "args",
@@ -11918,7 +12022,7 @@
       }
     },
     "notebook:describePython": {
-      "source": "src/main/ipc/notebook.ts:70",
+      "source": "src/main/ipc/notebook.ts:72",
       "params": [
         {
           "name": "args",
@@ -11942,7 +12046,7 @@
       }
     },
     "notebook:execute": {
-      "source": "src/main/ipc/notebook.ts:140",
+      "source": "src/main/ipc/notebook.ts:155",
       "params": [
         {
           "name": "args",
@@ -11966,7 +12070,7 @@
       }
     },
     "notebook:installIpykernel": {
-      "source": "src/main/ipc/notebook.ts:120",
+      "source": "src/main/ipc/notebook.ts:135",
       "params": [
         {
           "name": "args",
@@ -11990,7 +12094,7 @@
       }
     },
     "notebook:interrupt": {
-      "source": "src/main/ipc/notebook.ts:144",
+      "source": "src/main/ipc/notebook.ts:159",
       "params": [
         {
           "name": "args",
@@ -12014,7 +12118,7 @@
       }
     },
     "notebook:listPythonEnvironments": {
-      "source": "src/main/ipc/notebook.ts:56",
+      "source": "src/main/ipc/notebook.ts:58",
       "params": [
         {
           "name": "args",
@@ -12038,7 +12142,7 @@
       }
     },
     "notebook:shutdownKernel": {
-      "source": "src/main/ipc/notebook.ts:148",
+      "source": "src/main/ipc/notebook.ts:163",
       "params": [
         {
           "name": "args",
@@ -12062,7 +12166,7 @@
       }
     },
     "notebook:startKernel": {
-      "source": "src/main/ipc/notebook.ts:75",
+      "source": "src/main/ipc/notebook.ts:77",
       "params": [
         {
           "name": "args",
@@ -12336,6 +12440,126 @@
         "returns": "Promise<void>"
       }
     },
+    "oauthLoopback:arm": {
+      "source": "src/main/ipc/oauth-loopback-relay.ts:302",
+      "params": [
+        {
+          "name": "raw",
+          "type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "preload": {
+        "api": "window.api.oauthLoopback.arm",
+        "source": "src/preload/api/oauth-loopback-bridge.ts:6",
+        "params": [
+          {
+            "name": "args",
+            "type": null,
+            "optional": false,
+            "rest": false
+          }
+        ],
+        "returns": null
+      }
+    },
+    "oauthLoopback:cancel": {
+      "source": "src/main/ipc/oauth-loopback-relay.ts:313",
+      "params": [
+        {
+          "name": "raw",
+          "type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "preload": {
+        "api": "window.api.oauthLoopback.cancel",
+        "source": "src/preload/api/oauth-loopback-bridge.ts:9",
+        "params": [
+          {
+            "name": "args",
+            "type": null,
+            "optional": false,
+            "rest": false
+          }
+        ],
+        "returns": null
+      }
+    },
+    "oauthLoopback:finish": {
+      "source": "src/main/ipc/oauth-loopback-relay.ts:309",
+      "params": [
+        {
+          "name": "raw",
+          "type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "preload": {
+        "api": "window.api.oauthLoopback.finish",
+        "source": "src/preload/api/oauth-loopback-bridge.ts:8",
+        "params": [
+          {
+            "name": "args",
+            "type": null,
+            "optional": false,
+            "rest": false
+          }
+        ],
+        "returns": null
+      }
+    },
+    "oauthLoopback:open": {
+      "source": "src/main/ipc/oauth-loopback-relay.ts:301",
+      "params": [
+        {
+          "name": "raw",
+          "type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "preload": {
+        "api": "window.api.oauthLoopback.open",
+        "source": "src/preload/api/oauth-loopback-bridge.ts:5",
+        "params": [
+          {
+            "name": "args",
+            "type": null,
+            "optional": false,
+            "rest": false
+          }
+        ],
+        "returns": null
+      }
+    },
+    "oauthLoopback:wait": {
+      "source": "src/main/ipc/oauth-loopback-relay.ts:306",
+      "params": [
+        {
+          "name": "raw",
+          "type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "preload": {
+        "api": "window.api.oauthLoopback.wait",
+        "source": "src/preload/api/oauth-loopback-bridge.ts:7",
+        "params": [
+          {
+            "name": "args",
+            "type": null,
+            "optional": false,
+            "rest": false
+          }
+        ],
+        "returns": null
+      }
+    },
     "onboarding:get": {
       "source": "src/main/ipc/onboarding.ts:16",
       "params": [],
@@ -12469,7 +12693,7 @@
       }
     },
     "orcaProfiles:cancelSignIn": {
-      "source": "src/main/ipc/profiles/orca-profile-action-handlers.ts:242",
+      "source": "src/main/ipc/profiles/orca-profile-action-handlers.ts:245",
       "params": [],
       "preload": {
         "api": "window.api.orcaProfiles.cancelSignIn",
@@ -12479,7 +12703,7 @@
       }
     },
     "orcaProfiles:connectCurrent": {
-      "source": "src/main/ipc/profiles/orca-profile-action-handlers.ts:238",
+      "source": "src/main/ipc/profiles/orca-profile-action-handlers.ts:241",
       "params": [],
       "preload": {
         "api": "window.api.orcaProfiles.connectCurrent",
@@ -12489,7 +12713,7 @@
       }
     },
     "orcaProfiles:createCloudLinked": {
-      "source": "src/main/ipc/profiles/orca-profile-action-handlers.ts:244",
+      "source": "src/main/ipc/profiles/orca-profile-action-handlers.ts:247",
       "params": [
         {
           "name": "rawArgs",
@@ -12513,7 +12737,7 @@
       }
     },
     "orcaProfiles:createLocal": {
-      "source": "src/main/ipc/profiles/orca-profile-action-handlers.ts:139",
+      "source": "src/main/ipc/profiles/orca-profile-action-handlers.ts:142",
       "params": [
         {
           "name": "args",
@@ -12537,7 +12761,7 @@
       }
     },
     "orcaProfiles:findProjectProfiles": {
-      "source": "src/main/ipc/profiles/orca-profile-action-handlers.ts:229",
+      "source": "src/main/ipc/profiles/orca-profile-action-handlers.ts:232",
       "params": [
         {
           "name": "rawArgs",
@@ -12571,7 +12795,7 @@
       }
     },
     "orcaProfiles:openCloudConsole": {
-      "source": "src/main/ipc/profiles/orca-profile-action-handlers.ts:274",
+      "source": "src/main/ipc/profiles/orca-profile-action-handlers.ts:277",
       "params": [
         {
           "name": "rawArgs",
@@ -12715,7 +12939,7 @@
       }
     },
     "orcaProfiles:refreshAuth": {
-      "source": "src/main/ipc/profiles/orca-profile-action-handlers.ts:260",
+      "source": "src/main/ipc/profiles/orca-profile-action-handlers.ts:263",
       "params": [],
       "preload": {
         "api": "window.api.orcaProfiles.refreshAuth",
@@ -12725,7 +12949,7 @@
       }
     },
     "orcaProfiles:selectOrg": {
-      "source": "src/main/ipc/profiles/orca-profile-action-handlers.ts:268",
+      "source": "src/main/ipc/profiles/orca-profile-action-handlers.ts:271",
       "params": [
         {
           "name": "rawArgs",
@@ -12759,7 +12983,7 @@
       }
     },
     "orcaProfiles:signOutCurrent": {
-      "source": "src/main/ipc/profiles/orca-profile-action-handlers.ts:264",
+      "source": "src/main/ipc/profiles/orca-profile-action-handlers.ts:267",
       "params": [],
       "preload": {
         "api": "window.api.orcaProfiles.signOutCurrent",
@@ -12769,7 +12993,7 @@
       }
     },
     "orcaProfiles:switch": {
-      "source": "src/main/ipc/profiles/orca-profile-action-handlers.ts:156",
+      "source": "src/main/ipc/profiles/orca-profile-action-handlers.ts:159",
       "params": [
         {
           "name": "args",
@@ -12786,7 +13010,7 @@
       }
     },
     "orcaProfiles:transferProject": {
-      "source": "src/main/ipc/profiles/orca-profile-action-handlers.ts:182",
+      "source": "src/main/ipc/profiles/orca-profile-action-handlers.ts:185",
       "params": [
         {
           "name": "rawArgs",
@@ -14307,7 +14531,7 @@
       }
     },
     "projectHostSetups:list": {
-      "source": "src/main/ipc/repos/repo-catalog-handlers.ts:91",
+      "source": "src/main/ipc/repos/repo-catalog-handlers.ts:94",
       "params": [],
       "preload": {
         "api": "window.api.projects.listHostSetups",
@@ -14533,7 +14757,7 @@
       }
     },
     "projects:list": {
-      "source": "src/main/ipc/repos/repo-catalog-handlers.ts:71",
+      "source": "src/main/ipc/repos/repo-catalog-handlers.ts:74",
       "params": [],
       "preload": {
         "api": "window.api.projects.list",
@@ -14639,7 +14863,7 @@
       }
     },
     "projects:update": {
-      "source": "src/main/ipc/repos/repo-catalog-handlers.ts:76",
+      "source": "src/main/ipc/repos/repo-catalog-handlers.ts:79",
       "params": [
         {
           "name": "rawArgs",
@@ -14710,7 +14934,7 @@
       }
     },
     "pty:clearPendingPaneSerializer": {
-      "source": "src/main/ipc/pty/ipc/inspect.ts:296",
+      "source": "src/main/ipc/pty/ipc/inspect.ts:297",
       "params": [
         {
           "name": "args",
@@ -14721,7 +14945,7 @@
       ],
       "preload": {
         "api": "window.api.pty.clearPendingPaneSerializer",
-        "source": "src/preload/api/terminal/pty-bridge-stream-and-serialization.ts:184",
+        "source": "src/preload/api/terminal/pty-bridge-stream-and-serialization.ts:186",
         "params": [
           {
             "name": "paneKey",
@@ -14740,7 +14964,7 @@
       }
     },
     "pty:confirmForegroundProcess": {
-      "source": "src/main/ipc/pty/ipc/inspect.ts:231",
+      "source": "src/main/ipc/pty/ipc/inspect.ts:232",
       "params": [
         {
           "name": "args",
@@ -14764,7 +14988,7 @@
       }
     },
     "pty:declarePendingPaneSerializer": {
-      "source": "src/main/ipc/pty/ipc/inspect.ts:270",
+      "source": "src/main/ipc/pty/ipc/inspect.ts:271",
       "params": [
         {
           "name": "args",
@@ -14775,7 +14999,7 @@
       ],
       "preload": {
         "api": "window.api.pty.declarePendingPaneSerializer",
-        "source": "src/preload/api/terminal/pty-bridge-stream-and-serialization.ts:180",
+        "source": "src/preload/api/terminal/pty-bridge-stream-and-serialization.ts:182",
         "params": [
           {
             "name": "paneKey",
@@ -14847,7 +15071,7 @@
       }
     },
     "pty:getAuthoritativeBufferSnapshotCapabilities": {
-      "source": "src/main/ipc/pty/ipc/inspect.ts:67",
+      "source": "src/main/ipc/pty/ipc/inspect.ts:68",
       "params": [
         {
           "name": "args",
@@ -14871,7 +15095,7 @@
       }
     },
     "pty:getCwd": {
-      "source": "src/main/ipc/pty/ipc/inspect.ts:244",
+      "source": "src/main/ipc/pty/ipc/inspect.ts:245",
       "params": [
         {
           "name": "args",
@@ -14895,7 +15119,7 @@
       }
     },
     "pty:getForegroundProcess": {
-      "source": "src/main/ipc/pty/ipc/inspect.ts:143",
+      "source": "src/main/ipc/pty/ipc/inspect.ts:144",
       "params": [
         {
           "name": "args",
@@ -14919,7 +15143,7 @@
       }
     },
     "pty:getGoneSessionIds": {
-      "source": "src/main/ipc/pty/ipc/inspect.ts:88",
+      "source": "src/main/ipc/pty/ipc/inspect.ts:89",
       "params": [
         {
           "name": "args",
@@ -14983,7 +15207,7 @@
       }
     },
     "pty:getSize": {
-      "source": "src/main/ipc/pty/ipc/inspect.ts:253",
+      "source": "src/main/ipc/pty/ipc/inspect.ts:254",
       "params": [
         {
           "name": "args",
@@ -15031,7 +15255,7 @@
       }
     },
     "pty:hasChildProcesses": {
-      "source": "src/main/ipc/pty/ipc/inspect.ts:133",
+      "source": "src/main/ipc/pty/ipc/inspect.ts:134",
       "params": [
         {
           "name": "args",
@@ -15055,7 +15279,7 @@
       }
     },
     "pty:hasPty": {
-      "source": "src/main/ipc/pty/ipc/inspect.ts:110",
+      "source": "src/main/ipc/pty/ipc/inspect.ts:111",
       "params": [
         {
           "name": "args",
@@ -15079,7 +15303,7 @@
       }
     },
     "pty:inspectProcess": {
-      "source": "src/main/ipc/pty/ipc/inspect.ts:153",
+      "source": "src/main/ipc/pty/ipc/inspect.ts:154",
       "params": [
         {
           "name": "args",
@@ -15206,7 +15430,7 @@
       "params": [],
       "preload": {
         "api": "window.api.pty.management.asyncIoHealth",
-        "source": "src/preload/api/terminal/pty-bridge-stream-and-serialization.ts:188",
+        "source": "src/preload/api/terminal/pty-bridge-stream-and-serialization.ts:190",
         "params": [],
         "returns": null
       }
@@ -15216,7 +15440,7 @@
       "params": [],
       "preload": {
         "api": "window.api.pty.management.killAll",
-        "source": "src/preload/api/terminal/pty-bridge-stream-and-serialization.ts:190",
+        "source": "src/preload/api/terminal/pty-bridge-stream-and-serialization.ts:192",
         "params": [],
         "returns": null
       }
@@ -15233,7 +15457,7 @@
       ],
       "preload": {
         "api": "window.api.pty.management.killOne",
-        "source": "src/preload/api/terminal/pty-bridge-stream-and-serialization.ts:191",
+        "source": "src/preload/api/terminal/pty-bridge-stream-and-serialization.ts:193",
         "params": [
           {
             "name": "args",
@@ -15250,7 +15474,7 @@
       "params": [],
       "preload": {
         "api": "window.api.pty.management.listSessions",
-        "source": "src/preload/api/terminal/pty-bridge-stream-and-serialization.ts:189",
+        "source": "src/preload/api/terminal/pty-bridge-stream-and-serialization.ts:191",
         "params": [],
         "returns": null
       }
@@ -15260,7 +15484,7 @@
       "params": [],
       "preload": {
         "api": "window.api.pty.management.macTccAttribution",
-        "source": "src/preload/api/terminal/pty-bridge-stream-and-serialization.ts:193",
+        "source": "src/preload/api/terminal/pty-bridge-stream-and-serialization.ts:195",
         "params": [],
         "returns": null
       }
@@ -15270,7 +15494,7 @@
       "params": [],
       "preload": {
         "api": "window.api.pty.management.resetFolderAccess",
-        "source": "src/preload/api/terminal/pty-bridge-stream-and-serialization.ts:194",
+        "source": "src/preload/api/terminal/pty-bridge-stream-and-serialization.ts:196",
         "params": [],
         "returns": null
       }
@@ -15280,7 +15504,7 @@
       "params": [],
       "preload": {
         "api": "window.api.pty.management.restart",
-        "source": "src/preload/api/terminal/pty-bridge-stream-and-serialization.ts:192",
+        "source": "src/preload/api/terminal/pty-bridge-stream-and-serialization.ts:194",
         "params": [],
         "returns": null
       }
@@ -15297,7 +15521,7 @@
       ],
       "preload": {
         "api": "window.api.pty.management.restartSeveredDaemon",
-        "source": "src/preload/api/terminal/pty-bridge-stream-and-serialization.ts:197",
+        "source": "src/preload/api/terminal/pty-bridge-stream-and-serialization.ts:199",
         "params": [
           {
             "name": "expected",
@@ -15314,7 +15538,7 @@
       "params": [],
       "preload": {
         "api": "window.api.pty.management.severedDaemon",
-        "source": "src/preload/api/terminal/pty-bridge-stream-and-serialization.ts:195",
+        "source": "src/preload/api/terminal/pty-bridge-stream-and-serialization.ts:197",
         "params": [],
         "returns": null
       }
@@ -15418,7 +15642,7 @@
       }
     },
     "pty:reportRendererSerializerReady": {
-      "source": "src/main/ipc/pty/ipc/inspect.ts:307",
+      "source": "src/main/ipc/pty/ipc/inspect.ts:308",
       "params": [
         {
           "name": "args",
@@ -15429,7 +15653,7 @@
       ],
       "preload": {
         "api": "window.api.pty.reportRendererSerializerReady",
-        "source": "src/preload/api/terminal/pty-bridge-stream-and-serialization.ts:186",
+        "source": "src/preload/api/terminal/pty-bridge-stream-and-serialization.ts:188",
         "params": [
           {
             "name": "ptyId",
@@ -15452,7 +15676,7 @@
       }
     },
     "pty:settlePaneSerializer": {
-      "source": "src/main/ipc/pty/ipc/inspect.ts:280",
+      "source": "src/main/ipc/pty/ipc/inspect.ts:281",
       "params": [
         {
           "name": "args",
@@ -15463,7 +15687,7 @@
       ],
       "preload": {
         "api": "window.api.pty.settlePaneSerializer",
-        "source": "src/preload/api/terminal/pty-bridge-stream-and-serialization.ts:182",
+        "source": "src/preload/api/terminal/pty-bridge-stream-and-serialization.ts:184",
         "params": [
           {
             "name": "paneKey",
@@ -15612,7 +15836,7 @@
       }
     },
     "pwsh:isAvailable": {
-      "source": "src/main/ipc/app.ts:214",
+      "source": "src/main/ipc/app.ts:228",
       "params": [],
       "preload": {
         "api": "window.api.pwsh.isAvailable",
@@ -15702,7 +15926,7 @@
       }
     },
     "rateLimits:readAntigravityUsageForTarget": {
-      "source": "src/main/ipc/rate-limits.ts:79",
+      "source": "src/main/ipc/rate-limits.ts:80",
       "params": [
         {
           "name": "target",
@@ -15719,7 +15943,7 @@
       ],
       "preload": {
         "api": "window.api.rateLimits.readAntigravityUsageForTarget",
-        "source": "src/preload/api/agent-usage/rate-limits-bridge.ts:51",
+        "source": "src/preload/api/agent-usage/rate-limits-bridge.ts:52",
         "params": [
           {
             "name": "target",
@@ -15738,7 +15962,7 @@
       }
     },
     "rateLimits:readUsageForRuntimeTarget": {
-      "source": "src/main/ipc/rate-limits.ts:57",
+      "source": "src/main/ipc/rate-limits.ts:58",
       "params": [
         {
           "name": "target",
@@ -15761,7 +15985,7 @@
       ],
       "preload": {
         "api": "window.api.rateLimits.readUsageForRuntimeTarget",
-        "source": "src/preload/api/agent-usage/rate-limits-bridge.ts:46",
+        "source": "src/preload/api/agent-usage/rate-limits-bridge.ts:47",
         "params": [
           {
             "name": "target",
@@ -15810,11 +16034,11 @@
       }
     },
     "rateLimits:refreshAntigravity": {
-      "source": "src/main/ipc/rate-limits.ts:53",
+      "source": "src/main/ipc/rate-limits.ts:54",
       "params": [],
       "preload": {
         "api": "window.api.rateLimits.refreshAntigravity",
-        "source": "src/preload/api/agent-usage/rate-limits-bridge.ts:40",
+        "source": "src/preload/api/agent-usage/rate-limits-bridge.ts:41",
         "params": [],
         "returns": "Promise<RateLimitState>"
       }
@@ -15868,31 +16092,31 @@
       }
     },
     "rateLimits:refreshCopilot": {
-      "source": "src/main/ipc/rate-limits.ts:49",
+      "source": "src/main/ipc/rate-limits.ts:50",
       "params": [],
       "preload": {
         "api": "window.api.rateLimits.refreshCopilot",
-        "source": "src/preload/api/agent-usage/rate-limits-bridge.ts:34",
+        "source": "src/preload/api/agent-usage/rate-limits-bridge.ts:35",
         "params": [],
         "returns": "Promise<RateLimitState>"
       }
     },
     "rateLimits:refreshCursor": {
-      "source": "src/main/ipc/rate-limits.ts:48",
+      "source": "src/main/ipc/rate-limits.ts:49",
       "params": [],
       "preload": {
         "api": "window.api.rateLimits.refreshCursor",
-        "source": "src/preload/api/agent-usage/rate-limits-bridge.ts:33",
+        "source": "src/preload/api/agent-usage/rate-limits-bridge.ts:34",
         "params": [],
         "returns": "Promise<RateLimitState>"
       }
     },
     "rateLimits:refreshDeepSeek": {
-      "source": "src/main/ipc/rate-limits.ts:52",
+      "source": "src/main/ipc/rate-limits.ts:53",
       "params": [],
       "preload": {
         "api": "window.api.rateLimits.refreshDeepSeek",
-        "source": "src/preload/api/agent-usage/rate-limits-bridge.ts:38",
+        "source": "src/preload/api/agent-usage/rate-limits-bridge.ts:39",
         "params": [],
         "returns": "Promise<RateLimitState>"
       }
@@ -15903,6 +16127,16 @@
       "preload": {
         "api": "window.api.rateLimits.refreshGrok",
         "source": "src/preload/api/agent-usage/rate-limits-bridge.ts:32",
+        "params": [],
+        "returns": "Promise<RateLimitState>"
+      }
+    },
+    "rateLimits:refreshKimi": {
+      "source": "src/main/ipc/rate-limits.ts:48",
+      "params": [],
+      "preload": {
+        "api": "window.api.rateLimits.refreshKimi",
+        "source": "src/preload/api/agent-usage/rate-limits-bridge.ts:33",
         "params": [],
         "returns": "Promise<RateLimitState>"
       }
@@ -15918,21 +16152,21 @@
       }
     },
     "rateLimits:refreshOpenCodeGo": {
-      "source": "src/main/ipc/rate-limits.ts:50",
+      "source": "src/main/ipc/rate-limits.ts:51",
       "params": [],
       "preload": {
         "api": "window.api.rateLimits.refreshOpenCodeGo",
-        "source": "src/preload/api/agent-usage/rate-limits-bridge.ts:36",
+        "source": "src/preload/api/agent-usage/rate-limits-bridge.ts:37",
         "params": [],
         "returns": "Promise<RateLimitState>"
       }
     },
     "rateLimits:refreshZcode": {
-      "source": "src/main/ipc/rate-limits.ts:51",
+      "source": "src/main/ipc/rate-limits.ts:52",
       "params": [],
       "preload": {
         "api": "window.api.rateLimits.refreshZcode",
-        "source": "src/preload/api/agent-usage/rate-limits-bridge.ts:37",
+        "source": "src/preload/api/agent-usage/rate-limits-bridge.ts:38",
         "params": [],
         "returns": "Promise<RateLimitState>"
       }
@@ -16112,7 +16346,7 @@
       }
     },
     "repos:list": {
-      "source": "src/main/ipc/repos/repo-catalog-handlers.ts:45",
+      "source": "src/main/ipc/repos/repo-catalog-handlers.ts:46",
       "params": [],
       "preload": {
         "api": "window.api.repos.list",
@@ -16122,7 +16356,7 @@
       }
     },
     "repos:listHostCatalogSnapshots": {
-      "source": "src/main/ipc/repos/repo-catalog-handlers.ts:62",
+      "source": "src/main/ipc/repos/repo-catalog-handlers.ts:65",
       "params": [],
       "preload": {
         "api": "window.api.repos.listHostCatalogSnapshots",
@@ -16132,7 +16366,7 @@
       }
     },
     "repos:listWslMoved": {
-      "source": "src/main/ipc/repos/repo-catalog-handlers.ts:54",
+      "source": "src/main/ipc/repos/repo-catalog-handlers.ts:55",
       "params": [],
       "preload": {
         "api": "window.api.repos.listWslMoved",
@@ -16172,7 +16406,7 @@
       }
     },
     "repos:removeForHost": {
-      "source": "src/main/ipc/repos/repo-catalog-handlers.ts:131",
+      "source": "src/main/ipc/repos/repo-catalog-handlers.ts:134",
       "params": [
         {
           "name": "args",
@@ -16196,7 +16430,7 @@
       }
     },
     "repos:reorder": {
-      "source": "src/main/ipc/repos/repo-catalog-handlers.ts:96",
+      "source": "src/main/ipc/repos/repo-catalog-handlers.ts:99",
       "params": [
         {
           "name": "args",
@@ -16220,7 +16454,7 @@
       }
     },
     "repos:reorderForHost": {
-      "source": "src/main/ipc/repos/repo-catalog-handlers.ts:110",
+      "source": "src/main/ipc/repos/repo-catalog-handlers.ts:113",
       "params": [
         {
           "name": "args",
@@ -16316,7 +16550,7 @@
       }
     },
     "runtime:call": {
-      "source": "src/main/ipc/runtime.ts:142",
+      "source": "src/main/ipc/runtime-client/backend-runtime-forwarding.ts:96",
       "params": [
         {
           "name": "args",
@@ -16340,7 +16574,7 @@
       }
     },
     "runtime:getBrowserDrivers": {
-      "source": "src/main/ipc/runtime.ts:256",
+      "source": "src/main/ipc/runtime.ts:229",
       "params": [],
       "preload": {
         "api": "window.api.runtime.getBrowserDrivers",
@@ -16350,7 +16584,7 @@
       }
     },
     "runtime:getBrowserRemoteViewerPages": {
-      "source": "src/main/ipc/runtime.ts:268",
+      "source": "src/main/ipc/runtime.ts:241",
       "params": [],
       "preload": {
         "api": "window.api.runtime.getBrowserRemoteViewerPages",
@@ -16360,7 +16594,7 @@
       }
     },
     "runtime:getClientHostedBrowserRows": {
-      "source": "src/main/ipc/runtime.ts:274",
+      "source": "src/main/ipc/runtime.ts:247",
       "params": [],
       "preload": {
         "api": "window.api.runtime.getClientHostedBrowserRows",
@@ -16370,7 +16604,7 @@
       }
     },
     "runtime:getStatus": {
-      "source": "src/main/ipc/runtime.ts:123",
+      "source": "src/main/ipc/runtime.ts:114",
       "params": [],
       "preload": {
         "api": "window.api.runtime.getStatus",
@@ -16380,7 +16614,7 @@
       }
     },
     "runtime:getTerminalDrivers": {
-      "source": "src/main/ipc/runtime.ts:247",
+      "source": "src/main/ipc/runtime.ts:226",
       "params": [],
       "preload": {
         "api": "window.api.runtime.getTerminalDrivers",
@@ -16390,7 +16624,7 @@
       }
     },
     "runtime:getTerminalFitOverrides": {
-      "source": "src/main/ipc/runtime.ts:230",
+      "source": "src/main/ipc/runtime.ts:221",
       "params": [],
       "preload": {
         "api": "window.api.runtime.getTerminalFitOverrides",
@@ -16400,7 +16634,7 @@
       }
     },
     "runtime:reclaimBrowserForDesktop": {
-      "source": "src/main/ipc/runtime.ts:312",
+      "source": "src/main/ipc/runtime.ts:258",
       "params": [
         {
           "name": "args",
@@ -16424,7 +16658,7 @@
       }
     },
     "runtime:restoreTerminalFit": {
-      "source": "src/main/ipc/runtime.ts:280",
+      "source": "src/main/ipc/runtime.ts:253",
       "params": [
         {
           "name": "args",
@@ -16448,7 +16682,7 @@
       }
     },
     "runtime:subscribe": {
-      "source": "src/main/ipc/runtime.ts:181",
+      "source": "src/main/ipc/runtime-client/backend-runtime-forwarding.ts:123",
       "params": [
         {
           "name": "args",
@@ -16478,7 +16712,7 @@
       }
     },
     "runtime:syncAgentStatus": {
-      "source": "src/main/ipc/runtime.ts:115",
+      "source": "src/main/ipc/runtime.ts:106",
       "params": [
         {
           "name": "batch",
@@ -16502,7 +16736,7 @@
       }
     },
     "runtime:syncWindowGraph": {
-      "source": "src/main/ipc/runtime.ts:68",
+      "source": "src/main/ipc/runtime.ts:59",
       "params": [
         {
           "name": "graph",
@@ -16550,7 +16784,7 @@
       }
     },
     "runtimeEnvironments:addPortForward": {
-      "source": "src/main/ipc/runtime-environments/port-forwarding/runtime-environment-port-forward-handlers.ts:103",
+      "source": "src/main/ipc/runtime-environments/port-forwarding/runtime-environment-port-forward-handlers.ts:120",
       "params": [
         {
           "name": "input",
@@ -16561,7 +16795,7 @@
       ],
       "preload": {
         "api": "window.api.runtimeEnvironments.portForwards.add",
-        "source": "src/preload/api/runtime/runtime-port-forwards-api.ts:44",
+        "source": "src/preload/api/runtime/runtime-port-forwards-api.ts:46",
         "params": [
           {
             "name": "args",
@@ -16622,7 +16856,7 @@
       }
     },
     "runtimeEnvironments:browserClientHostViewer": {
-      "source": "src/main/ipc/runtime-environments/browser-hosting/runtime-environment-browser-client-host-handler.ts:33",
+      "source": "src/main/ipc/runtime-environments/browser-hosting/runtime-environment-browser-client-host-handler.ts:32",
       "params": [
         {
           "name": "environmentId",
@@ -16657,11 +16891,11 @@
       ],
       "preload": {
         "api": "window.api.runtimeEnvironments.call",
-        "source": "src/preload/api/runtime/runtime-environments-bridge.ts:147",
+        "source": "src/preload/api/runtime/runtime-environments-bridge.ts:148",
         "params": [
           {
             "name": "args",
-            "type": "{ selector: string; method: string; params?: unknown; timeoutMs?: number; expectedEnvironmentPairingRevision?: number; expectedEnvironmentRuntimeId?: string; background?: boolean; wake?: boolean; orchestrationRequestId?: string; }",
+            "type": "{ selector: string; method: string; params?: unknown; timeoutMs?: number; responseTimeoutMs?: number; expectedEnvironmentPairingRevision?: number; expectedEnvironmentRuntimeId?: string; background?: boolean; wake?: boolean; orchestrationRequestId?: string; }",
             "optional": false,
             "rest": false
           }
@@ -16800,7 +17034,7 @@
       }
     },
     "runtimeEnvironments:endPortForwardSession": {
-      "source": "src/main/ipc/runtime-environments/port-forwarding/runtime-environment-port-forward-handlers.ts:129",
+      "source": "src/main/ipc/runtime-environments/port-forwarding/runtime-environment-port-forward-handlers.ts:149",
       "params": [
         {
           "name": "input",
@@ -16811,7 +17045,7 @@
       ],
       "preload": {
         "api": "window.api.runtimeEnvironments.portForwards.endSession",
-        "source": "src/preload/api/runtime/runtime-port-forwards-api.ts:48",
+        "source": "src/preload/api/runtime/runtime-port-forwards-api.ts:52",
         "params": [
           {
             "name": "args",
@@ -16824,7 +17058,7 @@
       }
     },
     "runtimeEnvironments:ensurePortForward": {
-      "source": "src/main/ipc/runtime-environments/port-forwarding/runtime-environment-port-forward-handlers.ts:112",
+      "source": "src/main/ipc/runtime-environments/port-forwarding/runtime-environment-port-forward-handlers.ts:129",
       "params": [
         {
           "name": "input",
@@ -16835,7 +17069,7 @@
       ],
       "preload": {
         "api": "window.api.runtimeEnvironments.portForwards.ensure",
-        "source": "src/preload/api/runtime/runtime-port-forwards-api.ts:47",
+        "source": "src/preload/api/runtime/runtime-port-forwards-api.ts:49",
         "params": [
           {
             "name": "args",
@@ -16998,11 +17232,11 @@
       }
     },
     "runtimeEnvironments:listPortForwards": {
-      "source": "src/main/ipc/runtime-environments/port-forwarding/runtime-environment-port-forward-handlers.ts:102",
+      "source": "src/main/ipc/runtime-environments/port-forwarding/runtime-environment-port-forward-handlers.ts:119",
       "params": [],
       "preload": {
         "api": "window.api.runtimeEnvironments.portForwards.list",
-        "source": "src/preload/api/runtime/runtime-port-forwards-api.ts:43",
+        "source": "src/preload/api/runtime/runtime-port-forwards-api.ts:45",
         "params": [],
         "returns": null
       }
@@ -17042,7 +17276,7 @@
       }
     },
     "runtimeEnvironments:prepareBrowserClientHostPlacement": {
-      "source": "src/main/ipc/runtime-environments/browser-hosting/runtime-environment-browser-client-host-handler.ts:22",
+      "source": "src/main/ipc/runtime-environments/browser-hosting/runtime-environment-browser-client-host-handler.ts:21",
       "params": [
         {
           "name": "input",
@@ -17162,7 +17396,7 @@
       }
     },
     "runtimeEnvironments:removePortForward": {
-      "source": "src/main/ipc/runtime-environments/port-forwarding/runtime-environment-port-forward-handlers.ts:109",
+      "source": "src/main/ipc/runtime-environments/port-forwarding/runtime-environment-port-forward-handlers.ts:126",
       "params": [
         {
           "name": "input",
@@ -17173,7 +17407,7 @@
       ],
       "preload": {
         "api": "window.api.runtimeEnvironments.portForwards.remove",
-        "source": "src/preload/api/runtime/runtime-port-forwards-api.ts:46",
+        "source": "src/preload/api/runtime/runtime-port-forwards-api.ts:48",
         "params": [
           {
             "name": "args",
@@ -17340,11 +17574,11 @@
       "preload": null
     },
     "runtimeEnvironments:takeRestoredPortForwardMoves": {
-      "source": "src/main/ipc/runtime-environments/port-forwarding/runtime-environment-port-forward-handlers.ts:132",
+      "source": "src/main/ipc/runtime-environments/port-forwarding/runtime-environment-port-forward-handlers.ts:152",
       "params": [],
       "preload": {
         "api": "window.api.runtimeEnvironments.portForwards.takeRestoredMoves",
-        "source": "src/preload/api/runtime/runtime-port-forwards-api.ts:49",
+        "source": "src/preload/api/runtime/runtime-port-forwards-api.ts:53",
         "params": [],
         "returns": null
       }
@@ -17410,7 +17644,7 @@
       }
     },
     "runtimeEnvironments:updatePortForward": {
-      "source": "src/main/ipc/runtime-environments/port-forwarding/runtime-environment-port-forward-handlers.ts:106",
+      "source": "src/main/ipc/runtime-environments/port-forwarding/runtime-environment-port-forward-handlers.ts:123",
       "params": [
         {
           "name": "input",
@@ -17421,7 +17655,7 @@
       ],
       "preload": {
         "api": "window.api.runtimeEnvironments.portForwards.update",
-        "source": "src/preload/api/runtime/runtime-port-forwards-api.ts:45",
+        "source": "src/preload/api/runtime/runtime-port-forwards-api.ts:47",
         "params": [
           {
             "name": "args",
@@ -17455,6 +17689,30 @@
           }
         ],
         "returns": "Promise<VerifyAndAddRuntimeEnvironmentResult>"
+      }
+    },
+    "runtimeEnvironments:wslHostSharesLoopback": {
+      "source": "src/main/ipc/runtime-environments/port-forwarding/runtime-environment-port-forward-handlers.ts:146",
+      "params": [
+        {
+          "name": "input",
+          "type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "preload": {
+        "api": "window.api.runtimeEnvironments.portForwards.wslHostSharesLoopback",
+        "source": "src/preload/api/runtime/runtime-port-forwards-api.ts:51",
+        "params": [
+          {
+            "name": "args",
+            "type": null,
+            "optional": false,
+            "rest": false
+          }
+        ],
+        "returns": null
       }
     },
     "session:apply-desktop-relays": {
@@ -17928,7 +18186,7 @@
       }
     },
     "sharedBotHosts:accept": {
-      "source": "src/main/ipc/shared-bot-hosts.ts:85",
+      "source": "src/main/ipc/shared-bot-hosts.ts:86",
       "params": [
         {
           "name": "raw",
@@ -17952,7 +18210,7 @@
       }
     },
     "sharedBotHosts:decline": {
-      "source": "src/main/ipc/shared-bot-hosts.ts:89",
+      "source": "src/main/ipc/shared-bot-hosts.ts:90",
       "params": [
         {
           "name": "raw",
@@ -17976,7 +18234,7 @@
       }
     },
     "sharedBotHosts:list": {
-      "source": "src/main/ipc/shared-bot-hosts.ts:76",
+      "source": "src/main/ipc/shared-bot-hosts.ts:77",
       "params": [],
       "preload": {
         "api": "window.api.sharedBotHosts.list",
@@ -17986,7 +18244,7 @@
       }
     },
     "sharedBotHosts:sendAgain": {
-      "source": "src/main/ipc/shared-bot-hosts.ts:81",
+      "source": "src/main/ipc/shared-bot-hosts.ts:82",
       "params": [
         {
           "name": "raw",
@@ -18914,7 +19172,7 @@
       "params": null,
       "preload": {
         "api": "window.api.speech.cancelDictation",
-        "source": "src/preload/api/speech/speech-bridge.ts:101",
+        "source": "src/preload/api/speech/speech-bridge.ts:105",
         "params": [
           {
             "name": "sessionId",
@@ -18938,7 +19196,7 @@
       ],
       "preload": {
         "api": "window.api.speech.cancelDictationCleanup",
-        "source": "src/preload/api/speech/speech-bridge.ts:110",
+        "source": "src/preload/api/speech/speech-bridge.ts:114",
         "params": [
           {
             "name": "requestId",
@@ -18962,7 +19220,7 @@
       ],
       "preload": {
         "api": "window.api.speech.cancelDownload",
-        "source": "src/preload/api/speech/speech-bridge.ts:41",
+        "source": "src/preload/api/speech/speech-bridge.ts:45",
         "params": [
           {
             "name": "modelId",
@@ -18986,7 +19244,7 @@
       ],
       "preload": {
         "api": "window.api.speech.cleanUpDictation",
-        "source": "src/preload/api/speech/speech-bridge.ts:108",
+        "source": "src/preload/api/speech/speech-bridge.ts:112",
         "params": [
           {
             "name": "text",
@@ -19015,7 +19273,7 @@
       "params": [],
       "preload": {
         "api": "window.api.speech.clearOpenAiApiKey",
-        "source": "src/preload/api/speech/speech-bridge.ts:31",
+        "source": "src/preload/api/speech/speech-bridge.ts:35",
         "params": [],
         "returns": "Promise<{ configured: boolean; }>"
       }
@@ -19025,7 +19283,7 @@
       "params": [],
       "preload": {
         "api": "window.api.speech.clearOpenAiCompatibleProvider",
-        "source": "src/preload/api/speech/speech-bridge.ts:37",
+        "source": "src/preload/api/speech/speech-bridge.ts:41",
         "params": [],
         "returns": "Promise<void>"
       }
@@ -19042,7 +19300,7 @@
       ],
       "preload": {
         "api": "window.api.speech.deleteModel",
-        "source": "src/preload/api/speech/speech-bridge.ts:43",
+        "source": "src/preload/api/speech/speech-bridge.ts:47",
         "params": [
           {
             "name": "modelId",
@@ -19066,7 +19324,7 @@
       ],
       "preload": {
         "api": "window.api.speech.downloadModel",
-        "source": "src/preload/api/speech/speech-bridge.ts:39",
+        "source": "src/preload/api/speech/speech-bridge.ts:43",
         "params": [
           {
             "name": "modelId",
@@ -19102,7 +19360,7 @@
       ],
       "preload": {
         "api": "window.api.speech.feedAudio",
-        "source": "src/preload/api/speech/speech-bridge.ts:81",
+        "source": "src/preload/api/speech/speech-bridge.ts:85",
         "params": [
           {
             "name": "samples",
@@ -19131,7 +19389,7 @@
       "params": [],
       "preload": {
         "api": "window.api.speech.getCatalog",
-        "source": "src/preload/api/speech/speech-bridge.ts:22",
+        "source": "src/preload/api/speech/speech-bridge.ts:26",
         "params": [],
         "returns": "Promise<SpeechModelManifest[]>"
       }
@@ -19141,7 +19399,7 @@
       "params": [],
       "preload": {
         "api": "window.api.speech.getModelStates",
-        "source": "src/preload/api/speech/speech-bridge.ts:23",
+        "source": "src/preload/api/speech/speech-bridge.ts:27",
         "params": [],
         "returns": "Promise<SpeechModelState[]>"
       }
@@ -19151,7 +19409,7 @@
       "params": [],
       "preload": {
         "api": "window.api.speech.getOpenAiApiKeyStatus",
-        "source": "src/preload/api/speech/speech-bridge.ts:27",
+        "source": "src/preload/api/speech/speech-bridge.ts:31",
         "params": [],
         "returns": "Promise<{ configured: boolean; protection: SecretAtRestProtection | null; }>"
       }
@@ -19161,9 +19419,19 @@
       "params": [],
       "preload": {
         "api": "window.api.speech.getOpenAiCompatibleProvider",
-        "source": "src/preload/api/speech/speech-bridge.ts:33",
+        "source": "src/preload/api/speech/speech-bridge.ts:37",
         "params": [],
         "returns": "Promise<OpenAiCompatibleSpeechProviderSummary | null>"
+      }
+    },
+    "speech:getSpeakRepliesStatus": {
+      "source": "src/main/ipc/speak-replies-ipc.ts:33",
+      "params": [],
+      "preload": {
+        "api": "window.api.speech.getSpeakRepliesStatus",
+        "source": "src/preload/api/speech/speech-bridge.ts:167",
+        "params": [],
+        "returns": "Promise<SpeakRepliesStatus>"
       }
     },
     "speech:saveOpenAiApiKey": {
@@ -19178,7 +19446,7 @@
       ],
       "preload": {
         "api": "window.api.speech.saveOpenAiApiKey",
-        "source": "src/preload/api/speech/speech-bridge.ts:29",
+        "source": "src/preload/api/speech/speech-bridge.ts:33",
         "params": [
           {
             "name": "apiKey",
@@ -19202,7 +19470,7 @@
       ],
       "preload": {
         "api": "window.api.speech.saveOpenAiCompatibleProvider",
-        "source": "src/preload/api/speech/speech-bridge.ts:35",
+        "source": "src/preload/api/speech/speech-bridge.ts:39",
         "params": [
           {
             "name": "provider",
@@ -19212,6 +19480,42 @@
           }
         ],
         "returns": "Promise<void>"
+      }
+    },
+    "speech:setAzureSpeechCredentials": {
+      "source": "src/main/ipc/speak-replies-ipc.ts:43",
+      "params": [
+        {
+          "name": "key",
+          "type": "string | null",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "region",
+          "type": "string",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "preload": {
+        "api": "window.api.speech.setAzureSpeechCredentials",
+        "source": "src/preload/api/speech/speech-bridge.ts:171",
+        "params": [
+          {
+            "name": "key",
+            "type": "string | null",
+            "optional": false,
+            "rest": false
+          },
+          {
+            "name": "region",
+            "type": "string",
+            "optional": true,
+            "rest": false
+          }
+        ],
+        "returns": "Promise<SpeakRepliesStatus>"
       }
     },
     "speech:startDictation": {
@@ -19238,7 +19542,7 @@
       ],
       "preload": {
         "api": "window.api.speech.startDictation",
-        "source": "src/preload/api/speech/speech-bridge.ts:54",
+        "source": "src/preload/api/speech/speech-bridge.ts:58",
         "params": [
           {
             "name": "modelId",
@@ -19267,7 +19571,7 @@
       "params": null,
       "preload": {
         "api": "window.api.speech.stopDictation",
-        "source": "src/preload/api/speech/speech-bridge.ts:96",
+        "source": "src/preload/api/speech/speech-bridge.ts:100",
         "params": [
           {
             "name": "sessionId",
@@ -19277,6 +19581,78 @@
           }
         ],
         "returns": "Promise<void>"
+      }
+    },
+    "speech:synthesizeReply": {
+      "source": "src/main/ipc/speak-replies-ipc.ts:26",
+      "params": [
+        {
+          "name": "text",
+          "type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "preload": {
+        "api": "window.api.speech.synthesizeReply",
+        "source": "src/preload/api/speech/speech-bridge.ts:163",
+        "params": [
+          {
+            "name": "text",
+            "type": "string",
+            "optional": false,
+            "rest": false
+          }
+        ],
+        "returns": "Promise<SpeakSynthesisResult>"
+      }
+    },
+    "speech:turnReplyText": {
+      "source": "src/main/ipc/speak-replies-ipc.ts:35",
+      "params": [
+        {
+          "name": "transcriptPath",
+          "type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "preload": {
+        "api": "window.api.speech.turnReplyText",
+        "source": "src/preload/api/speech/speech-bridge.ts:165",
+        "params": [
+          {
+            "name": "transcriptPath",
+            "type": "string",
+            "optional": false,
+            "rest": false
+          }
+        ],
+        "returns": "Promise<string | null>"
+      }
+    },
+    "speech:updateSpeakReplies": {
+      "source": "src/main/ipc/speak-replies-ipc.ts:39",
+      "params": [
+        {
+          "name": "update",
+          "type": "SpeakRepliesUpdate",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "preload": {
+        "api": "window.api.speech.updateSpeakReplies",
+        "source": "src/preload/api/speech/speech-bridge.ts:169",
+        "params": [
+          {
+            "name": "update",
+            "type": "SpeakRepliesUpdate",
+            "optional": false,
+            "rest": false
+          }
+        ],
+        "returns": "Promise<SpeakRepliesStatus>"
       }
     },
     "ssh:addPortForward": {
@@ -19798,37 +20174,37 @@
       }
     },
     "telemetry:acknowledgeBanner": {
-      "source": "src/main/ipc/telemetry.ts:160",
+      "source": "src/main/ipc/telemetry.ts:161",
       "params": [],
       "preload": {
         "api": "window.api.telemetryAcknowledgeBanner",
-        "source": "src/preload/index.ts:115",
+        "source": "src/preload/index.ts:116",
         "params": [],
         "returns": null
       }
     },
     "telemetry:assignBrowserExtensionsBanner": {
-      "source": "src/main/ipc/telemetry.ts:81",
+      "source": "src/main/ipc/telemetry.ts:82",
       "params": [],
       "preload": {
         "api": "window.api.telemetryAssignBrowserExtensionsBanner",
-        "source": "src/preload/index.ts:117",
+        "source": "src/preload/index.ts:118",
         "params": [],
         "returns": null
       }
     },
     "telemetry:getConsentState": {
-      "source": "src/main/ipc/telemetry.ts:152",
+      "source": "src/main/ipc/telemetry.ts:153",
       "params": [],
       "preload": {
         "api": "window.api.telemetryGetConsentState",
-        "source": "src/preload/index.ts:119",
+        "source": "src/preload/index.ts:120",
         "params": [],
         "returns": null
       }
     },
     "telemetry:setOptIn": {
-      "source": "src/main/ipc/telemetry.ts:130",
+      "source": "src/main/ipc/telemetry.ts:131",
       "params": [
         {
           "name": "optedIn",
@@ -19839,7 +20215,7 @@
       ],
       "preload": {
         "api": "window.api.telemetrySetOptIn",
-        "source": "src/preload/index.ts:113",
+        "source": "src/preload/index.ts:114",
         "params": [
           {
             "name": "optedIn",
@@ -19852,7 +20228,7 @@
       }
     },
     "telemetry:track": {
-      "source": "src/main/ipc/telemetry.ts:97",
+      "source": "src/main/ipc/telemetry.ts:98",
       "params": [
         {
           "name": "name",
@@ -19869,7 +20245,7 @@
       ],
       "preload": {
         "api": "window.api.telemetryTrack",
-        "source": "src/preload/index.ts:111",
+        "source": "src/preload/index.ts:112",
         "params": [
           {
             "name": "name",
@@ -19899,7 +20275,7 @@
       ],
       "preload": {
         "api": "window.api.app.writeTerminalRenderDesyncEvidence",
-        "source": "src/preload/api/app-bridge.ts:115",
+        "source": "src/preload/api/app-bridge.ts:123",
         "params": [
           {
             "name": "args",
@@ -20448,7 +20824,7 @@
       "params": [],
       "preload": {
         "api": "window.api.ui.isWindowActive",
-        "source": "src/preload/api/window-ui/ui-bridge-clipboard-and-window-controls.ts:227",
+        "source": "src/preload/api/window-ui/ui-bridge-clipboard-and-window-controls.ts:232",
         "params": [],
         "returns": "Promise<boolean>"
       }
@@ -20458,13 +20834,13 @@
       "params": null,
       "preload": {
         "api": "window.api.ui.isMaximized",
-        "source": "src/preload/api/window-ui/ui-bridge-clipboard-and-window-controls.ts:220",
+        "source": "src/preload/api/window-ui/ui-bridge-clipboard-and-window-controls.ts:225",
         "params": [],
         "returns": "Promise<boolean>"
       }
     },
     "workspaceCleanup:beginRemovalSnapshotPruneBatch": {
-      "source": "src/main/ipc/workspace-cleanup/workspace-cleanup.ts:140",
+      "source": "src/main/ipc/workspace-cleanup/workspace-cleanup.ts:141",
       "params": [
         {
           "name": "args",
@@ -20488,7 +20864,7 @@
       }
     },
     "workspaceCleanup:cancelScan": {
-      "source": "src/main/ipc/workspace-cleanup/workspace-cleanup.ts:106",
+      "source": "src/main/ipc/workspace-cleanup/workspace-cleanup.ts:107",
       "params": [
         {
           "name": "scanId",
@@ -20512,7 +20888,7 @@
       }
     },
     "workspaceCleanup:clearDismissals": {
-      "source": "src/main/ipc/workspace-cleanup/workspace-cleanup.ts:136",
+      "source": "src/main/ipc/workspace-cleanup/workspace-cleanup.ts:137",
       "params": [],
       "preload": {
         "api": "window.api.workspaceCleanup.clearDismissals",
@@ -20522,7 +20898,7 @@
       }
     },
     "workspaceCleanup:dismiss": {
-      "source": "src/main/ipc/workspace-cleanup/workspace-cleanup.ts:125",
+      "source": "src/main/ipc/workspace-cleanup/workspace-cleanup.ts:126",
       "params": [
         {
           "name": "args",
@@ -20546,7 +20922,7 @@
       }
     },
     "workspaceCleanup:finishRemovalSnapshotPruneBatch": {
-      "source": "src/main/ipc/workspace-cleanup/workspace-cleanup.ts:167",
+      "source": "src/main/ipc/workspace-cleanup/workspace-cleanup.ts:168",
       "params": [
         {
           "name": "args",
@@ -20570,7 +20946,7 @@
       }
     },
     "workspaceCleanup:getCachedScan": {
-      "source": "src/main/ipc/workspace-cleanup/workspace-cleanup.ts:116",
+      "source": "src/main/ipc/workspace-cleanup/workspace-cleanup.ts:117",
       "params": [],
       "preload": {
         "api": "window.api.workspaceCleanup.getCachedScan",
@@ -20580,7 +20956,7 @@
       }
     },
     "workspaceCleanup:recordRemovalSnapshotPrune": {
-      "source": "src/main/ipc/workspace-cleanup/workspace-cleanup.ts:151",
+      "source": "src/main/ipc/workspace-cleanup/workspace-cleanup.ts:152",
       "params": [
         {
           "name": "args",
@@ -21605,28 +21981,52 @@
         "returns": null
       }
     },
+    "wsl:confirmUnregisteredDistro": {
+      "source": "src/main/ipc/wsl/wsl-distro-unregistered-handler.ts:10",
+      "params": [
+        {
+          "name": "distro",
+          "type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "preload": {
+        "api": "window.api.wsl.confirmUnregisteredDistro",
+        "source": "src/preload/api/wsl/wsl-bridge.ts:9",
+        "params": [
+          {
+            "name": "distro",
+            "type": "string",
+            "optional": false,
+            "rest": false
+          }
+        ],
+        "returns": "Promise<boolean>"
+      }
+    },
     "wsl:isAvailable": {
-      "source": "src/main/ipc/app.ts:199",
+      "source": "src/main/ipc/app.ts:212",
       "params": [],
       "preload": {
         "api": "window.api.wsl.isAvailable",
-        "source": "src/preload/api/wsl/wsl-bridge.ts:5",
+        "source": "src/preload/api/wsl/wsl-bridge.ts:6",
         "params": [],
         "returns": "Promise<boolean>"
       }
     },
     "wsl:listDistros": {
-      "source": "src/main/ipc/app.ts:203",
+      "source": "src/main/ipc/app.ts:216",
       "params": [],
       "preload": {
         "api": "window.api.wsl.listDistros",
-        "source": "src/preload/api/wsl/wsl-bridge.ts:6",
+        "source": "src/preload/api/wsl/wsl-bridge.ts:7",
         "params": [],
         "returns": "Promise<string[]>"
       }
     },
     "wsl:resolveMappedDrivePath": {
-      "source": "src/main/ipc/app.ts:207",
+      "source": "src/main/ipc/app.ts:220",
       "params": [
         {
           "name": "mappedPath",
@@ -21637,7 +22037,7 @@
       ],
       "preload": {
         "api": "window.api.wsl.resolveMappedDrivePath",
-        "source": "src/preload/api/wsl/wsl-bridge.ts:8",
+        "source": "src/preload/api/wsl/wsl-bridge.ts:11",
         "params": [
           {
             "name": "path",
@@ -21649,29 +22049,12 @@
         "returns": "Promise<string | null>"
       }
     },
-    "wslDriveProject:convert": {
-      "source": "src/main/ipc/wsl/non-windows-wsl-ipc-stubs.ts:68",
+    "wslDriveProject:alignLineEndings": {
+      "source": "src/main/ipc/wsl/non-windows-wsl-ipc-stubs.ts:83",
       "params": [],
       "preload": {
-        "api": "window.api.wslDriveProject.convert",
-        "source": "src/preload/api/wsl/wsl-drive-project-bridge.ts:27",
-        "params": [
-          {
-            "name": "request",
-            "type": null,
-            "optional": false,
-            "rest": false
-          }
-        ],
-        "returns": null
-      }
-    },
-    "wslDriveProject:preview": {
-      "source": "src/main/ipc/wsl/non-windows-wsl-ipc-stubs.ts:65",
-      "params": [],
-      "preload": {
-        "api": "window.api.wslDriveProject.preview",
-        "source": "src/preload/api/wsl/wsl-drive-project-bridge.ts:26",
+        "api": "window.api.wslDriveProject.alignLineEndings",
+        "source": "src/preload/api/wsl/wsl-drive-project-bridge.ts:37",
         "params": [
           {
             "name": "projectId",
@@ -21683,12 +22066,76 @@
         "returns": null
       }
     },
+    "wslDriveProject:convert": {
+      "source": "src/main/ipc/wsl/non-windows-wsl-ipc-stubs.ts:73",
+      "params": [],
+      "preload": {
+        "api": "window.api.wslDriveProject.convert",
+        "source": "src/preload/api/wsl/wsl-drive-project-bridge.ts:34",
+        "params": [
+          {
+            "name": "request",
+            "type": null,
+            "optional": false,
+            "rest": false
+          }
+        ],
+        "returns": null
+      }
+    },
+    "wslDriveProject:mappedDrives": {
+      "source": "src/main/ipc/wsl/wsl-drive-project-handlers.ts:76",
+      "params": [
+        {
+          "name": "letters",
+          "type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "preload": {
+        "api": "window.api.wslDriveProject.mappedDrives",
+        "source": "src/preload/api/wsl/wsl-drive-project-bridge.ts:38",
+        "params": [
+          {
+            "name": "letters",
+            "type": null,
+            "optional": false,
+            "rest": false
+          }
+        ],
+        "returns": null
+      }
+    },
+    "wslDriveProject:preview": {
+      "source": "src/main/ipc/wsl/non-windows-wsl-ipc-stubs.ts:70",
+      "params": [],
+      "preload": {
+        "api": "window.api.wslDriveProject.preview",
+        "source": "src/preload/api/wsl/wsl-drive-project-bridge.ts:33",
+        "params": [
+          {
+            "name": "projectId",
+            "type": null,
+            "optional": false,
+            "rest": false
+          },
+          {
+            "name": "target",
+            "type": null,
+            "optional": false,
+            "rest": false
+          }
+        ],
+        "returns": null
+      }
+    },
     "wslDriveProject:repairWorktrees": {
-      "source": "src/main/ipc/wsl/non-windows-wsl-ipc-stubs.ts:71",
+      "source": "src/main/ipc/wsl/non-windows-wsl-ipc-stubs.ts:76",
       "params": [],
       "preload": {
         "api": "window.api.wslDriveProject.repairWorktrees",
-        "source": "src/preload/api/wsl/wsl-drive-project-bridge.ts:28",
+        "source": "src/preload/api/wsl/wsl-drive-project-bridge.ts:35",
         "params": [
           {
             "name": "request",
@@ -21701,7 +22148,7 @@
       }
     },
     "wslDriveUnc:convert": {
-      "source": "src/main/ipc/wsl/non-windows-wsl-ipc-stubs.ts:78",
+      "source": "src/main/ipc/wsl/non-windows-wsl-ipc-stubs.ts:86",
       "params": [],
       "preload": {
         "api": "window.api.wslDriveUnc.convert",
@@ -21733,7 +22180,7 @@
       }
     },
     "wslDriveUnc:recordStoreRewritten": {
-      "source": "src/main/ipc/wsl/non-windows-wsl-ipc-stubs.ts:81",
+      "source": "src/main/ipc/wsl/non-windows-wsl-ipc-stubs.ts:89",
       "params": [],
       "preload": {
         "api": "window.api.wslDriveUnc.recordStoreRewritten",
@@ -21754,7 +22201,7 @@
       "params": null,
       "preload": {
         "api": "wslHostsApi.add",
-        "source": "src/preload/api/wsl/wsl-hosts-api.ts:55",
+        "source": "src/preload/api/wsl/wsl-hosts-api.ts:57",
         "params": [
           {
             "name": "args",
@@ -21771,7 +22218,7 @@
       "params": null,
       "preload": {
         "api": "wslHostsApi.connect",
-        "source": "src/preload/api/wsl/wsl-hosts-api.ts:63",
+        "source": "src/preload/api/wsl/wsl-hosts-api.ts:65",
         "params": [
           {
             "name": "args",
@@ -21788,7 +22235,7 @@
       "params": null,
       "preload": {
         "api": "wslHostsApi.focusHost",
-        "source": "src/preload/api/wsl/wsl-hosts-api.ts:72",
+        "source": "src/preload/api/wsl/wsl-hosts-api.ts:74",
         "params": [
           {
             "name": "args",
@@ -21805,7 +22252,7 @@
       "params": null,
       "preload": {
         "api": "wslHostsApi.getCapability",
-        "source": "src/preload/api/wsl/wsl-hosts-api.ts:47",
+        "source": "src/preload/api/wsl/wsl-hosts-api.ts:49",
         "params": [],
         "returns": null
       }
@@ -21815,7 +22262,7 @@
       "params": null,
       "preload": {
         "api": "wslHostsApi.getConnectOnLaunch",
-        "source": "src/preload/api/wsl/wsl-hosts-api.ts:73",
+        "source": "src/preload/api/wsl/wsl-hosts-api.ts:75",
         "params": [],
         "returns": null
       }
@@ -21825,7 +22272,7 @@
       "params": null,
       "preload": {
         "api": "wslHostsApi.getStatuses",
-        "source": "src/preload/api/wsl/wsl-hosts-api.ts:64",
+        "source": "src/preload/api/wsl/wsl-hosts-api.ts:66",
         "params": [],
         "returns": null
       }
@@ -21835,7 +22282,7 @@
       "params": null,
       "preload": {
         "api": "wslHostsApi.listDistros",
-        "source": "src/preload/api/wsl/wsl-hosts-api.ts:54",
+        "source": "src/preload/api/wsl/wsl-hosts-api.ts:56",
         "params": [],
         "returns": null
       }
@@ -21845,7 +22292,7 @@
       "params": null,
       "preload": {
         "api": "wslHostsApi.remove",
-        "source": "src/preload/api/wsl/wsl-hosts-api.ts:62",
+        "source": "src/preload/api/wsl/wsl-hosts-api.ts:64",
         "params": [
           {
             "name": "args",
@@ -21862,7 +22309,7 @@
       "params": null,
       "preload": {
         "api": "wslHostsApi.setConnectOnLaunch",
-        "source": "src/preload/api/wsl/wsl-hosts-api.ts:74",
+        "source": "src/preload/api/wsl/wsl-hosts-api.ts:76",
         "params": [
           {
             "name": "args",
@@ -21879,7 +22326,7 @@
       "params": null,
       "preload": {
         "api": "wslHostsApi.setVisibleWork",
-        "source": "src/preload/api/wsl/wsl-hosts-api.ts:71",
+        "source": "src/preload/api/wsl/wsl-hosts-api.ts:73",
         "params": [
           {
             "name": "args",
@@ -21892,7 +22339,7 @@
       }
     },
     "wslMove:cancel": {
-      "source": "src/main/ipc/wsl/wsl-move-handlers.ts:157",
+      "source": "src/main/ipc/wsl/wsl-move-handlers.ts:182",
       "params": [
         {
           "name": "distro",
@@ -21903,7 +22350,7 @@
       ],
       "preload": {
         "api": "window.api.wslMove.cancel",
-        "source": "src/preload/api/wsl/wsl-move-bridge.ts:83",
+        "source": "src/preload/api/wsl/wsl-move-bridge.ts:78",
         "params": [
           {
             "name": "distro",
@@ -21915,42 +22362,59 @@
         "returns": null
       }
     },
+    "wslMove:distroRegistrations": {
+      "source": "src/main/ipc/wsl/non-windows-wsl-ipc-stubs.ts:69",
+      "params": [],
+      "preload": {
+        "api": "window.api.wslMove.distroRegistrations",
+        "source": "src/preload/api/wsl/wsl-move-bridge.ts:80",
+        "params": [
+          {
+            "name": "request",
+            "type": null,
+            "optional": false,
+            "rest": false
+          }
+        ],
+        "returns": null
+      }
+    },
     "wslMove:isRunning": {
-      "source": "src/main/ipc/wsl/wsl-move-handlers.ts:156",
+      "source": "src/main/ipc/wsl/wsl-move-handlers.ts:181",
       "params": [],
       "preload": {
         "api": "window.api.wslMove.isRunning",
-        "source": "src/preload/api/wsl/wsl-move-bridge.ts:85",
+        "source": "src/preload/api/wsl/wsl-move-bridge.ts:81",
         "params": [],
         "returns": null
       }
     },
     "wslMove:listPendingRendererRewrites": {
-      "source": "src/main/ipc/wsl/wsl-move-handlers.ts:72",
+      "source": "src/main/ipc/wsl/wsl-move-handlers.ts:73",
       "params": [],
       "preload": {
         "api": "window.api.wslMove.listPendingRendererRewrites",
-        "source": "src/preload/api/wsl/wsl-move-bridge.ts:92",
+        "source": "src/preload/api/wsl/wsl-move-bridge.ts:88",
         "params": [],
         "returns": null
       }
     },
     "wslMove:listUnfinished": {
-      "source": "src/main/ipc/wsl/wsl-move-handlers.ts:152",
+      "source": "src/main/ipc/wsl/wsl-move-handlers.ts:164",
       "params": [],
       "preload": {
         "api": "window.api.wslMove.listUnfinished",
-        "source": "src/preload/api/wsl/wsl-move-bridge.ts:84",
+        "source": "src/preload/api/wsl/wsl-move-bridge.ts:79",
         "params": [],
         "returns": null
       }
     },
     "wslMove:preview": {
-      "source": "src/main/ipc/wsl/non-windows-wsl-ipc-stubs.ts:52",
+      "source": "src/main/ipc/wsl/non-windows-wsl-ipc-stubs.ts:56",
       "params": [],
       "preload": {
         "api": "window.api.wslMove.preview",
-        "source": "src/preload/api/wsl/wsl-move-bridge.ts:81",
+        "source": "src/preload/api/wsl/wsl-move-bridge.ts:76",
         "params": [
           {
             "name": "request",
@@ -21963,11 +22427,11 @@
       }
     },
     "wslMove:recordStoreRewritten": {
-      "source": "src/main/ipc/wsl/non-windows-wsl-ipc-stubs.ts:48",
+      "source": "src/main/ipc/wsl/non-windows-wsl-ipc-stubs.ts:52",
       "params": [],
       "preload": {
         "api": "window.api.wslMove.recordStoreRewritten",
-        "source": "src/preload/api/wsl/wsl-move-bridge.ts:93",
+        "source": "src/preload/api/wsl/wsl-move-bridge.ts:89",
         "params": [
           {
             "name": "request",
@@ -21980,11 +22444,11 @@
       }
     },
     "wslMove:repairWindowsGitWorktrees": {
-      "source": "src/main/ipc/wsl/non-windows-wsl-ipc-stubs.ts:74",
+      "source": "src/main/ipc/wsl/non-windows-wsl-ipc-stubs.ts:79",
       "params": [],
       "preload": {
         "api": "window.api.wslMove.repairWindowsGitWorktrees",
-        "source": "src/preload/api/wsl/wsl-move-bridge.ts:96",
+        "source": "src/preload/api/wsl/wsl-move-bridge.ts:91",
         "params": [
           {
             "name": "request",
@@ -21997,11 +22461,11 @@
       }
     },
     "wslMove:start": {
-      "source": "src/main/ipc/wsl/non-windows-wsl-ipc-stubs.ts:56",
+      "source": "src/main/ipc/wsl/non-windows-wsl-ipc-stubs.ts:60",
       "params": [],
       "preload": {
         "api": "window.api.wslMove.start",
-        "source": "src/preload/api/wsl/wsl-move-bridge.ts:82",
+        "source": "src/preload/api/wsl/wsl-move-bridge.ts:77",
         "params": [
           {
             "name": "request",
@@ -22014,24 +22478,12 @@
       }
     },
     "wslMove:useProjectHereAgain": {
-      "source": "src/main/ipc/wsl/non-windows-wsl-ipc-stubs.ts:60",
+      "source": "src/main/ipc/wsl/non-windows-wsl-ipc-stubs.ts:64",
       "params": [],
-      "preload": {
-        "api": "window.api.wslMove.useProjectHereAgain",
-        "source": "src/preload/api/wsl/wsl-move-bridge.ts:94",
-        "params": [
-          {
-            "name": "project",
-            "type": null,
-            "optional": false,
-            "rest": false
-          }
-        ],
-        "returns": null
-      }
+      "preload": null
     },
     "wslMoveOrchestrator:answerSleptPanes": {
-      "source": "src/main/ipc/wsl/wsl-move-orchestrator-wiring.ts:251",
+      "source": "src/main/ipc/wsl/wsl-move-orchestrator-wiring.ts:272",
       "params": [
         {
           "name": "request",
@@ -22042,7 +22494,7 @@
       ],
       "preload": {
         "api": "window.api.wslMove.answerOrchestratorSleptPanes",
-        "source": "src/preload/api/wsl/wsl-move-bridge.ts:119",
+        "source": "src/preload/api/wsl/wsl-move-bridge.ts:116",
         "params": [
           {
             "name": "requestId",
@@ -22061,17 +22513,17 @@
       }
     },
     "wslMoveOrchestrator:list": {
-      "source": "src/main/ipc/wsl/wsl-move-orchestrator-wiring.ts:205",
+      "source": "src/main/ipc/wsl/wsl-move-orchestrator-wiring.ts:221",
       "params": [],
       "preload": {
         "api": "window.api.wslMove.listOrchestrator",
-        "source": "src/preload/api/wsl/wsl-move-bridge.ts:97",
+        "source": "src/preload/api/wsl/wsl-move-bridge.ts:92",
         "params": [],
         "returns": null
       }
     },
     "wslMoveOrchestrator:projectOpened": {
-      "source": "src/main/ipc/wsl/wsl-move-orchestrator-wiring.ts:210",
+      "source": "src/main/ipc/wsl/wsl-move-orchestrator-wiring.ts:226",
       "params": [
         {
           "name": "distro",
@@ -22082,7 +22534,7 @@
       ],
       "preload": {
         "api": "window.api.wslMove.orchestratorProjectOpened",
-        "source": "src/preload/api/wsl/wsl-move-bridge.ts:101",
+        "source": "src/preload/api/wsl/wsl-move-bridge.ts:96",
         "params": [
           {
             "name": "distro",
@@ -22094,12 +22546,29 @@
         "returns": null
       }
     },
+    "wslMoveOrchestrator:sleptPanesReady": {
+      "source": "src/main/ipc/wsl/wsl-move-orchestrator-wiring.ts:267",
+      "params": [],
+      "preload": {
+        "api": "window.api.wslMove.onOrchestratorSleptPanesRequest",
+        "source": "src/preload/api/wsl/wsl-move-bridge.ts:111",
+        "params": [
+          {
+            "name": "listener",
+            "type": null,
+            "optional": false,
+            "rest": false
+          }
+        ],
+        "returns": null
+      }
+    },
     "wslMoveOrchestrator:userAction": {
-      "source": "src/main/ipc/wsl/non-windows-wsl-ipc-stubs.ts:64",
+      "source": "src/main/ipc/wsl/non-windows-wsl-ipc-stubs.ts:68",
       "params": [],
       "preload": {
         "api": "window.api.wslMove.orchestratorUserAction",
-        "source": "src/preload/api/wsl/wsl-move-bridge.ts:99",
+        "source": "src/preload/api/wsl/wsl-move-bridge.ts:94",
         "params": [
           {
             "name": "request",
@@ -22242,6 +22711,7 @@
     "bots.tools.signIn.finish",
     "bots.tools.signIn.start",
     "bots.tools.signIn.wait",
+    "bots.update",
     "bots.work.forget",
     "bots.work.list",
     "browser.back",
@@ -22522,6 +22992,10 @@
     "plugins.shotReplay",
     "plugins.uninstall",
     "plugins.update",
+    "preferences.get",
+    "preferences.shortcuts.list",
+    "preferences.shortcuts.set",
+    "preferences.update",
     "preflight.agentModels",
     "preflight.detectAgents",
     "preflight.installedAgents",
@@ -22550,9 +23024,15 @@
     "settings.update",
     "skills.discover",
     "skills.share",
+    "speech.dictation.setup",
     "speech.openAiKey.clear",
     "speech.openAiKey.set",
     "speech.openAiKey.status",
+    "speech.speak.configure",
+    "speech.speak.credentials",
+    "speech.speak.say",
+    "speech.speak.status",
+    "speech.speak.stop",
     "ssh.getState",
     "ssh.listTargetSummaries",
     "ssh.listTargets",
