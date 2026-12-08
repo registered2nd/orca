@@ -2,7 +2,8 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { setMainHttpClient } from '../../../network/http-client'
+import { setMainHttpClient, type MainHttpClient } from '../../../network/http-client'
+import type { NetworkProxySettings } from '../../../../shared/network/network-proxy'
 import { PROXY_ENVIRONMENT_KEYS } from '../../../../shared/network/network-proxy'
 import {
   getClaudeResetOffers,
@@ -21,9 +22,11 @@ import { supplementCodexRateLimitResetCredits } from '../codex/codex-reset-credi
 import { RateLimitService } from '../../service/rate-limit-service'
 import type * as ProxyModule from './claude-settings-proxy'
 
-const proxyHook: { override: null | (() => Promise<null>) } = vi.hoisted(() => ({
-  override: null
-}))
+const proxyHook: { override: null | (() => Promise<NetworkProxySettings | null>) } = vi.hoisted(
+  () => ({
+    override: null
+  })
+)
 
 const cliVersionHook: { value: string | null; override: null | (() => Promise<string | null>) } =
   vi.hoisted(() => ({
@@ -52,8 +55,9 @@ vi.mock('./claude-settings-proxy', async (importOriginal) => {
   const actual = await importOriginal<typeof ProxyModule>()
   return {
     ...actual,
-    readClaudeSettingsProxy: (...args: Parameters<typeof actual.readClaudeSettingsProxy>) =>
-      proxyHook.override ? proxyHook.override() : actual.readClaudeSettingsProxy(...args)
+    // Fork (hub EW1276): a token leaves only through Claude's proxy; these tests give every login one.
+    readClaudeOAuthProxy: () =>
+      proxyHook.override ? proxyHook.override() : Promise.resolve(TEST_PROXY)
   }
 })
 
@@ -61,6 +65,19 @@ vi.mock('./claude-oauth-credentials', () => ({
   readClaudeOAuthCredentials: async () => ({ token: 'test-token', source: 'credentials-file' }),
   resolveClaudeOAuthCredentialReadOptions: () => undefined
 }))
+
+const TEST_PROXY: NetworkProxySettings = {
+  httpProxyUrl: 'http://127.0.0.1:7890',
+  httpProxyBypassRules: ''
+}
+
+// Fork (hub EW1276): Claude OAuth requests go out only through fetchThroughProxy; hand them to the test's fetch.
+function setRoutedHttpClient(client: MainHttpClient): void {
+  setMainHttpClient({
+    ...client,
+    fetchThroughProxy: (_proxy, url, init) => client.fetch(url, init)
+  })
+}
 
 const NOW = Date.parse('2026-12-06T12:00:00Z')
 const EARLY = '2026-12-10T00:00:00Z'
@@ -254,7 +271,7 @@ describe('fetchActiveClaudeRateLimits grant read gating, headers, logging, and 4
         ]
       }
     }
-    setMainHttpClient({
+    setRoutedHttpClient({
       fetch: async (input, init) => {
         const url = String(input)
         requests.push({ url, headers: Object.fromEntries(new Headers(init?.headers).entries()) })
@@ -425,7 +442,7 @@ describe('claimClaudeResetGrant and org UUID folder isolation', () => {
     const calls: { url: string; body: unknown; headers: Record<string, string> }[] = []
     let nextResponse: () => Response | Promise<Response> = () =>
       Response.json({ result: 'reset', resets_left: 1, cleared: ['five_hour'] })
-    setMainHttpClient({
+    setRoutedHttpClient({
       fetch: async (input, init) => {
         calls.push({
           url: String(input),
@@ -439,6 +456,7 @@ describe('claimClaudeResetGrant and org UUID folder isolation', () => {
 
     expect(
       await claimClaudeResetGrant({
+        account: { configDir: tempDir },
         token: 'tok',
         organizationUuid: '../admin',
         grantId: 'g_1',
@@ -447,6 +465,7 @@ describe('claimClaudeResetGrant and org UUID folder isolation', () => {
     ).toBe('authError')
     expect(
       await claimClaudeResetGrant({
+        account: { configDir: tempDir },
         token: 'tok',
         organizationUuid: 'org-1',
         grantId: 'BAD/GRANT',
@@ -455,6 +474,7 @@ describe('claimClaudeResetGrant and org UUID folder isolation', () => {
     ).toBe('failed')
     expect(
       await claimClaudeResetGrant({
+        account: { configDir: tempDir },
         token: 'tok',
         organizationUuid: 'org-1',
         grantId: 'g_1',
@@ -465,6 +485,7 @@ describe('claimClaudeResetGrant and org UUID folder isolation', () => {
 
     expect(
       await claimClaudeResetGrant({
+        account: { configDir: tempDir },
         token: 'tok',
         organizationUuid: 'org-1',
         grantId: 'g_1',
@@ -481,6 +502,7 @@ describe('claimClaudeResetGrant and org UUID folder isolation', () => {
     const callsBeforeUnknown = calls.length
     expect(
       await claimClaudeResetGrant({
+        account: { configDir: tempDir },
         token: 'tok',
         organizationUuid: 'org-1',
         grantId: 'g_1',
@@ -500,6 +522,7 @@ describe('claimClaudeResetGrant and org UUID folder isolation', () => {
       })
     expect(
       await claimClaudeResetGrant({
+        account: { configDir: tempDir },
         token: 'secret-redeem-token',
         organizationUuid: 'org-1',
         grantId: 'g_1',
@@ -535,6 +558,7 @@ describe('claimClaudeResetGrant and org UUID folder isolation', () => {
     for (const [responder, expected, retryable] of cases) {
       nextResponse = responder
       const outcome = await claimClaudeResetGrant({
+        account: { configDir: tempDir },
         token: 'tok',
         organizationUuid: 'org-1',
         grantId: 'g_1',
@@ -560,7 +584,7 @@ describe('RateLimitService.useClaudeResetGrant lifetime, offer validity, and liv
     )
     let getCount = 0
     let postCount = 0
-    setMainHttpClient({
+    setRoutedHttpClient({
       fetch: async (input, init) => {
         const url = String(input)
         if (init?.method === 'POST') {
@@ -649,7 +673,7 @@ describe('RateLimitService.useClaudeResetGrant lifetime, offer validity, and liv
 
     // Account switch during async proxy preparation aborts before transport dispatch.
     const proxyStarted = Promise.withResolvers<void>()
-    const proxyGate = Promise.withResolvers<null>()
+    const proxyGate = Promise.withResolvers<NetworkProxySettings | null>()
     proxyHook.override = () => {
       proxyStarted.resolve()
       return proxyGate.promise
@@ -662,7 +686,7 @@ describe('RateLimitService.useClaudeResetGrant lifetime, offer validity, and liv
     await proxyStarted.promise
     setSelected('acct-2')
     proxyHook.override = null
-    proxyGate.resolve(null)
+    proxyGate.resolve(TEST_PROXY)
     expect((await switchedSpend).outcome).toBe('staleOffer')
     expect(counts().postCount).toBe(0)
     setSelected('acct-1')
