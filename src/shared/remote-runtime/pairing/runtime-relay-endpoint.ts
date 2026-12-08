@@ -18,21 +18,18 @@ export function runtimeRelayPairingTestSwitchOn(): boolean {
   return unshippedTestSwitchOn(RUNTIME_RELAY_PAIRING_TEST_SWITCH)
 }
 
-/** Token auth carries capabilities on direct sockets; over Relay only for the test pairing, so a
- *  phone's Relay auth keeps the exact v2 key set every host accepts. */
-export function hostReadsTokenCapabilities(transport: 'direct' | 'relay'): boolean {
-  return transport === 'direct' || runtimeRelayPairingTestSwitchOn()
+/** Token auth carries capabilities on direct sockets and over Relay; over Relay the host takes them
+ *  from a paired computer only, so a phone's Relay auth keeps the exact v2 key set. */
+export function hostReadsTokenCapabilities(_transport: 'direct' | 'relay'): boolean {
+  return true
 }
 
-/** Under the test switch, a paired desktop with a Relay binding reaches its host over Relay. */
+/** A paired desktop with a Relay binding reaches its host over Relay: it paired with a Relay link
+ *  (`mobile:getRuntimeRelayPairingUrl`), or with a test pairing under the switch. */
 export function isTestRelayRuntimeDevice(
   device: { scope: string; relayBinding?: unknown } | null | undefined
 ): boolean {
-  return (
-    device?.scope === 'runtime' &&
-    device.relayBinding !== undefined &&
-    runtimeRelayPairingTestSwitchOn()
-  )
+  return device?.scope === 'runtime' && device.relayBinding !== undefined
 }
 
 const RuntimeRelayReachSchema = lazyZodSchema(() =>

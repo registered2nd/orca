@@ -12,11 +12,8 @@ import {
   type RemoteRuntimeClientHandshake
 } from '../remote-runtime-client-framing'
 import { RemoteRuntimeClientError } from '../remote-runtime-client-error'
-import {
-  remoteRuntimeConnectFailureMessage,
-  remoteRuntimeConnectOptions
-} from '../remote-runtime-connect-bound'
-import { REMOTE_RUNTIME_MAX_WEBSOCKET_FRAME_BYTES } from '../remote-runtime-memory-limits'
+import { remoteRuntimeConnectFailureMessage } from '../remote-runtime-connect-bound'
+import { createBoundedRemoteRuntimeWebSocket } from '../relay/remote-runtime-relay-socket'
 import {
   releaseRemoteRuntimePreparedRequest,
   takeRemoteRuntimePreparedRequest
@@ -234,10 +231,7 @@ export async function sendRemoteRuntimeRequestOnOwnSocket<TResult>(
           return
         }
         try {
-          ws = new WebSocket(
-            connection.endpoint,
-            remoteRuntimeConnectOptions({ maxPayload: REMOTE_RUNTIME_MAX_WEBSOCKET_FRAME_BYTES })
-          )
+          ws = createBoundedRemoteRuntimeWebSocket(connection)
         } catch (error) {
           const message = error instanceof Error ? error.message : String(error)
           return finishError(
@@ -304,6 +298,7 @@ export async function sendRemoteRuntimeRequestOnOwnSocket<TResult>(
     : withRemoteRuntimeFramingFallback(connection.hostPublicKeyB64, {
         attempt,
         signal,
+        relay: connection.relay,
         readStatus: (handshake) =>
           sendRemoteRuntimeRequestOnOwnSocket<RuntimeStatus>(
             connection,
