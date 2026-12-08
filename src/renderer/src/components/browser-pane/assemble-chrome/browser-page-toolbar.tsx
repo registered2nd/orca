@@ -151,6 +151,7 @@ export function BrowserPageToolbar({
   return (
     <BrowserChromeToolbar
       showTourAnchors
+      showAskButton
       controls={{
         canGoBack: canGoBack || Boolean(convertedFrom),
         canGoForward: canGoForward || Boolean(convertedTo),

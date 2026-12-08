@@ -37,6 +37,11 @@ export const LAZY_INTEGRATION_RPC_METHOD_GROUPS: readonly LazyRpcMethodGroup[] =
     async () => (await import('./emulator/emulator')).EMULATOR_METHODS
   ),
   prefixRpcMethodGroup(['speech.'], async () => (await import('./speech/speech')).SPEECH_METHODS),
+  // Fork-only: `orca settings` / `orca shortcut`.
+  prefixRpcMethodGroup(
+    ['preferences.'],
+    async () => (await import('./preferences/preferences')).PREFERENCES_METHODS
+  ),
   prefixRpcMethodGroup(
     ['gitlab.'],
     async () => (await import('./source-control/gitlab/gitlab')).GITLAB_METHODS

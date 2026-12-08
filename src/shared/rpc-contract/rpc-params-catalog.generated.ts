@@ -862,6 +862,7 @@ import {
   PluginUpdateParams,
   PluginsPanelActionParams
 } from './plugins/plugins-params'
+import { KeybindingSet, PreferencesUpdate } from './preferences/preferences-params'
 import {
   PreflightAgentDetection,
   PreflightAgentModels,
@@ -1010,6 +1011,11 @@ import {
   HostedReviewDetectProvider,
   HostedReviewForBranch
 } from './source-control/hosted-review-params'
+import {
+  SpeakAzureCredentials,
+  SpeakRepliesConfigure,
+  SpeakSay
+} from './speech/speak-replies-params'
 import {
   DictationChunk,
   DictationHandle,
@@ -2286,6 +2292,10 @@ export const RPC_PARAMS_BY_METHOD = {
   'plugins.shotReplay': PluginShotReplayParams,
   'plugins.uninstall': PluginUninstallParams,
   'plugins.update': PluginUpdateParams,
+  'preferences.get': null,
+  'preferences.shortcuts.list': null,
+  'preferences.shortcuts.set': KeybindingSet,
+  'preferences.update': PreferencesUpdate,
   'preflight.agentModels': PreflightAgentModels,
   'preflight.check': PreflightCheck,
   'preflight.detectAgents': PreflightProjectAgentDetection,
@@ -2420,6 +2430,11 @@ export const RPC_PARAMS_BY_METHOD = {
   'speech.openAiKey.clear': null,
   'speech.openAiKey.set': OpenAiSpeechKeySet,
   'speech.openAiKey.status': null,
+  'speech.speak.configure': SpeakRepliesConfigure,
+  'speech.speak.credentials': SpeakAzureCredentials,
+  'speech.speak.say': SpeakSay,
+  'speech.speak.status': null,
+  'speech.speak.stop': null,
   'ssh.addTarget': SshTargetAdd,
   'ssh.browseDir': SshBrowseDir,
   'ssh.connect': SshConnect,

@@ -9,6 +9,17 @@ import {
   SpeechModelDelete,
   SpeechSetupRead
 } from '../../../../../shared/rpc-contract/speech/speech-params'
+import {
+  SpeakAzureCredentials,
+  SpeakRepliesConfigure,
+  SpeakSay
+} from '../../../../../shared/rpc-contract/speech/speak-replies-params'
+import {
+  getSpeakRepliesStatus,
+  sendSpeakControl,
+  setAzureSpeechCredentials,
+  updateSpeakReplies
+} from '../../../../speech/speak-replies-service'
 
 export const SPEECH_METHODS = [
   defineMethod({
@@ -100,5 +111,46 @@ export const SPEECH_METHODS = [
     share: 'not-shared',
     params: null,
     handler: async (_params, { runtime }) => runtime.clearOpenAiSpeechKey()
+  }),
+  defineMethod({
+    name: 'speech.speak.status',
+    permission: 'workspace',
+    share: 'not-shared',
+    params: null,
+    handler: () => getSpeakRepliesStatus()
+  }),
+  defineMethod({
+    name: 'speech.speak.configure',
+    permission: 'settings-write',
+    share: 'not-shared',
+    params: SpeakRepliesConfigure,
+    handler: (params) => updateSpeakReplies(params)
+  }),
+  defineMethod({
+    name: 'speech.speak.credentials',
+    permission: 'settings-write',
+    share: 'not-shared',
+    params: SpeakAzureCredentials,
+    handler: (params) => setAzureSpeechCredentials(params.key, params.region)
+  }),
+  defineMethod({
+    name: 'speech.speak.stop',
+    permission: 'workspace',
+    share: 'not-shared',
+    params: null,
+    handler: () => {
+      sendSpeakControl({ action: 'stop' })
+      return { stopped: true }
+    }
+  }),
+  defineMethod({
+    name: 'speech.speak.say',
+    permission: 'workspace',
+    share: 'not-shared',
+    params: SpeakSay,
+    handler: (params) => {
+      sendSpeakControl({ action: 'say', text: params.text })
+      return { queued: true }
+    }
   })
 ]
