@@ -21,7 +21,7 @@ export const TERMINAL_SEND_COMMAND_SPEC: CommandSpec = {
     "Without --enter, --text is written to the PTY verbatim, so control bytes pass through (Bash/Zsh: --text $'\\x1b' for Escape, $'\\x15' for Ctrl+U).",
     'With --enter and without --interrupt, a prompt to a recognized running agent is bracketed-pasted and embedded Escape bytes are made inert.',
     'agent_prompt_blocked means the agent shows a permission or trust menu. Only a person may answer it: tell the user, and never answer it for another agent.',
-    'For a text-plus-Enter agent prompt, the result separates input acceptance from observed submission and turn start: stage input_accepted, then turn_started once the turn is proven.',
+    'For a text-plus-Enter agent prompt, the result separates input acceptance from observed submission and turn start: stage input_accepted, then turn_started once the turn is proven, or queued when the agent was mid-turn and took the prompt out of its composer (it runs within that turn or after it, so no turn start of its own may follow, and the receipt carries no warning).',
     'Without --wait-submit nothing is observed, so a result that stops at input_accepted is expected. Its warning means unproven, not failed; do not send again.',
     '--wait-submit only observes the accepted prompt for the requested duration; timeout returns the queued/input-accepted receipt and never resends.',
     'After an ambiguous transport failure, reissue the exact command with the reported --retry-request ID. The ID is bound to the prompt payload and exact terminal process incarnation.',
