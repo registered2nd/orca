@@ -36,6 +36,14 @@ vi.mock(import('../../../codex/history/index/codex-state-db-off-main'), async (i
   }
 })
 
+// Fork (hub EW1276): Orca's own Codex reads stay off; these tests cover upstream's dormant path.
+vi.mock('./codex-account-reads-off', () => ({
+  ORCA_SENDS_NO_CODEX_ACCOUNT_READS: false,
+  CODEX_ACCOUNT_READS_OFF_MESSAGE: '',
+  codexAccountReadsOff: () => null,
+  throwIfCodexAccountReadsOff: () => {}
+}))
+
 import { setDefaultProxySessionResolver } from '../../../network/electron-default-proxy-session'
 import { consumeCodexRateLimitResetCredit, fetchCodexRateLimits } from './codex-fetcher'
 import { readCodexRateLimitsViaRpc } from './codex-rpc-rate-limit-probe'
