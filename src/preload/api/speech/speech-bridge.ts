@@ -6,6 +6,10 @@ import type {
   DictationContext,
   OpenAiCompatibleSpeechProvider,
   OpenAiCompatibleSpeechProviderSummary,
+  SpeakControlEvent,
+  SpeakRepliesStatus,
+  SpeakRepliesUpdate,
+  SpeakSynthesisResult,
   SpeechAudioPortMessage,
   SpeechErrorEvent,
   SpeechLifecycleEvent,
@@ -148,5 +152,20 @@ export const speechApi = {
     const listener = (_event: Electron.IpcRendererEvent, data: SpeechErrorEvent): void =>
       callback(data)
     return subscribeToIpc('speech:error', listener)
+  },
+  synthesizeReply: (text: string): Promise<SpeakSynthesisResult> =>
+    ipcRenderer.invoke('speech:synthesizeReply', text),
+  turnReplyText: (transcriptPath: string): Promise<string | null> =>
+    ipcRenderer.invoke('speech:turnReplyText', transcriptPath),
+  getSpeakRepliesStatus: (): Promise<SpeakRepliesStatus> =>
+    ipcRenderer.invoke('speech:getSpeakRepliesStatus'),
+  updateSpeakReplies: (update: SpeakRepliesUpdate): Promise<SpeakRepliesStatus> =>
+    ipcRenderer.invoke('speech:updateSpeakReplies', update),
+  setAzureSpeechCredentials: (key: string | null, region?: string): Promise<SpeakRepliesStatus> =>
+    ipcRenderer.invoke('speech:setAzureSpeechCredentials', key, region),
+  onSpeakControl: (callback: (event: SpeakControlEvent) => void): (() => void) => {
+    const listener = (_event: Electron.IpcRendererEvent, data: SpeakControlEvent): void =>
+      callback(data)
+    return subscribeToIpc('speech:speakControl', listener)
   }
 } satisfies PreloadApi['speech']
