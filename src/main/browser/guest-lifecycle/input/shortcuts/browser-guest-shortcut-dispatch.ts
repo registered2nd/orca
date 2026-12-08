@@ -19,6 +19,7 @@ import {
   shortcutProducesText,
   textInputOwnsComposition
 } from '../../../../../shared/keybindings/text-input-shortcut-policy'
+import { handleSpeakRepliesShortcut } from '../../../../speech/speak-replies-shortcut'
 
 export type ShouldForwardDictationShortcut = () => boolean
 export type IsMobileEmulatorEnabled = () => boolean
@@ -56,6 +57,9 @@ export function forwardGuestShortcutInput(
     floatingWorkspaceShortcutsActive: ctx.getFloatingWorkspaceShortcutsActive?.() === true
   })
 ): boolean {
+  if (handleSpeakRepliesShortcut(event, input, ctx.getKeybindings?.())) {
+    return true
+  }
   const {
     browserTabId,
     resolveRenderer,
