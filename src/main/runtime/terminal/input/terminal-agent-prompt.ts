@@ -27,7 +27,7 @@ import {
   settleAcceptedAgentPromptDelivery,
   verifyAgentPromptSubmission
 } from './agent-prompt-submission-verification'
-import { OrcaRuntimeWithAgentPromptWriteGuards } from './terminal-agent-prompt-guards'
+import { OrcaRuntimeWithObserveQueuedAgentPrompt } from './terminal-agent-prompt-queued'
 import type { OrcaRuntimeWithCreateAgentPromptRenderGate } from './terminal-agent-prompt-render'
 import {
   prepareWindowsAntigravityPromptWrite,
@@ -35,7 +35,7 @@ import {
 } from './windows-antigravity-prompt-file'
 import { isShellInFront } from './terminal-command-paint-record'
 
-export abstract class OrcaRuntimeWithWriteTerminalAgentPrompt extends OrcaRuntimeWithAgentPromptWriteGuards {
+export abstract class OrcaRuntimeWithWriteTerminalAgentPrompt extends OrcaRuntimeWithObserveQueuedAgentPrompt {
   protected abstract createAgentPromptRenderGate(
     ...args: Parameters<OrcaRuntimeWithCreateAgentPromptRenderGate['createAgentPromptRenderGate']>
   ): ReturnType<OrcaRuntimeWithCreateAgentPromptRenderGate['createAgentPromptRenderGate']>
@@ -303,6 +303,6 @@ export abstract class OrcaRuntimeWithWriteTerminalAgentPrompt extends OrcaRuntim
       signal: observationSignal,
       timeoutMs: options.observationTimeoutMs ?? effectTimeoutMs
     })
-    return { submits, bytesWritten, prompt }
+    return this.settleQueued(ptyId, baseline, { submits, bytesWritten, prompt })
   }
 }
