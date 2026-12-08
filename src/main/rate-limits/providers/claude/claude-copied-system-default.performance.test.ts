@@ -159,9 +159,14 @@ describe('System Default Claude usage copied-login check perf contract (STA-2543
     })
     installClaudeProfileRouter(router)
 
+    // Fork (hub EW1276): a login's token leaves only through the proxy Claude uses with it.
+    writeJson(join(systemConfigDir, 'settings.json'), {
+      env: { HTTPS_PROXY: 'http://127.0.0.1:7890' }
+    })
     httpFetch = vi.fn(async () => Response.json({ five_hour: { utilization: 18 } }))
     setMainHttpClient({
       fetch: httpFetch,
+      fetchThroughProxy: httpFetch,
       proxySession: () => null
     })
   })
