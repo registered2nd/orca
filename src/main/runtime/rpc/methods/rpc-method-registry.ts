@@ -1,5 +1,7 @@
 import { EAGER_CORE_RPC_METHODS, EAGER_SERVICE_RPC_METHODS } from './eager-rpc-method-registry'
 import { DESKTOP_WINDOW_METHODS } from './host-management/desktop-window'
+import { APP_FUNCTION_METHODS } from './app-functions/app-functions'
+import { APP_UI_METHODS } from './app-functions/app-ui'
 import { AGENT_HOOK_METHODS } from './agent-hooks/agent-hooks'
 import { HOST_CAPABILITY_METHODS } from './host-management/host-capabilities'
 import { RUNTIME_CLIENT_CAPABILITY_METHODS } from './client-events/runtime-client-capabilities'
@@ -97,6 +99,8 @@ import { NATIVE_CHAT_METHODS } from './native-chat/native-chat'
 const CORE_RPC_METHODS = [
   ...EAGER_CORE_RPC_METHODS,
   ...DESKTOP_WINDOW_METHODS,
+  ...APP_FUNCTION_METHODS,
+  ...APP_UI_METHODS,
   ...AGENT_HOOK_METHODS,
   ...REPO_METHODS,
   ...WORKTREE_METHODS,
