@@ -2,6 +2,7 @@ import type { SettingsSearchEntry } from '../search/settings-search'
 import { translate } from '@/i18n/i18n'
 import { translateSearchKeyword } from '../search/settings-search-keywords'
 import { createLocalizedCatalog } from '@/i18n/localized-catalog'
+import { getVoiceReadAloudSearchEntry } from './voice-read-aloud-search'
 
 export const VOICE_SETTING_ANCHORS = {
   mode: 'voice-dictation-mode',
@@ -284,5 +285,6 @@ export const getVoicePaneSearchEntries = createLocalizedCatalog(() => [
       ...translateSearchKeyword('auto.components.settings.voice.pane.search.2d206de105', 'api key'),
       ...translateSearchKeyword('auto.components.settings.voice.pane.search.f6e0dfa61c', 'cloud')
     ]
-  }
+  },
+  getVoiceReadAloudSearchEntry()
 ])
