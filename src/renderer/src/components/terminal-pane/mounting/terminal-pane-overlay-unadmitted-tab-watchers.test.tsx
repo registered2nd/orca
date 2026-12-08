@@ -98,7 +98,9 @@ describe('targeted background mount of an inactive worktree (#58721)', () => {
 
     const graph: RuntimeRendererSyncWindowGraph = { tabs: [], leaves: [], rendererGeneration: 'r' }
     appendParkedTerminalTabsToGraph(graph, useAppStore.getState(), new Set(), false)
-    expect(graph.tabs.map((tab) => tab.tabId)).toEqual(['tab-startup'])
-    expect(graph.leaves.map((leaf) => leaf.ptyId)).toEqual([STARTUP_PTY])
+    // The mocked slot never registers tab-split as mounted, so it goes out unwatched; the startup tab keeps its watcher.
+    const watchedLeaves = graph.leaves.filter((leaf) => !leaf.unwatched)
+    expect(watchedLeaves.map((leaf) => leaf.tabId)).toEqual(['tab-startup'])
+    expect(watchedLeaves.map((leaf) => leaf.ptyId)).toEqual([STARTUP_PTY])
   })
 })

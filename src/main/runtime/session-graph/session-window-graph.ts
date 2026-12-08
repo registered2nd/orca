@@ -81,7 +81,7 @@ export abstract class OrcaRuntimeWithSyncWindowGraph extends OrcaRuntimeWithSlep
       const previousTabs = this.tabs
       const previousLeaves = this.leaves
       this.terminalIdentity.replaceTabs(graph.tabs)
-      const lifecycleLeaves = this.reconcileMobileSessionRetirementFences(graph.leaves)
+      const lifecycleLeaves = this.admitSyncedGraphLeaves(graph.leaves)
       mobileSessionResyncWorktrees = new Set<string>()
       const absorbedMobileAliases = new Map<string, string[]>()
       const changedMobileWorktrees = this.syncMobileSessionTabs(
