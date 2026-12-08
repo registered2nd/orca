@@ -1,0 +1,101 @@
+{
+  "sites": {
+    "mobile/src/mobile-web-shell/bridge/protocol/bridge-caps.ts": {
+      "analytics": 1
+    },
+    "src/main/ai-vault/scanners/codex/session-scanner-codex-non-user-origin.ts": {
+      "borrowed-client-identity": 1
+    },
+    "src/main/codex/app-server/codex-app-server-notification-schema.ts": {
+      "codex-account-rpc": 4
+    },
+    "src/main/codex/app-server/shared-servers/codex-shared-server-router.ts": {
+      "codex-account-rpc": 6
+    },
+    "src/main/codex/structured/catalog/codex-model-catalog-probe.ts": {
+      "codex-account-rpc": 1
+    },
+    "src/main/codex/structured/prompts/codex-server-request-disposition.ts": {
+      "codex-account-rpc": 1
+    },
+    "src/main/codex/structured/session-lifecycle/codex-session-account-usage.ts": {
+      "codex-account-rpc": 2
+    },
+    "src/main/native-chat/agent-session-wire/providers/provider-frame-disposition.ts": {
+      "codex-account-rpc": 4
+    },
+    "src/main/rate-limits/providers/claude/claude-oauth-usage-request.ts": {
+      "anthropic-account-api": 1,
+      "anthropic-oauth-header": 1,
+      "borrowed-client-identity": 1
+    },
+    "src/main/rate-limits/providers/claude/claude-reset-grant-client.ts": {
+      "anthropic-account-api": 1
+    },
+    "src/main/rate-limits/providers/claude/claude-reset-grants.ts": {
+      "anthropic-account-api": 1,
+      "borrowed-client-identity": 1
+    },
+    "src/main/rate-limits/providers/codex/codex-backend-usage-client.ts": {
+      "chatgpt-backend": 1
+    },
+    "src/main/rate-limits/providers/codex/codex-reset-credit-client.ts": {
+      "chatgpt-backend": 2
+    },
+    "src/main/rate-limits/providers/codex/codex-rpc-proxy-env.ts": {
+      "chatgpt-backend": 1
+    },
+    "src/main/rate-limits/providers/codex/codex-rpc-rate-limit-probe.ts": {
+      "codex-account-rpc": 3
+    },
+    "src/main/rate-limits/providers/codex/codex-usage-routing.ts": {
+      "chatgpt-backend": 2
+    },
+    "src/main/telemetry/client.ts": {
+      "analytics": 60
+    },
+    "src/main/telemetry/opt-out-capture.ts": {
+      "analytics": 4
+    },
+    "src/main/telemetry/posthog-client-start.ts": {
+      "analytics": 11
+    },
+    "src/main/telemetry/posthog-transport.ts": {
+      "analytics": 23
+    },
+    "src/renderer/src/components/bots/apps/BotAppBrandLogo.tsx": {
+      "analytics": 7
+    },
+    "src/renderer/src/components/bots/apps/brand-logo-tiles.ts": {
+      "analytics": 1
+    },
+    "src/renderer/src/components/native-chat/composer/pickers/native-chat-codex-slash-command-descriptions.ts": {
+      "borrowed-client-identity": 2
+    },
+    "src/renderer/src/components/settings/privacy/privacy-search.ts": {
+      "analytics": 1
+    },
+    "src/renderer/src/diagnostics/telemetry/telemetry.ts": {
+      "analytics": 1
+    },
+    "src/shared/agent-launch/startup/parent-agent-session-env.ts": {
+      "borrowed-client-identity": 1
+    },
+    "src/shared/bot-tools.ts": {
+      "analytics": 1
+    },
+    "src/shared/bots/bot-mcp-apps.ts": {
+      "analytics": 3
+    },
+    "src/shared/native-chat/input/commands/native-chat-slash-commands.ts": {
+      "borrowed-client-identity": 1
+    },
+    "src/shared/native-chat/input/questions/omp-ask-form-sections.ts": {
+      "analytics": 1
+    },
+    "src/types/build-constants.d.ts": {
+      "analytics": 1
+    }
+  },
+  "packages": []
+}
