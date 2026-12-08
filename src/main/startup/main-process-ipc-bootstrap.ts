@@ -1,5 +1,7 @@
 import { ipcMain } from 'electron'
 import { ORCA_LAYOUT_OWNER_IS_MAIN } from '../../shared/workspace-layout/layout-owner-switch'
+import { setAppIpcHost } from '../app-functions/app-ipc-host'
+import { createElectronAppIpcHost } from '../app-functions/electron-app-ipc-host'
 import { logStartupMilestone } from './diagnostics/startup-diagnostics'
 import { mainProcessState as state } from './main-process-state'
 import {
@@ -14,6 +16,16 @@ import {
 import { subscribeAgentSessionUploadRemoval } from '../native-chat/agent-session-attachments/agent-session-attachment-store-registry'
 
 export function registerMainProcessIpcHandlers(): void {
+  // Why: `orca app invoke` calls these handlers as the main window would.
+  setAppIpcHost(
+    createElectronAppIpcHost({
+      ipc: ipcMain,
+      getSender: () => {
+        const window = state.mainWindow
+        return window && !window.isDestroyed() ? window.webContents : null
+      }
+    })
+  )
   ipcMain.handle('app:awaitFirstWindowStartupServices', async () => {
     await Promise.all([
       state.firstWindowStartupServicesReady,
