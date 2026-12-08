@@ -47,21 +47,35 @@ afterEach(() => {
   rmSync(configDir, { recursive: true, force: true })
 })
 
-async function routedProxies(
+type Read = { routed: unknown[]; direct: number; status: string }
+
+async function readUsage(
   options: Omit<ClaudeRateLimitFetchOptions, 'authPreparation'> = {},
-  { runtime, proxyDown }: { runtime?: 'wsl'; proxyDown?: boolean } = {}
-): Promise<unknown[]> {
+  {
+    runtime,
+    proxyDown,
+    headless
+  }: { runtime?: 'wsl'; proxyDown?: boolean; headless?: boolean } = {}
+): Promise<Read> {
   const routed: unknown[] = []
+  let direct = 0
   const response = (): Response => Response.json({ five_hour: { utilization: 12 } })
   setMainHttpClient({
-    fetch: async () => response(),
-    fetchThroughProxy: async (proxy) => {
-      routed.push(proxy)
-      if (proxyDown) {
-        throw new TypeError('net::ERR_PROXY_CONNECTION_FAILED')
-      }
+    fetch: async () => {
+      direct += 1
       return response()
     },
+    ...(headless
+      ? {}
+      : {
+          fetchThroughProxy: async (proxy: unknown) => {
+            routed.push(proxy)
+            if (proxyDown) {
+              throw new TypeError('net::ERR_PROXY_CONNECTION_FAILED')
+            }
+            return response()
+          }
+        }),
     proxySession: () => null
   })
   const usage = await fetchActiveClaudeRateLimits({
@@ -69,24 +83,30 @@ async function routedProxies(
     ...options,
     authPreparation: { configDir, envPatch: {}, provenance: 'system', runtime }
   })
-  expect(usage.status).toBe('ok')
-  return routed
+  return { routed, direct, status: usage.status }
 }
 
 const orcaProxy = { networkProxySettings: { httpProxyUrl: 'http://127.0.0.1:8080' } }
+const via = (httpProxyUrl: string): Read => ({
+  routed: [{ httpProxyUrl, httpProxyBypassRules: '' }],
+  direct: 0,
+  status: 'ok'
+})
+const refused = (routed: unknown[] = []): Read => ({ routed, direct: 0, status: 'error' })
 
 it("routes the usage request through the proxy in the account's settings.json", async () => {
-  expect(await routedProxies()).toEqual([
-    { httpProxyUrl: 'http://127.0.0.1:7890', httpProxyBypassRules: 'localhost;.internal' }
-  ])
-  // Claude splits NO_PROXY on whitespace too, so the token must not reach an exempted proxy.
+  expect(await readUsage()).toEqual(via('http://127.0.0.1:7890'))
+  // Claude splits NO_PROXY on whitespace too; an exempted API host means Claude goes direct, so Orca sends nothing.
   writeSettings(join(configDir, 'settings.json'), {
     HTTPS_PROXY: 'http://127.0.0.1:7890',
     NO_PROXY: 'localhost api.anthropic.com'
   })
-  expect(await routedProxies()).toEqual([
-    { httpProxyUrl: 'http://127.0.0.1:7890', httpProxyBypassRules: 'localhost;api.anthropic.com' }
-  ])
+  expect(await readUsage()).toEqual(refused())
+  writeSettings(join(configDir, 'settings.json'), {
+    HTTPS_PROXY: 'http://127.0.0.1:7890',
+    NO_PROXY: '.anthropic.com'
+  })
+  expect(await readUsage()).toEqual(refused())
 })
 
 it('reads a settings.json saved with a UTF-8 BOM', async () => {
@@ -94,90 +114,50 @@ it('reads a settings.json saved with a UTF-8 BOM', async () => {
     join(configDir, 'settings.json'),
     `\uFEFF${JSON.stringify({ env: { HTTPS_PROXY: 'http://127.0.0.1:7890' } })}`
   )
-  expect(await routedProxies()).toEqual([
-    { httpProxyUrl: 'http://127.0.0.1:7890', httpProxyBypassRules: '' }
-  ])
+  expect(await readUsage()).toEqual(via('http://127.0.0.1:7890'))
 })
 
 it('lets the managed settings proxy win, as it does for Claude', async () => {
   writeSettings(managed.file, { HTTPS_PROXY: 'http://10.0.0.1:3128' })
-  expect(await routedProxies()).toEqual([
-    { httpProxyUrl: 'http://10.0.0.1:3128', httpProxyBypassRules: 'localhost;.internal' }
-  ])
+  expect(await readUsage()).toEqual(via('http://10.0.0.1:3128'))
 })
 
 it('follows the proxy Claude picks over the env Orca launches it with', async () => {
   setPlatform('linux')
   // Orca sets both spellings and Claude reads https_proxy first, so an uppercase-only override loses.
   writeSettings(join(configDir, 'settings.json'), { HTTPS_PROXY: 'http://127.0.0.1:7890' })
-  expect(await routedProxies(orcaProxy)).toEqual([])
+  expect(await readUsage(orcaProxy)).toEqual(via('http://127.0.0.1:8080'))
   writeSettings(join(configDir, 'settings.json'), { https_proxy: 'http://127.0.0.1:7890' })
-  expect(await routedProxies(orcaProxy)).toEqual([
-    { httpProxyUrl: 'http://127.0.0.1:7890', httpProxyBypassRules: '' }
-  ])
-  // Claude ignores ALL_PROXY.
+  expect(await readUsage(orcaProxy)).toEqual(via('http://127.0.0.1:7890'))
+  // Claude ignores ALL_PROXY, so with nothing else it connects directly and Orca sends nothing.
   writeSettings(join(configDir, 'settings.json'), { ALL_PROXY: 'http://127.0.0.1:7890' })
-  expect(await routedProxies()).toEqual([])
+  expect(await readUsage()).toEqual(refused())
 })
 
 it("lets an uppercase settings proxy replace Orca's on Windows, where env names ignore case", async () => {
   setPlatform('win32')
   writeSettings(join(configDir, 'settings.json'), { HTTPS_PROXY: 'http://127.0.0.1:7890' })
-  expect(await routedProxies(orcaProxy)).toEqual([
-    { httpProxyUrl: 'http://127.0.0.1:7890', httpProxyBypassRules: '' }
-  ])
+  expect(await readUsage(orcaProxy)).toEqual(via('http://127.0.0.1:7890'))
 })
 
-it('fails closed without calling the app-wide route when the settings proxy is down or unsupported', async () => {
-  vi.useFakeTimers()
-  try {
-    vi.setSystemTime(Date.parse('2026-12-08T00:00:00Z'))
-    writeSettings(join(configDir, 'settings.json'), { HTTPS_PROXY: 'http://127.0.0.1:7891' })
-    const directFetch = vi.fn(async () => Response.json({ five_hour: { utilization: 12 } }))
-    const proxiedFetch = vi.fn(async () => {
-      throw new TypeError('net::ERR_PROXY_CONNECTION_FAILED')
-    })
-    setMainHttpClient({
-      fetch: directFetch,
-      fetchThroughProxy: proxiedFetch,
-      proxySession: () => null
-    })
-    const first = await fetchActiveClaudeRateLimits({
-      includeResetGrants: false,
-      authPreparation: { configDir, envPatch: {}, provenance: 'system' }
-    })
-    const second = await fetchActiveClaudeRateLimits({
-      includeResetGrants: false,
-      authPreparation: { configDir, envPatch: {}, provenance: 'system' }
-    })
-    expect(first.status).toBe('error')
-    expect(second.status).toBe('error')
-    // Backoff suppresses repeated dead-proxy attempts while still failing closed.
-    expect(proxiedFetch).toHaveBeenCalledTimes(1)
-    expect(directFetch).not.toHaveBeenCalled()
-
-    vi.advanceTimersByTime(61_000)
-    const third = await fetchActiveClaudeRateLimits({
-      includeResetGrants: false,
-      authPreparation: { configDir, envPatch: {}, provenance: 'system' }
-    })
-    expect(third.status).toBe('error')
-    expect(proxiedFetch).toHaveBeenCalledTimes(2)
-    expect(directFetch).not.toHaveBeenCalled()
-
-    // Headless hosts without fetchThroughProxy must also fail closed instead of bypassing the proxy.
-    setMainHttpClient({ fetch: directFetch, proxySession: () => null })
-    const headless = await fetchActiveClaudeRateLimits({
-      includeResetGrants: false,
-      authPreparation: { configDir, envPatch: {}, provenance: 'system' }
-    })
-    expect(headless.status).toBe('error')
-    expect(directFetch).not.toHaveBeenCalled()
-  } finally {
-    vi.useRealTimers()
-  }
+it("uses Orca's own proxy, which Claude inherits, when settings.json names none", async () => {
+  writeSettings(join(configDir, 'settings.json'), {})
+  expect(await readUsage(orcaProxy)).toEqual(via('http://127.0.0.1:8080'))
 })
 
-it('keeps WSL accounts on the app-wide path', async () => {
-  expect(await routedProxies({}, { runtime: 'wsl' })).toEqual([])
+it('sends nothing when Claude would connect directly', async () => {
+  writeSettings(join(configDir, 'settings.json'), {})
+  expect(await readUsage()).toEqual(refused())
+})
+
+it('fails the read when the proxy is down, with no direct retry then or later', async () => {
+  expect(await readUsage({}, { proxyDown: true })).toEqual(
+    refused([via('http://127.0.0.1:7890').routed[0]])
+  )
+  expect(await readUsage()).toEqual(via('http://127.0.0.1:7890'))
+})
+
+it('sends nothing for WSL accounts or from a host without per-request proxies', async () => {
+  expect(await readUsage({}, { runtime: 'wsl' })).toEqual(refused())
+  expect(await readUsage({}, { headless: true })).toEqual(refused())
 })
