@@ -12,7 +12,7 @@ export type RpcCallerScope =
       kind: 'runtime-paired'
       grants: readonly RuntimeDeviceGrant[]
       browser?: true
-      /** Test-only: a desktop paired over Relay keeps its own Relay credential, as a phone does. */
+      /** A desktop paired over Relay keeps its own Relay credential, as a phone does. */
       relayCredentialSelf?: true
     }
   /** A teammate the owner shared one bot with, by the share row their device key signed in as. */

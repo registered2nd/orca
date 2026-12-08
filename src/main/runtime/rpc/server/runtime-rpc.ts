@@ -1,5 +1,5 @@
 // Why: the single security boundary for the bundled CLI — auth-token enforcement, metadata publication, transport orchestration.
-import { RuntimeRpcMobilePairing } from './runtime-rpc-mobile-pairing'
+import { RuntimeRpcRuntimeRelayPairing } from './runtime-rpc-runtime-relay-pairing'
 import { publishHostDescriptor } from '../../hosts/platform-probe/host-descriptor'
 import type { OrcaRuntimeRpcServerOptions } from './runtime-rpc-pairing-types'
 import { peerViewEnded } from '../../../bots/team-share/teammate-peer-view-request'
@@ -15,7 +15,7 @@ export type RuntimeRpcClientActivity = {
   lastRequestAt: number
 }
 
-export class OrcaRuntimeRpcServer extends RuntimeRpcMobilePairing {
+export class OrcaRuntimeRpcServer extends RuntimeRpcRuntimeRelayPairing {
   private readonly stopFollowingSharing: () => void
 
   constructor(options: OrcaRuntimeRpcServerOptions) {
