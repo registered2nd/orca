@@ -1,9 +1,6 @@
 import { syncedPaneTitleFields } from '@/store/terminals/tabs/presentation/renderer-owned-pane-title'
-import {
-  getEagerPtyBufferHandle,
-  getEagerPtyBufferIds,
-  hasEagerPtyBuffers
-} from '@/components/terminal-pane/pty-transport/delivery/pty-dispatcher'
+import { getEagerPtyBufferHandle } from '@/components/terminal-pane/pty-transport/delivery/pty-dispatcher'
+import { hasPreHandlerPtyExit } from '@/components/terminal-pane/pty-transport/delivery/pty-pre-handler-buffer'
 import {
   collectParkedTerminalWatcherPtyIds,
   getParkedTerminalWatcherPaneIdsByPtyId
@@ -11,17 +8,21 @@ import {
 import { readLiveRuntimePaneTitles } from '@/store/keyed-subscriptions/live-tab-title-store'
 import type { AppState } from '@/store/types'
 import { isPersonWorkspaceKey } from '../../../../shared/workspace/identity/person-workspace-key'
+import { isRemoteRuntimePtyId } from '../../../../shared/remote-runtime/remote-runtime-pty-id'
 import { isTerminalLeafId } from '../../../../shared/workspace-layout/stable-pane-id'
 import { ORCA_LAYOUT_OWNER_IS_MAIN } from '../../../../shared/workspace-layout/layout-owner-switch'
 import { resolveTerminalLayoutRoot } from '../hosted-terminals/actions/remote-terminal-layout-resolution'
 import { findRegisteredTerminalTab } from '../hosted-terminals/mounted-surfaces/mounted-terminal-tab-registry'
 import { addParkedPanes, mainListsWorkspaceTerminals } from './main-owned-terminal-list'
 import { isWebOnlyMirroredTerminalTab } from './mobile-session-surfaces'
-import { collectLiveUnmountedTerminalTabs } from './parked-terminal-tab-candidates'
+import {
+  collectLiveUnmountedTerminalTabs,
+  indexTerminalTabIdsByPtyId
+} from './parked-terminal-tab-candidates'
 import { resolveRuntimeTerminalTitle } from './sync-projections'
 import type { RuntimeRendererSyncWindowGraph } from '../../../../shared/remote-runtime/session-graph/runtime-session-contracts'
 
-// Unmounted automation/parked tabs publish saved leaves only with live eager-buffer/watcher proof.
+// Unmounted automation/parked tabs publish saved leaves; a leaf without live eager-buffer/watcher proof goes as unwatched.
 export function appendParkedTerminalTabsToGraph(
   graph: RuntimeRendererSyncWindowGraph,
   state: AppState,
@@ -29,13 +30,20 @@ export function appendParkedTerminalTabsToGraph(
   generatedTitlesEnabled: boolean
 ): void {
   const parkedWatcherPtyIds = collectParkedTerminalWatcherPtyIds()
-  if (parkedWatcherPtyIds.size === 0 && !hasEagerPtyBuffers()) {
-    return
-  }
+  const isWatched = (ptyId: string): boolean =>
+    Boolean(getEagerPtyBufferHandle(ptyId)) || parkedWatcherPtyIds.has(ptyId)
+  // A pane parking or a targeted mount left unwatched still belongs to its tab; main keeps it only
+  // while main runs its PTY. A buffered exit or a paired host's PTY stays out.
+  const isPublishable = (ptyId: string): boolean =>
+    isWatched(ptyId) || (!hasPreHandlerPtyExit(ptyId) && !isRemoteRuntimePtyId(ptyId))
+  // Every saved PTY the window may publish, eager-buffered ones included, from the cached layout index.
+  const publishableSavedPtyIds = [
+    ...indexTerminalTabIdsByPtyId(state.terminalLayoutsByTabId).keys()
+  ].filter(isPublishable)
   const candidateTabs = collectLiveUnmountedTerminalTabs(
     state,
     parkedWatcherPtyIds,
-    getEagerPtyBufferIds(),
+    publishableSavedPtyIds,
     ambiguousTerminalTabIds
   )
   for (const { worktreeId, tab } of candidateTabs) {
@@ -57,14 +65,17 @@ export function appendParkedTerminalTabsToGraph(
         typeof ptyId === 'string' &&
         ptyId.length > 0 &&
         isTerminalLeafId(leafId) &&
-        (Boolean(getEagerPtyBufferHandle(ptyId)) || parkedWatcherPtyIds.has(ptyId))
+        isPublishable(ptyId)
     )
     if (liveLeaves.length === 0) {
       continue
     }
     // Switch point: main lists this workspace's panes; the window says only which it parks.
     if (ORCA_LAYOUT_OWNER_IS_MAIN && mainListsWorkspaceTerminals(state, worktreeId)) {
-      addParkedPanes(graph, tab.id, liveLeaves, state)
+      const watchedLeaves = liveLeaves.filter(([, ptyId]) => isWatched(ptyId))
+      if (watchedLeaves.length > 0) {
+        addParkedPanes(graph, tab.id, watchedLeaves, state)
+      }
       continue
     }
     const title = resolveRuntimeTerminalTitle(tab, generatedTitlesEnabled)
@@ -99,6 +110,7 @@ export function appendParkedTerminalTabsToGraph(
         paneRuntimeId: parkedPaneId ?? index + 1,
         ptyId,
         parked: true,
+        ...(isWatched(ptyId) ? {} : { unwatched: true }),
         ...syncedPaneTitleFields(parkedPaneTitles, parkedPaneTitleRevs, parkedPaneId),
         title
       })
