@@ -6,6 +6,7 @@ import {
   type OrcadWslDeploymentLink
 } from './wsl-host-deployment-link'
 import { lazyZodSchema } from '../../schema/lazy-zod-schema'
+import { RuntimeRelayAccessSchema } from '../relay/runtime-relay-access-schema'
 
 export const RuntimeAccessEndpointSchema = lazyZodSchema(() =>
   z.object({
@@ -134,7 +135,8 @@ export const KnownRuntimeEnvironmentSchema = lazyZodSchema(() =>
     orcadDeployment: OrcadDeploymentLinkSchema.optional(),
     /** When a migration into this managed server began committing; older snapshots predate it. */
     orcadMigratedAt: z.string().datetime().optional(),
-    reconciliation: RuntimeEnvironmentReconciliationRecordSchema.optional()
+    reconciliation: RuntimeEnvironmentReconciliationRecordSchema.optional(),
+    relayAccess: RuntimeRelayAccessSchema.optional()
   })
     .refine(
       ({ pendingSshAccessOperation, sshAccess, orcadDeployment, connectionDependency }) =>
