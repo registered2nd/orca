@@ -112,6 +112,28 @@ export const KEYBINDING_DEFINITION_CORE_4: readonly KeybindingDefinition[] = [
     defaultBindings: platformBindings([])
   },
   {
+    id: 'terminal.askAboutSelection',
+    title: 'Ask agent about terminal selection',
+    group: 'Terminal Panes',
+    scope: 'terminal',
+    searchKeywords: ['shortcut', 'terminal', 'ask', 'question', 'selection', 'agent', 'quote'],
+    // Why: Ctrl+Shift+A is terminal Select All off macOS, and Ctrl+Alt+letter is AltGr text input there.
+    defaultBindings: {
+      darwin: ['Mod+Shift+A'],
+      linux: ['Alt+Shift+A'],
+      win32: ['Alt+Shift+A']
+    }
+  },
+  {
+    id: 'terminal.steerAgent',
+    title: 'Steer agent (stop the current step and send)',
+    group: 'Terminal Panes',
+    scope: 'terminal',
+    searchKeywords: ['shortcut', 'terminal', 'steer', 'interrupt', 'agent', 'claude', 'send'],
+    // Why: claims the chord only in a Claude Code pane with typed input; elsewhere it keeps its terminal encoding.
+    defaultBindings: platformBindings(['Mod+Enter'])
+  },
+  {
     id: 'terminal.closePane',
     title: 'Close active pane',
     group: 'Terminal Panes',
@@ -217,5 +239,21 @@ export const KEYBINDING_DEFINITION_CORE_4: readonly KeybindingDefinition[] = [
     conflictGroups: ['global', 'tabs', 'botItem'],
     searchKeywords: ['shortcut', 'bot', 'item', 'items', 'next', 'down'],
     defaultBindings: platformBindings(['Mod+Alt+ArrowDown'])
+  },
+  {
+    id: 'voice.speakReplies.toggle',
+    title: 'Read Replies Aloud',
+    group: 'Global',
+    scope: 'global',
+    searchKeywords: ['shortcut', 'voice', 'speech', 'read aloud', 'speak', 'tts'],
+    defaultBindings: platformBindings(['Mod+Alt+E'])
+  },
+  {
+    id: 'voice.speakReplies.stop',
+    title: 'Stop Reading Aloud',
+    group: 'Global',
+    scope: 'global',
+    searchKeywords: ['shortcut', 'voice', 'speech', 'read aloud', 'stop', 'tts'],
+    defaultBindings: platformBindings(['Alt+Shift+Q'])
   }
 ]

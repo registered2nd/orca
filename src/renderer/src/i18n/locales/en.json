@@ -6481,7 +6481,8 @@
             "925f49f210": "Expand Pane",
             "df766809e0": "Collapse Pane",
             "cff67afad1": "Copy Context",
-            "15dd899676": "Add to {{value0}}…"
+            "15dd899676": "Add to {{value0}}…",
+            "askAboutSelection": "Ask About Selection…"
           },
           "TerminalErrorToast": {
             "e4aa243f8c": "Restart daemon",
@@ -6796,7 +6797,15 @@
             "targetDisconnected": "Paste cancelled: terminal disconnected before paste completed."
           },
           "startFailedWithReason": "The terminal could not start: {{reason}}",
-          "unknownStartError": "unknown error"
+          "unknownStartError": "unknown error",
+          "ask": {
+            "close": "Close Ask",
+            "placeholder": "Ask about the selection… (Enter to send)",
+            "send": "Send question",
+            "askingAgent": "Asking {{value0}}",
+            "agent": "the agent",
+            "noAgent": "Click into an agent terminal first; questions go to the agent you last used."
+          }
         }
       },
       "tab": {
@@ -14130,7 +14139,12 @@
               "gpuKeyword": "graphics card",
               "cleanupDescription": "Fix punctuation, numbers and spoken corrections with your agent before text lands.",
               "cleanupKeyword": "correction word",
-              "cleanupScratchKeyword": "scratch that"
+              "cleanupScratchKeyword": "scratch that",
+              "readAloudTitle": "Read Replies Aloud",
+              "readAloudDescription": "Speak finished agent replies with an Azure or system voice.",
+              "readAloudTts": "tts",
+              "readAloudSpeak": "read aloud",
+              "readAloudAzure": "azure"
             }
           }
         },
@@ -16327,6 +16341,38 @@
               "windowsFailureDescription": "Enable notifications for Orca in Windows Settings."
             }
           }
+        },
+        "readAloud": {
+          "keySaved": "Azure Speech key saved",
+          "keyCleared": "Azure Speech key cleared",
+          "keyStored": "A key is stored in Orca.",
+          "keyFromEnv": "Using AZURE_SPEECH_KEY from the environment.",
+          "keyMissing": "No key: replies are read with the system voice.",
+          "enable": "Read Replies Aloud",
+          "enableDescription": "Speak each finished agent reply. Toggle with",
+          "enableDescriptionEnd": "; sending a new prompt to that agent stops it.",
+          "scope": "Which Agents Speak",
+          "scopeDescription": "The agent pane you last focused, or every agent that finishes.",
+          "scopeFocused": "Focused agent",
+          "scopeAll": "Every agent",
+          "voice": "Voice",
+          "voiceDescription": "Azure voice for English and mixed replies.",
+          "voiceZh": "Chinese Voice",
+          "voiceZhDescription": "Azure voice for replies that are mostly Chinese.",
+          "rate": "Speaking Rate",
+          "rateDescription": "Percent faster (or slower, when negative) than normal.",
+          "region": "Azure Region",
+          "regionDescription": "Empty uses AZURE_SPEECH_REGION.",
+          "key": "Azure Speech Key",
+          "save": "Save",
+          "clear": "Clear",
+          "sample": "This is how agent replies will sound.",
+          "test": "Test",
+          "mixedVoices": "Switch Voices in Mixed Replies (Experimental)",
+          "mixedVoicesDescription": "Read the Chinese parts of a reply with the Chinese voice and the rest with the English voice."
+        },
+        "vtypesApp": {
+          "notFound": "Install and start the Vtypes app first."
         },
         "PluginContributionActionNewFile": {
           "create": "Create"
@@ -20779,7 +20825,31 @@
             "close": "Close side panel",
             "resize": "Resize side panel"
           },
-          "remoteCommandFailed": "Remote browser command failed."
+          "remoteCommandFailed": "Remote browser command failed.",
+          "ask": {
+            "wholePage": "Whole page",
+            "nothingHighlighted": "Highlight something on the page first.",
+            "sent": "Sent.",
+            "askingAgent": "Asking {{value0}}",
+            "agent": "the agent",
+            "noAgent": "Click into an agent terminal first; questions go to the agent you last used.",
+            "modeContent": "Content",
+            "modeElements": "Elements",
+            "elementsChip": "Elements: ",
+            "keep": "Keep highlight",
+            "keepTitle": "Keep this highlight and highlight another",
+            "pickTitle": "Click blocks to add them; turn off to highlight",
+            "pick": "Pick",
+            "addPage": "Whole page",
+            "close": "Close Ask",
+            "remove": "Remove",
+            "placeholder": "Ask about what you kept… (Enter to send)",
+            "placeholderContent": "Highlight text, then ask… (Enter sends the highlight, or the whole page)",
+            "placeholderElements": "Highlight across blocks or Pick them, then ask… (Enter to send)",
+            "send": "Send question",
+            "toolbar": "Ask your agent about this page",
+            "askAboutSelection": "Ask About Selection…"
+          }
         },
         "webauthn": {
           "account": {
@@ -22216,6 +22286,12 @@
         "cancelled": "This plain SSH terminal was closed before it started.",
         "terminalUnavailable": "Orca couldn’t open a terminal here.",
         "openHint": "Keeps you working on the host while Orca can’t set up there."
+      },
+      "speakReplies": {
+        "controller": {
+          "stop": "Stop reading aloud",
+          "reading": "Reading reply aloud"
+        }
       },
       "AgentStateDot": {
         "working": "Working",
@@ -25665,6 +25741,7 @@
           "retired": "No longer offered. Delete it to free up space.",
           "sendsToOpenAi": "Sends your audio to OpenAI.",
           "sendsToCompatible": "Sends your audio to the service you set up.",
+          "sendsToVtypes": "Sends your audio to the Vtypes app on this computer, which transcribes it with its own settings.",
           "delete": "Delete",
           "inUse": "In use",
           "use": "Use",
@@ -29186,11 +29263,15 @@
       "terminalExpandPane": "Expand / collapse pane",
       "chatFind": "Find in chat",
       "terminalToggleNativeChat": "Switch between Chat UI and terminal",
+      "terminalAskAboutSelection": "Ask agent about terminal selection",
+      "terminalSteerAgent": "Steer agent (stop the current step and send)",
       "terminalClosePane": "Close active pane",
       "terminalCopySessionId": "Copy Session ID",
       "terminalSplitRight": "Split terminal right",
       "terminalSplitDown": "Split terminal down",
       "terminalSwitchInputSource": "Switch input source / language (native)",
+      "voiceSpeakRepliesToggle": "Read Replies Aloud",
+      "voiceSpeakRepliesStop": "Stop Reading Aloud",
       "newAgentTab": "New {{agent}} tab",
       "tabNewBrowserSplitRight": "New browser tab in right split",
       "eca3c9fdd7": "Select tab 1–9",
