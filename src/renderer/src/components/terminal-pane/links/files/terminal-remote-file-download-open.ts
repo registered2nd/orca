@@ -1,11 +1,11 @@
+import { LOCAL_EXECUTION_HOST_ID } from '../../../../../../shared/execution-host/execution-host'
 import { toast } from 'sonner'
 import { translate } from '@/i18n/i18n'
 import { extractIpcErrorMessage } from '@/runtime/errors/ipc-error'
 import { basename } from '@/lib/path'
 import {
   downloadRuntimeFileToClient,
-  isClientLocalRuntimeFile,
-  openRuntimeFileWithDefaultApp
+  isClientLocalRuntimeFile
 } from '@/runtime/files/reads/runtime-file-default-app-open'
 import { showDownloadedFileToast } from '@/lib/files/download/downloaded-file-toast'
 import { getRelativePathInsideWorktree } from '@/runtime/files/runtime-file-routing'
@@ -90,17 +90,31 @@ export async function downloadAndOpenRemoteTerminalFile(
     }
   }
   try {
-    const opened = await openRuntimeFileWithDefaultApp(
-      linkFileReadSource(fileContext, filePath, grant),
-      { isCurrent }
+    const download = await downloadRuntimeFileToClient(
+      linkFileReadSource(fileContext, filePath, grant)
+    )
+    // Why: a cancelled save dialog is a deliberate no-op; a newer click made during the download owns the outcome.
+    if (download?.canceled || !isCurrent()) {
+      return true
+    }
+    const opened = await window.api.shell.openFilePath(
+      download?.destinationPath ?? filePath,
+      LOCAL_EXECUTION_HOST_ID
     )
     if (!opened && isCurrent()) {
+      // Why: the downloaded copy stays where the user saved it, so say where when no app took it.
       toast.error(
-        translate(
-          'auto.components.terminal.pane.TerminalLinkActionPopover.openFailed',
-          "Failed to open '{{value0}}'.",
-          { value0: linkName(filePath) }
-        )
+        download
+          ? translate(
+              'auto.components.terminal.pane.TerminalLinkActionPopover.downloadedNoDefaultApp',
+              "Saved '{{value0}}', but no app opened it.",
+              { value0: download.destinationPath }
+            )
+          : translate(
+              'auto.components.terminal.pane.TerminalLinkActionPopover.openFailed',
+              "Failed to open '{{value0}}'.",
+              { value0: linkName(filePath) }
+            )
       )
     }
   } catch (error) {
