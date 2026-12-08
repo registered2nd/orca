@@ -6,7 +6,8 @@ export type SpeechModelType =
   | 'senseVoice'
   | 'nemo-ctc'
   | 'openai'
-export type SpeechModelProvider = 'local' | 'openai' | 'openai-compatible'
+  | 'vtypes'
+export type SpeechModelProvider = 'local' | 'openai' | 'openai-compatible' | 'vtypes'
 
 export type SpeechModelDownloadFile = {
   name: string
@@ -146,6 +147,21 @@ export type VoiceSettings = {
   aiCleanupInstructions?: string
   /** Said to take back what came just before it; only AI cleanup acts on it. Absent = "scratch that". */
   dictationCorrectionWord?: string
+  /** Read finished agent replies aloud. */
+  speakReplies: boolean
+  /** Which agents speak: the last-focused agent pane, or every agent. */
+  speakScope: SpeakRepliesScope
+  /** Azure voice for English (and mixed) replies, e.g. en-US-Ava:DragonHDLatestNeural. */
+  speakVoice: string
+  /** Azure voice for mostly-Chinese replies. */
+  speakVoiceZh: string
+  /** Speaking-rate change in percent; 0 is the voice's normal speed. */
+  speakRate: number
+  /** Experimental: switch voice inside a reply between its English and Chinese stretches. */
+  speakMixedVoices: boolean
+  /** Azure Speech region (e.g. eastus2); empty falls back to AZURE_SPEECH_REGION. */
+  azureSpeechRegion: string
+  azureSpeechKeyConfigured: boolean
 }
 
 /** Where a dictation goes: an engine in the desktop's own process takes repoTerms, a host resolves worktreeId itself. */
@@ -154,3 +170,39 @@ export type DictationContext = {
   repoTerms?: DictationTerm[]
   repoName?: string
 }
+
+export type SpeakRepliesScope = 'focused' | 'all'
+
+export type SpeakControlEvent = { action: 'stop' } | { action: 'say'; text: string }
+
+export type SpeakSynthesisResult =
+  | { ok: true; audio: Uint8Array; mimeType: string }
+  | { ok: false; reason: 'no-key' | 'no-region' | 'failed'; message?: string }
+
+export type SpeakRepliesStatus = {
+  speakReplies: boolean
+  speakScope: SpeakRepliesScope
+  speakVoice: string
+  speakVoiceZh: string
+  speakRate: number
+  speakMixedVoices: boolean
+  /** The region synthesis uses: the setting, else AZURE_SPEECH_REGION. */
+  azureSpeechRegion: string
+  azureSpeechKey: 'stored' | 'environment' | 'missing'
+  /** The latest failed Azure synthesis since the app started; that chunk used the system voice. */
+  lastAzureFailure: { at: string; message: string } | null
+  dictationEnabled: boolean
+}
+
+export type SpeakRepliesUpdate = Partial<
+  Pick<
+    VoiceSettings,
+    | 'speakReplies'
+    | 'speakScope'
+    | 'speakVoice'
+    | 'speakVoiceZh'
+    | 'speakRate'
+    | 'speakMixedVoices'
+    | 'azureSpeechRegion'
+  >
+>

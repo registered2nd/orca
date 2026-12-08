@@ -42,6 +42,7 @@ import { TerminalQuickCommandsSubmenu } from '../quick-commands/TerminalQuickCom
 import { AddToChatSubmenu } from '../../native-chat/selection-quotes/AddToChatMenu'
 import type { TerminalPaneAgentIdCopy } from './terminal-pane-context-menu-types'
 import { CopyOrcaIdMenuItem } from '../../native-chat/pane/actions/NativeChatCopyOrcaSessionIdMenuItem'
+import { TerminalSelectionAskMenuItem } from '../selection-ask/TerminalSelectionAskMenuItem'
 
 type TerminalContextMenuProps = {
   open: boolean
@@ -234,6 +235,7 @@ function TerminalContextMenuItems({
           {t('components.native-chat.addSelectionToChat', 'Add to chat')}
         </DropdownMenuItem>
       )}
+      <TerminalSelectionAskMenuItem onOpenChange={onOpenChange} keybindings={keybindings} />
       <DropdownMenuItem onSelect={onSelectAll}>
         <TextSelect />
         {t('auto.components.terminal.pane.TerminalContextMenu.selectAll', 'Select All')}
