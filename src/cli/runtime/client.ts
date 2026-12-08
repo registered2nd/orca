@@ -28,6 +28,7 @@ import {
   attachUnverifiedTerminalPromptRecovery,
   didAnotherRuntimeHandleTerminalPrompt
 } from './connection/terminal-prompt-mutation-recovery'
+import { renewRelayAccessAfterUse } from './pairing/relay-access-renewal'
 import {
   createRuntimeSourceFence,
   type RuntimeSourceFence
@@ -199,6 +200,7 @@ export class RuntimeClient {
           runtimeId: response._meta.runtimeId
         })
       }
+      await renewRelayAccessAfterUse(this)
       return response
     }
     const { metadata, response } = await sendLocalRuntimeRequest<TResult>({
