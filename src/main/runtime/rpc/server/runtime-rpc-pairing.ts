@@ -1,7 +1,4 @@
-import {
-  isTestRelayRuntimeDevice,
-  runtimeRelayPairingTestSwitchOn
-} from '../../../../shared/remote-runtime/pairing/runtime-relay-endpoint'
+import { isTestRelayRuntimeDevice } from '../../../../shared/remote-runtime/pairing/runtime-relay-endpoint'
 import type { RuntimeDeviceGrant } from '../callers/rpc-method-permission'
 import type { DeviceRegistry } from './pairing/device-registry'
 import type { BotShareDeviceStore } from './pairing/bot-share-device-store'
@@ -94,8 +91,8 @@ export class RuntimeRpcPairing extends RuntimeRpcNetworkExposure {
       this.deviceRegistry?.getMobilePairingConnectionMode(deviceId) !== 'local-only'
         ? phone
         : null) ??
-      // Test-only: a paired desktop takes a Relay binding in a dev build (runtime-relay-endpoint.ts).
-      (phone?.scope === 'runtime' && runtimeRelayPairingTestSwitchOn() ? phone : null)
+      // A paired desktop takes one for a Relay pairing link (runtime-relay-endpoint.ts).
+      (phone?.scope === 'runtime' ? phone : null)
     if (!current) {
       return false
     }

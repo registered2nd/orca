@@ -10,21 +10,29 @@ import {
   type PairingOfferUnavailable
 } from '../runtime-rpc-pairing-types'
 
+type RelayInviteHost = {
+  provider: () => Promise<MobileRelayPairingProvider | null>
+  bind: (deviceId: string, binding: RelayDeviceBinding) => Promise<boolean>
+  retain: (deviceId: string, binding: RelayDeviceBinding) => void
+}
+
 /**
- * Test-only, dev builds (runtime-relay-endpoint.ts): adds a Relay invite to a paired-desktop offer,
- * as a phone offer carries one, and binds the device to it. Off, the offer is returned as is.
+ * Test-only, dev builds (runtime-relay-endpoint.ts): `withRelayInvite` on every paired-desktop
+ * offer. Off, the offer is returned as is.
  */
 export async function withTestRelayInvite<T extends { pairingUrl: string; deviceId: string }>(
   offer: T,
-  host: {
-    provider: () => Promise<MobileRelayPairingProvider | null>
-    bind: (deviceId: string, binding: RelayDeviceBinding) => Promise<boolean>
-    retain: (deviceId: string, binding: RelayDeviceBinding) => void
-  }
+  host: RelayInviteHost
 ): Promise<T | PairingOfferUnavailable> {
-  if (!runtimeRelayPairingTestSwitchOn()) {
-    return offer
-  }
+  return runtimeRelayPairingTestSwitchOn() ? await withRelayInvite(offer, host) : offer
+}
+
+/** Adds a Relay invite to a paired-desktop offer, as a phone offer carries one, and binds the
+ *  device to it: a Relay pairing link (`mobile:getRuntimeRelayPairingUrl`). */
+export async function withRelayInvite<T extends { pairingUrl: string; deviceId: string }>(
+  offer: T,
+  host: RelayInviteHost
+): Promise<T | PairingOfferUnavailable> {
   const provider = await host.provider()
   const direct = parsePairingCode(offer.pairingUrl)
   if (!provider || !direct) {
