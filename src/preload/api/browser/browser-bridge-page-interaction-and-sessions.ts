@@ -219,6 +219,12 @@ export const browserPageInteractionAndSessionsApi = {
       callback(data)
     return subscribeToIpc('browser:guestEscape', listener)
   },
+  askReadPage: (args: {
+    browserPageId: string
+    what: 'selection' | 'selection-elements' | 'page'
+  }) => ipcRenderer.invoke('browser:askReadPage', args),
+  askSaveAttachment: (args: { kind: 'text'; text: string }): Promise<string | null> =>
+    ipcRenderer.invoke('browser:askSaveAttachment', args),
   sessionListProfiles: () => ipcRenderer.invoke('browser:session:listProfiles'),
   onSessionProfilesChanged: (callback: () => void): (() => void) => {
     const listener = (): void => callback()

@@ -44,6 +44,7 @@ import { keyboardEventBelongsToScope } from './terminal-keyboard-scope'
 import { isEditableTarget } from './terminal-keyboard-shortcut-matching'
 import { resolveTerminalShortcutAction as resolveTerminalKeyboardShortcutAction } from './terminal-shortcut-policy'
 import { createTerminalNativeOnlyShortcutTracker } from './terminal-native-only-shortcut'
+import { createAskSteerResolver } from './terminal-ask-steer-shortcuts'
 
 type RuntimeOptions = {
   tabId: string
@@ -224,9 +225,11 @@ export function createTerminalKeyboardRuntime(options: RuntimeOptions) {
       readLiveRuntimePaneTitle(state.runtimePaneTitlesByTabId, tabId, pane.id) ?? ''
     )
   }
+  const resolveAskSteer = createAskSteerResolver(options, managerRef, tabId)
   const resolveShortcutEvent = (
     event: Parameters<typeof resolveTerminalKeyboardShortcutAction>[0]
   ) =>
+    resolveAskSteer(event) ??
     resolveTerminalKeyboardShortcutAction(
       event,
       isMac,

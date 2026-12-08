@@ -17,6 +17,7 @@ import { UnreadDockBadgeSync } from './attention/unread/UnreadDockBadgeSync'
 import { isWebClientLocation } from './app-shell/platform/web-client-location'
 import { AppBackgroundServices } from './app-shell/AppBackgroundServices'
 import { AppRootSurfaces } from './app-shell/AppRootSurfaces'
+import { SpeakRepliesSurface } from './components/speak-replies/SpeakRepliesSurface'
 import { AppWorkspaceShell } from './app-shell/AppWorkspaceShell'
 import { CollapsedSidebarHeaderWidthContext } from './app-shell/chrome/CollapsedSidebarHeaderSpacer'
 import { WindowControls } from './app-shell/chrome/WindowControls'
@@ -201,6 +202,7 @@ function App(): React.JSX.Element {
                   floatingWorkspace={floatingWorkspace}
                   onboardingGate={onboardingGate}
                 />
+                <SpeakRepliesSurface />
                 {desktop && <BrowserWebAuthnAccountDialog />}
                 {desktop && <BrowserExtensionInstallDialog />}
               </LinkRoutingPreferenceDialogProvider>

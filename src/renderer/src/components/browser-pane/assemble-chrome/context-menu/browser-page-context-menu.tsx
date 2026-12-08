@@ -18,6 +18,8 @@ import {
   BrowserPageContextMenuItems,
   type BrowserPageContextMenuActions
 } from './browser-page-context-menu-items'
+import { askAboutBrowserSelection } from '../../ask/browser-page-ask-send'
+import { useBrowserPageAskIntent } from '../../ask/browser-page-ask-intents'
 
 export function BrowserPageContextMenu({
   browserPageId,
@@ -44,6 +46,7 @@ export function BrowserPageContextMenu({
   openExternal?: (url: string) => void
 }): React.JSX.Element | null {
   const [contextMenu, setContextMenu] = useState<BrowserPageContextMenuState | null>(null)
+  const readAsk = useBrowserPageAskIntent(browserPageId)
   const contextMenuRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -229,6 +232,14 @@ export function BrowserPageContextMenu({
           canGoForward={canGoForward}
           actions={webviewMenuActions(contextMenu.pagePoint)}
           onClose={closeMenu}
+          onAskAboutSelection={
+            readAsk
+              ? (selectionText) => {
+                  void askAboutBrowserSelection(browserPageId, selectionText, readAsk())
+                  setContextMenu(null)
+                }
+              : undefined
+          }
         />
       </div>
     </>,
