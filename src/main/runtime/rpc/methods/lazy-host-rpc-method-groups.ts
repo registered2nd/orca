@@ -6,6 +6,13 @@ export const LAZY_HOST_RPC_METHOD_GROUPS: readonly LazyRpcMethodGroup[] = [
     async () => (await import('./host-management/desktop-window')).DESKTOP_WINDOW_METHODS,
     { exactNames: ['desktop.openWindowInBackground', 'desktop.openMobilePairing'] }
   ),
+  prefixRpcMethodGroup(['appFunctions.', 'appUi.'], async () => {
+    const [functions, ui] = await Promise.all([
+      import('./app-functions/app-functions'),
+      import('./app-functions/app-ui')
+    ])
+    return [...functions.APP_FUNCTION_METHODS, ...ui.APP_UI_METHODS]
+  }),
   prefixRpcMethodGroup(
     ['agentHooks.'],
     async () => (await import('./agent-hooks/agent-hooks')).AGENT_HOOK_METHODS
