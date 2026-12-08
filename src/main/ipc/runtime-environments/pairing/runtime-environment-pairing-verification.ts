@@ -2,7 +2,8 @@ import { pairedRuntimeConnectionFromOffer } from '../../../../shared/remote-runt
 import {
   addOrUpdateEnvironmentFromPairingCode,
   resolveEnvironment,
-  updateEnvironmentFromPairingCode
+  updateEnvironmentFromPairingCode,
+  type AddEnvironmentOutcome
 } from '../../../../shared/remote-runtime/host-store/runtime-environment-store'
 import { RuntimeEnvironmentStoreError } from '../../../../shared/remote-runtime/host-store/runtime-environment-store-records'
 import {
@@ -17,6 +18,7 @@ import {
 import { RemoteRuntimeClientError } from '../../../../shared/remote-runtime/remote-runtime-client-error'
 import { exchangeRemotePairingTicket } from '../../../../shared/remote-runtime/pairing/remote-pairing-ticket-exchange'
 import { sendRemoteRuntimeRequestOnSocket } from '../../../../shared/remote-runtime/requests/remote-runtime-request-socket'
+import { addOrUpdateEnvironmentFromRelayPairingCode } from '../../../../shared/remote-runtime/host-store/runtime-environment-relay-store'
 import { ELECTRON_REMOTE_RUNTIME_CLIENT_CAPABILITIES } from '../../../../shared/remote-runtime/protocol/electron-remote-runtime-client-capabilities'
 import {
   getPreferredPairingOffer,
@@ -102,21 +104,35 @@ export async function verifyAndAddRuntimeEnvironmentFromPairingCode(
   const { link, runtimeStatus } = verified
   const usesSshTunnel = link.endpointKind === 'loopback' && args.allowLoopback === true
   // Save a token only this computer holds; the link stops working once it is used.
-  const pairingCode = await exchangeRemotePairingTicket({
-    pairingCode: args.pairingCode,
-    offer: link.pairing,
-    hostCapabilities: runtimeStatus.capabilities
-  })
-  let outcome: Awaited<ReturnType<typeof addOrUpdateEnvironmentFromPairingCode>>
+  // Why not over relay: the exchange's two connections would spend the relay's one-time invite
+  // before the save installs this client's resume credential.
+  const pairingCode = link.pairing.relay
+    ? args.pairingCode
+    : await exchangeRemotePairingTicket({
+        pairingCode: args.pairingCode,
+        offer: link.pairing,
+        hostCapabilities: runtimeStatus.capabilities
+      })
+  let outcome: AddEnvironmentOutcome
   try {
-    outcome = await addOrUpdateEnvironmentFromPairingCode(userDataPath, {
-      ...args,
-      pairingCode,
-      // Only a verified key match permits updating an existing server identity.
-      runtimeId: runtimeStatus.runtimeId,
-      ...(usesSshTunnel ? { connectionDependency: 'ssh-tunnel' as const } : {})
-    })
+    outcome = link.pairing.relay
+      ? await addOrUpdateEnvironmentFromRelayPairingCode(userDataPath, {
+          name: args.name,
+          pairingCode,
+          clientCapabilities: ELECTRON_REMOTE_RUNTIME_CLIENT_CAPABILITIES,
+          runtimeId: runtimeStatus.runtimeId
+        })
+      : await addOrUpdateEnvironmentFromPairingCode(userDataPath, {
+          ...args,
+          pairingCode,
+          // Only a verified key match permits updating an existing server identity.
+          runtimeId: runtimeStatus.runtimeId,
+          ...(usesSshTunnel ? { connectionDependency: 'ssh-tunnel' as const } : {})
+        })
   } catch (error) {
+    if (error instanceof RemoteRuntimeClientError) {
+      return { ok: false, kind: 'connection-interrupted', message: error.message }
+    }
     return pairingSaveFailure(error, 'hostSaveFailed')
   }
   return {
@@ -152,11 +168,13 @@ export async function verifyAndRepairRuntimeEnvironmentFromPairingCode(
       message: 'This pairing link is for a different server.'
     }
   }
-  const pairingCode = await exchangeRemotePairingTicket({
-    pairingCode: args.pairingCode,
-    offer: verified.link.pairing,
-    hostCapabilities: verified.runtimeStatus.capabilities
-  })
+  const pairingCode = verified.link.pairing.relay
+    ? args.pairingCode
+    : await exchangeRemotePairingTicket({
+        pairingCode: args.pairingCode,
+        offer: verified.link.pairing,
+        hostCapabilities: verified.runtimeStatus.capabilities
+      })
   let environment: Awaited<ReturnType<typeof updateEnvironmentFromPairingCode>>
   try {
     environment = await updateEnvironmentFromPairingCode(userDataPath, existing.id, {
