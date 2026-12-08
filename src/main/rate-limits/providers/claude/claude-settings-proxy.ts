@@ -69,29 +69,45 @@ function resolveClaudeProxy(env: Env): NetworkProxySettings {
   }
 }
 
-/** The proxy Claude uses when its settings env changes it from what Orca launches it with; null keeps the app-wide path. */
-export async function readClaudeSettingsProxy(
+// A NO_PROXY entry exempts its host and subdomains; `*` exempts everything. Ports and CIDRs never name the API host.
+function exemptsHost(noProxy: string | undefined, host: string): boolean {
+  return (noProxy ?? '').split(/[,\s]+/).some((raw) => {
+    const entry = raw
+      .trim()
+      .toLowerCase()
+      .replace(/^\*?\./, '')
+      .replace(/:\d+$/, '')
+    return raw.trim() === '*' || (entry !== '' && (host === entry || host.endsWith(`.${entry}`)))
+  })
+}
+
+/** The proxy Claude Code uses to reach `url` with this login, or null when it would connect directly.
+ *  Fork: a login's token leaves Orca only through this proxy, never directly (hub EW1276). */
+export async function readClaudeOAuthProxy(
   configDir: string,
-  networkProxySettings: NetworkProxySettings | undefined
+  networkProxySettings: NetworkProxySettings | undefined,
+  url: string
 ): Promise<NetworkProxySettings | null> {
   const [user, managed] = await Promise.all([
     readClaudeSettingsFile(join(configDir, 'settings.json')),
     readClaudeSettingsFile(claudeManagedSettingsFile())
   ])
-  const settingsEnv = layerEnv(user.env, managed.env)
-  if (!Object.keys(settingsEnv).some((key) => CLAUDE_PROXY_ENV_KEYS.has(key))) {
-    return null
-  }
   // Claude applies settings env over the env Orca launches it with, managed settings last.
   // Read only the proxy names: spreading process.env costs O(n^2) getenv scans.
   const inheritedEnv = Object.fromEntries(
     [...CLAUDE_PROXY_ENV_KEYS].map((key) => [key, process.env[key]])
   )
-  const launchEnv = layerEnv(inheritedEnv, buildConfiguredProxyEnv(networkProxySettings))
-  const proxy = resolveClaudeProxy(layerEnv(launchEnv, settingsEnv))
-  const inherited = resolveClaudeProxy(launchEnv)
-  const unchanged =
-    proxy.httpProxyUrl === inherited.httpProxyUrl &&
-    proxy.httpProxyBypassRules === inherited.httpProxyBypassRules
-  return proxy.httpProxyUrl && !unchanged ? proxy : null
+  const env = layerEnv(
+    inheritedEnv,
+    buildConfiguredProxyEnv(networkProxySettings),
+    user.env,
+    managed.env
+  )
+  const proxy = resolveClaudeProxy(env)
+  const host = new URL(url).hostname.toLowerCase()
+  if (!proxy.httpProxyUrl || exemptsHost(env.no_proxy, host) || exemptsHost(env.NO_PROXY, host)) {
+    return null
+  }
+  // No bypass list: a request Orca sends this way must reach the proxy.
+  return { httpProxyUrl: proxy.httpProxyUrl, httpProxyBypassRules: '' }
 }
