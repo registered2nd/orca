@@ -3,6 +3,7 @@ import {
   downloadRemoteTerminalFile,
   downloadRemoteTerminalFolder
 } from './terminal-remote-file-download-open'
+import { openInOsApp, opensInOsViewer } from './terminal-os-viewer-file-open'
 import { useAppStore } from '@/store/index'
 import {
   activateAndRevealWorkspace,
@@ -195,12 +196,12 @@ export function openDetectedFilePath(
         : null
     const opensWithSystemDefault = pageDestination
       ? pageDestination === 'system'
-      : openWithSystemDefault
+      : openWithSystemDefault || opensInOsViewer(deps, mappedFilePath)
     // Why folders skip this: the folder branch opens them with the OS too, and reports a failed open.
     if (opensWithSystemDefault && canOpenWithSystemDefault && !statResult.isDirectory) {
       // Shift+Cmd/Ctrl follows URL-link behavior and OS file associations without new editor settings.
       const location = line === null ? undefined : { line, column: column ?? undefined }
-      if (await window.api.shell.openFilePath(mappedFilePath, LOCAL_EXECUTION_HOST_ID, location)) {
+      if (await openInOsApp(mappedFilePath, LOCAL_EXECUTION_HOST_ID, location, isCurrentRequest)) {
         return
       }
     }
@@ -227,7 +228,7 @@ export function openDetectedFilePath(
     }
 
     // Shift+Cmd/Ctrl must match popover’s Download & open with default app; OS cannot directly launch remote paths.
-    if (openWithSystemDefault && !canOpenWithSystemDefault) {
+    if (opensWithSystemDefault && !canOpenWithSystemDefault) {
       const download = { grant: hostGrant, isCurrent: isCurrentRequest }
       if (await downloadAndOpenRemoteTerminalFile(fileContext, mappedFilePath, download)) {
         return
