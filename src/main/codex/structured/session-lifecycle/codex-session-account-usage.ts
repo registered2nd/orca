@@ -16,6 +16,10 @@ import {
   type CodexProviderInvocationDeps
 } from './codex-provider-session-rename'
 import type { CodexSession } from './codex-structured-session-state'
+import {
+  CODEX_ACCOUNT_READS_OFF_MESSAGE,
+  ORCA_SENDS_NO_CODEX_ACCOUNT_READS
+} from '../../../rate-limits/providers/codex/codex-account-reads-off'
 import type { StructuredAgentSessionAdapter } from '../../../native-chat/agent-session-wire/providers/structured-agent-session-adapter'
 
 const USAGE_RPC_TIMEOUT_MS = 10_000
@@ -42,6 +46,9 @@ export function readCodexSessionAccountUsage(
   readInvocation: () => CodexProviderInvocationDeps | undefined
 ): NonNullable<StructuredAgentSessionAdapter['readAccountUsage']> {
   return async (record, signal) => {
+    if (ORCA_SENDS_NO_CODEX_ACCOUNT_READS) {
+      throw new Error(CODEX_ACCOUNT_READS_OFF_MESSAGE)
+    }
     const codexHome = requireLegacyAgentSessionAccountHome(record.accountHome).path
     const live = sessions.get(record.sessionId)
     const connection = live?.connection
