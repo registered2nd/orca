@@ -14,6 +14,7 @@ import { resolveHostAgentBaseEnvironment } from '../../runtime/agent-session/env
 import { isRecoveryReloadInFlight } from './main-window-lifecycle-flags'
 import { quitFromUserCommand } from './main-window-actions'
 import { setCliPreferencesOwners } from '../../preferences/cli-preferences-service'
+import { broadcastKeybindingsChanged } from '../../keybindings/keybindings-broadcast'
 
 let attachmentTail: Promise<void> = Promise.resolve()
 
@@ -148,7 +149,7 @@ async function installMainWindowCoreServices(
   if (window.isDestroyed() || state.mainWindow !== window || state.isQuitting) {
     throw new Error('Main window closed while preparing services')
   }
-  setCliPreferencesOwners(store, keybindings)
+  setCliPreferencesOwners(store, keybindings, broadcastKeybindingsChanged)
   automations.start()
   await attachMainWindowServices(
     window,
