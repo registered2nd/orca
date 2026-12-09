@@ -1,4 +1,3 @@
-import { BrowserWindow } from 'electron'
 import { getDefaultVoiceSettings } from '../../shared/orca-profiles/constants'
 import type {
   SpeakControlEvent,
@@ -14,13 +13,17 @@ import {
 } from './azure-speech-key-store'
 import { getLastAzureSpeechFailure, resolveAzureSpeechRegion } from './azure-tts-client'
 
-export const SPEAK_CONTROL_CHANNEL = 'speech:speakControl'
-
 // Why: the RPC surface (CLI) and IPC share one owner without threading it through the runtime class.
 let speakStore: Store | null = null
+// Why: main delivers control events to its windows; the backend process loads these RPC methods without Electron.
+let speakControlSink: ((event: SpeakControlEvent) => void) | null = null
 
-export function setSpeakRepliesStore(store: Store): void {
+export function setSpeakRepliesOwners(
+  store: Store,
+  sendControl: (event: SpeakControlEvent) => void
+): void {
   speakStore = store
+  speakControlSink = sendControl
 }
 
 function requireStore(): Store {
@@ -92,9 +95,5 @@ export function toggleSpeakReplies(): void {
 }
 
 export function sendSpeakControl(event: SpeakControlEvent): void {
-  for (const win of BrowserWindow.getAllWindows()) {
-    if (!win.isDestroyed()) {
-      win.webContents.send(SPEAK_CONTROL_CHANNEL, event)
-    }
-  }
+  speakControlSink?.(event)
 }
