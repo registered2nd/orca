@@ -31,7 +31,6 @@ import { registerLazyNativeChatHandlers } from '../lazy-native-chat-handlers'
 import { registerLazyNativeChatFrameCaptureHandler } from '../../window/capture/lazy-native-chat-frame-capture'
 import { registerNotificationHandlers } from '../notifications/notifications'
 import { registerLazyBrowserHubHandlers } from '../browser/lazy-browser-hub-ipc'
-import { registerBrowserAskHandlers } from '../browser/browser-ask-ipc'
 import { registerSessionHandlers } from '../session'
 import { registerSettingsHandlers } from '../settings/settings'
 import { installFloatingWorkspaceKeybindingSync } from '../../keybindings/floating-workspace-keybinding-sync'
@@ -180,7 +179,6 @@ export async function registerCoreHandlers(
       onBeforeRelaunch: lifecycleOptions.onBeforeRelaunch,
       onRelaunchCommitted: lifecycleOptions.onRelaunchCommitted
     })
-    registerBrowserAskHandlers()
     registerLazyBrowserHubHandlers((hub, registrar) => {
       hub.setAgentBrowserBridgeRef(runtime.getAgentBrowserBridge())
       hub.registerBrowserHandlers(store, registrar)
