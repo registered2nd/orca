@@ -31,6 +31,7 @@ import { announceRegisteredBrowserExtensionTab } from '../../browser/extensions/
 import { isBrowserClientPageGuest } from '../../browser/client-pages/lifecycle/browser-client-page-memory-registry'
 import { registerLazyBrowserExtensionIpcHandlers } from './lazy-browser-extension-ipc'
 import { registerBrowserPromptHandlers } from './browser-prompt-ipc'
+import { registerBrowserAskHandlers } from './browser-ask-ipc'
 import {
   registerBrowserPasswordsHandlers,
   type BrowserPasswordsSettingsSource
@@ -236,6 +237,7 @@ export function registerBrowserHandlers(
   )
 
   registerBrowserPromptHandlers()
+  registerBrowserAskHandlers()
 
   ipcMain.handle(
     'browser:proceedCertificate',
