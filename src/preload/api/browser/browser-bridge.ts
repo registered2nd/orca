@@ -8,6 +8,7 @@ import { browserExtensionWebStoreApi } from './browser-bridge-extension-webstore
 import { browserExtensionContextMenuApi } from './browser-bridge-extension-context-menu'
 import { browserPasskeyRequestsApi } from './browser-bridge-passkey-requests'
 import { browserRemoteHostControlApi } from './browser-bridge-remote-host-control'
+import { browserAskApi } from './browser-ask-api'
 import type { PreloadApi } from '../../api-types'
 
 export const browserApi = {
@@ -20,5 +21,6 @@ export const browserApi = {
   ...browserExtensionWebStoreApi,
   ...browserExtensionContextMenuApi,
   ...browserPasskeyRequestsApi,
-  ...browserRemoteHostControlApi
+  ...browserRemoteHostControlApi,
+  ...browserAskApi
 } satisfies PreloadApi['browser']
