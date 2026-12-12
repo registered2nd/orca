@@ -7,6 +7,13 @@ vi.mock('../../network/http-client', () => ({ getMainHttpClient: () => ({ fetch:
 vi.mock('../../worker-thread-child-process/worker-thread-child-process', () => ({
   spawnProcessOnWorkerThread: spawn
 }))
+// Fork (hub EW1276): Orca's own Codex reads stay off; these tests cover upstream's dormant path.
+vi.mock('../providers/codex/codex-account-reads-off', () => ({
+  ORCA_SENDS_NO_CODEX_ACCOUNT_READS: false,
+  CODEX_ACCOUNT_READS_OFF_MESSAGE: '',
+  codexAccountReadsOff: () => null,
+  throwIfCodexAccountReadsOff: () => {}
+}))
 
 import {
   resolveCodexHomeProcessLockKey,
