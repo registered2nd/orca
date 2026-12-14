@@ -6,6 +6,7 @@ import type {
 import type { PaneManager } from '@/lib/pane-manager/pane-manager'
 import { createActivePaneSteerCheck } from '../../agent-steer/terminal-agent-steer'
 import type { resolveTerminalShortcutAction } from './terminal-shortcut-policy'
+import { createTerminalKeyboardRuntime as createUpstreamKeyboardRuntime } from './terminal-keyboard-runtime'
 
 export type TerminalAskSteerAction = { type: 'askAboutSelection' } | { type: 'steerAgent' }
 
@@ -44,11 +45,24 @@ export function resolveAskSteerAction(
   return null
 }
 
-export function createAskSteerResolver(
+function createAskSteerResolver(
   options: AskSteerShortcutOptions,
   managerRef: React.RefObject<PaneManager | null>,
   tabId: string
 ): (event: TerminalShortcutEvent) => TerminalAskSteerAction | null {
   const canSteer = createActivePaneSteerCheck(managerRef, tabId)
   return (event) => resolveAskSteerAction(event, options, canSteer)
+}
+
+/** Upstream's terminal keyboard runtime with the Ask and steer chords resolved ahead of its shortcuts. */
+export function createTerminalKeyboardRuntime(
+  options: Parameters<typeof createUpstreamKeyboardRuntime>[0]
+) {
+  const runtime = createUpstreamKeyboardRuntime(options)
+  const resolveAskSteer = createAskSteerResolver(options, options.managerRef, options.tabId)
+  return {
+    ...runtime,
+    resolveShortcutEvent: (event: TerminalShortcutEvent) =>
+      resolveAskSteer(event) ?? runtime.resolveShortcutEvent(event)
+  }
 }
