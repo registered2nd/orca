@@ -1,7 +1,7 @@
 import { keybindingMatchesAction } from '../../../../../../shared/keybindings/matching'
 import type { KeybindingPlatform } from '../../../../../../shared/keybindings/types'
 import type { KeyboardHandlersDeps } from './terminal-keyboard-dependencies'
-import type { createTerminalKeyboardRuntime } from './terminal-keyboard-runtime'
+import type { createTerminalKeyboardRuntime } from './terminal-ask-steer-shortcuts'
 import { normalizeSelectedTextForFileSearch } from '@/lib/files/search/file-search-selection'
 import { handleEmptyFloatingWorkspacePanelCloseShortcut } from '@/components/floating-terminal/workspace/floating-workspace-terminal-actions'
 import { useAppStore } from '@/store/index'

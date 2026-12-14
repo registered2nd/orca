@@ -1,5 +1,5 @@
 import type { KeyboardHandlersDeps } from './terminal-keyboard-dependencies'
-import type { createTerminalKeyboardRuntime } from './terminal-keyboard-runtime'
+import type { createTerminalKeyboardRuntime } from './terminal-ask-steer-shortcuts'
 import { isTerminalImeEnterKeyUp } from '../ime/terminal-ime-deferred-newline'
 import { isEditableTarget } from './terminal-keyboard-shortcut-matching'
 import { hasPendingTerminalImeComposition } from '../ime/terminal-ime-composition-route'
