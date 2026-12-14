@@ -200,8 +200,7 @@ export class RuntimeClient {
           runtimeId: response._meta.runtimeId
         })
       }
-      await renewRelayAccessAfterUse(this)
-      return response
+      return renewRelayAccessAfterUse(this, response)
     }
     const { metadata, response } = await sendLocalRuntimeRequest<TResult>({
       userDataPath: this.userDataPath,

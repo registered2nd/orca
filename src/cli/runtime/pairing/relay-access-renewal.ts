@@ -1,11 +1,11 @@
-/** After a successful call to a saved server, renew its relay credential if due. */
-export async function renewRelayAccessAfterUse(client: {
-  userDataPath: string
-  environmentSelector: string | null
-}): Promise<void> {
+/** After a successful call to a saved server, renew its relay credential if due; hands back the call's response. */
+export async function renewRelayAccessAfterUse<T>(
+  client: { userDataPath: string; environmentSelector: string | null },
+  response: T
+): Promise<T> {
   const { userDataPath, environmentSelector: selector } = client
   if (!selector) {
-    return
+    return response
   }
   // Why quiet: renewal is housekeeping for a later call; it must never fail the one that succeeded.
   try {
@@ -21,4 +21,5 @@ export async function renewRelayAccessAfterUse(client: {
   } catch {
     // A failed renewal retries on a later call; the credential stays valid for days.
   }
+  return response
 }
