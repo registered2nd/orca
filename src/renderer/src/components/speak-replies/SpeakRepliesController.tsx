@@ -7,6 +7,8 @@ import { useShortcutKeyDetails } from '@/lib/keyboard/useShortcutLabel'
 import { translate } from '@/i18n/i18n'
 import { useAppStore } from '@/store'
 import { getLastFocusedAgentPane, trackLastFocusedAgentPane } from '@/lib/last-focused-agent-pane'
+import { isMainWindow } from '@/lib/workspace/ownership/window-ownership-identity'
+import { isWorkspaceOwnedByThisWindow } from '@/lib/workspace/ownership/window-ownership-client'
 import {
   getReplySpeechState,
   speakReply,
@@ -27,6 +29,11 @@ async function speakWholeTurn(
   // Why: the final block can reach the hook before it is flushed to the transcript.
   const text = !whole ? lastBlock : whole.includes(lastBlock) ? whole : `${whole}\n\n${lastBlock}`
   await speakReply(text, paneKey)
+}
+
+// Why: every full window holds every agent status; with all panes in scope, only the window owning the pane's workspace reads it.
+function ownsPaneWorkspace(worktreeId: string | undefined): boolean {
+  return worktreeId ? isWorkspaceOwnedByThisWindow(worktreeId) : isMainWindow()
 }
 
 function useSpeakRepliesTriggers(): void {
@@ -64,7 +71,11 @@ function useSpeakRepliesTriggers(): void {
         if (!voice?.speakReplies) {
           continue
         }
-        if (voice.speakScope !== 'all' && paneKey !== getLastFocusedAgentPane()?.paneKey) {
+        const inScope =
+          voice.speakScope === 'all'
+            ? ownsPaneWorkspace(entry.worktreeId)
+            : paneKey === getLastFocusedAgentPane()?.paneKey
+        if (!inScope) {
           continue
         }
         const reply = finishedTurnReply(entry, previousEntry, mountedAt)
