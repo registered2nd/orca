@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import type { KeybindingPlatform } from '../../../../../../shared/keybindings/types'
 import type { KeyboardHandlersDeps } from './terminal-keyboard-dependencies'
-import { createTerminalKeyboardRuntime } from './terminal-keyboard-runtime'
+import { createTerminalKeyboardRuntime } from './terminal-ask-steer-shortcuts'
 import { createTerminalKeyboardEventHandlers } from './terminal-keyboard-event-handlers'
 import { prefetchLayoutCharacters } from '@/lib/keyboard-layout/layout-base-character'
 import { useAppStore } from '@/store/index'
