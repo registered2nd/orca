@@ -11,6 +11,7 @@ import { InvalidArgumentError } from '../runtime/rpc/core'
 import { AppIpcUnreachableError, type AppIpcHost } from './app-ipc-host'
 import { toAppFunctionJsonValue } from './app-function-json-value'
 import { ipcHandlerParamsFromSource } from './ipc-handler-source-params'
+import { describeParamsSchema } from './app-function-params-schema'
 import catalogJson from './app-functions-catalog.generated.json'
 
 const ParamSchema = z.object({
@@ -55,7 +56,7 @@ function rpcParamsSchema(params: ZodType | null): unknown {
     return null
   }
   try {
-    return z.toJSONSchema(params, { io: 'input', unrepresentable: 'any' })
+    return describeParamsSchema(params)
   } catch {
     // Why `{}`: null would read as "takes no params"; an empty schema says "any value".
     return {}
