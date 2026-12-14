@@ -93,6 +93,9 @@
     "src/shared/native-chat/input/questions/omp-ask-form-sections.ts": {
       "analytics": 1
     },
+    "src/shared/shell/command-resolution/windows-codex-msix-parsing.ts": {
+      "borrowed-client-identity": 1
+    },
     "src/types/build-constants.d.ts": {
       "analytics": 1
     }
