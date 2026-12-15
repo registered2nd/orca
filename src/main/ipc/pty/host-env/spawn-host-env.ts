@@ -27,8 +27,7 @@ import { buildPtyHostEnv } from './assembly'
 import { detectBareShellPluginAgentsOnPath } from '../../../agent-hooks/installation/bare-shell-plugin-agent-presence'
 import { blockedWslDistroForPath } from '../../../wsl/filesystem/wsl-unc-access-gate'
 import { runAsWslLaunchUserAct } from '../../../wsl/discovery/wsl-background-exec-gate'
-import { resolveModelRouteResume, withModelRouteEnv } from './model-route-resume'
-import { resolveWindowsShellStartupFamily } from '../../../../shared/shell/launch/windows-terminal-shell'
+import { resolveModelRouteLaunch } from './model-route-launch'
 import {
   codexHomePathsEqual,
   getCompatibleSelectedCodexHomePath,
@@ -152,28 +151,7 @@ async function resolvePtySpawnHostEnvForAct(args: PtySpawnHostEnvArgs): Promise<
   // Time provenance/hook repair, auth selection and env assembly separately to attribute their different costs.
   args.mark?.('codex_resume')
   const codexResumeHome = codexResumeLaunch.codexResumeHome
-  // A resumed session on a routed model (DeepSeek, GLM, the Neptune relay) gets its model back; see model-route-resume.
-  const routeWslDistro = target.runtime === 'wsl' ? args.expectedWslDistro : null
-  const modelRoute = args.preAdopted
-    ? null
-    : resolveModelRouteResume({
-        launchAgent: args.launchAgent,
-        command: codexResumeLaunch.command,
-        providerSession: args.resumeProviderSession,
-        shell:
-          routeWslDistro || process.platform !== 'win32'
-            ? 'posix'
-            : resolveWindowsShellStartupFamily(
-                args.shellOverride ?? deps.getSettings?.()?.terminalWindowsShell
-              ),
-        wslDistro: routeWslDistro,
-        cwd: args.cwd
-      })
-  const launchCommand = modelRoute?.command ?? codexResumeLaunch.command
-  const strippedEnv = deps.stripSequencedStartupResumeArgv(args.env, codexResumeLaunch)
-  const baseEnv = modelRoute
-    ? withModelRouteEnv(strippedEnv, modelRoute, routeWslDistro)
-    : strippedEnv
+  const { launchCommand, baseEnv } = resolveModelRouteLaunch(args, codexResumeLaunch)
   const launchesCodex = args.launchAgent === 'codex'
   const selectLaunchCodexHome = async (): Promise<string | null> =>
     (await deps.getSelectedCodexHomePath?.(target, baseEnv, { launchesCodex })) ?? null
