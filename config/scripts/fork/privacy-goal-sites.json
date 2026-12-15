@@ -61,7 +61,7 @@
       "analytics": 11
     },
     "src/main/telemetry/posthog-transport.ts": {
-      "analytics": 23
+      "analytics": 24
     },
     "src/renderer/src/components/bots/apps/BotAppBrandLogo.tsx": {
       "analytics": 7
