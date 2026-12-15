@@ -9,12 +9,30 @@ import {
 import { getAppIpcHost } from '../../../../app-functions/app-ipc-host'
 import {
   invokeAppIpcFunction,
-  listAppFunctions
+  listAppFunctions,
+  type ListedRpcMethod
 } from '../../../../app-functions/app-function-listing'
 import { defineMethod, type RpcTypedMethod } from '../../core'
 
-// Why annotated and a call-time import: the list handler reads ALL_RPC_METHODS, which contains these
-// methods, so an inferred type would be circular and a static import would read it half-built.
+let servedRpcMethods: Promise<readonly ListedRpcMethod[]> | null = null
+
+// Why the dispatch groups, not ALL_RPC_METHODS: they partition the same methods, and loading each
+// group on its own keeps every method module out of one lazy chunk (main-chunk-budget-guard).
+function loadServedRpcMethods(): Promise<readonly ListedRpcMethod[]> {
+  servedRpcMethods ??= import('../eager-rpc-method-registry')
+    .then(async ({ DEFAULT_RPC_DISPATCH_CONFIG: config }) => [
+      ...config.methods,
+      ...(await Promise.all(config.lazyGroups.map((group) => group.load()))).flat()
+    ])
+    .catch((error: unknown) => {
+      servedRpcMethods = null
+      throw error
+    })
+  return servedRpcMethods
+}
+
+// Why annotated: the list handler reads the registry these methods belong to, so an inferred type
+// would be circular.
 type AppFunctionMethods = readonly [
   RpcTypedMethod<
     'appFunctions.list',
@@ -39,7 +57,7 @@ export const APP_FUNCTION_METHODS: AppFunctionMethods = [
     handler: async (params) =>
       listAppFunctions({
         host: getAppIpcHost(),
-        rpcMethods: (await import('../rpc-method-registry')).ALL_RPC_METHODS,
+        rpcMethods: await loadServedRpcMethods(),
         name: params?.name
       })
   }),
