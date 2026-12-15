@@ -75,7 +75,8 @@ describe('Relay pairing without a direct address', () => {
       }
       await expect(
         sendRemoteRuntimeRequestOnSocket(
-          pairedRuntimeConnectionFromOffer(code),
+          // Fork: a code with Relay is reached through Relay; this test dials the host's loopback directly.
+          pairedRuntimeConnectionFromOffer({ ...code, relay: undefined }),
           'status.get',
           { probe: true },
           5_000
