@@ -51,7 +51,8 @@ type AdmissionRuntime = {
 }
 
 /** `chat-home`: an automatic restore of a conversation an open chat continues; `chat-writing`:
- *  any start of one a chat may be writing; `unverifiable`: an automatic restore with no records. */
+ *  any start of one a chat, or its own still-running process, may be writing; `unverifiable`: an
+ *  automatic restore with no records. */
 export type ResumeSpawnRefusal = {
   sourceRecord?: SleepingAgentSessionRecord
   verdict: 'chat-home' | 'chat-writing' | 'unverifiable'
