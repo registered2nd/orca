@@ -6,6 +6,9 @@
     "src/main/ai-vault/scanners/codex/session-scanner-codex-non-user-origin.ts": {
       "borrowed-client-identity": 1
     },
+    "src/main/codex-accounts/login/codex-copy-login.ts": {
+      "codex-account-rpc": 2
+    },
     "src/main/codex/app-server/codex-app-server-notification-schema.ts": {
       "codex-account-rpc": 4
     },
