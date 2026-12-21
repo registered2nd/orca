@@ -21,6 +21,7 @@ import {
   REPO_SEARCH_QUALIFIED_REFS_RUNTIME_CAPABILITY
 } from '../../../shared/remote-runtime/protocol/worktree-runtime-capabilities'
 import { CLI_AGENT_CALLER_CLIENT_CAPABILITY } from '../../../shared/remote-runtime/cli-agent-caller-capability'
+import { AGENT_SESSION_CLOSE_ONLY_CLIENT_CAPABILITY } from '../../../shared/agent-session/capabilities/agent-session-close-only-capability'
 import {
   BOTS_CHAT_TREE_CONNECTOR_ORIGINS_CAPABILITY,
   ITEM_WAIT_ENDED_CAPABILITY,
@@ -42,6 +43,7 @@ export const CLI_CLIENT_CAPABILITIES = [
   REPO_SEARCH_QUALIFIED_REFS_RUNTIME_CAPABILITY,
   REPO_SEARCH_CANONICAL_REFS_RUNTIME_CAPABILITY,
   AGENT_SESSION_RENAME_ONLY_CLIENT_CAPABILITY,
+  AGENT_SESSION_CLOSE_ONLY_CLIENT_CAPABILITY,
   CLI_AGENT_CALLER_CLIENT_CAPABILITY,
   // Without it a paired host prints Waiting items as in_progress.
   BOTS_ITEM_WAITING_CAPABILITY,
