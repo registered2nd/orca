@@ -15,5 +15,20 @@ export const CHAT_COMMAND_SPECS: CommandSpec[] = [
       'orca chat rename --name "Migrate auth to OAuth"',
       'orca chat rename --session <sessionId> --name "Release notes" --json'
     ]
+  },
+  {
+    path: ['chat', 'close'],
+    destructive: true,
+    summary: 'Close a chat tab',
+    usage: 'orca chat close --session <id> [--json]',
+    allowedFlags: [...GLOBAL_FLAGS, 'session'],
+    notes: [
+      '--session takes the chat session id `orca agent launch` prints, the `orca_session_id:` ID `orca agent list` prints, or a copied chat tab ID.',
+      "Closes the chat as its tab's Close button does: its agent stops and its tab closes; the conversation stays in Session History."
+    ],
+    examples: [
+      'orca chat close --session <sessionId>',
+      'orca chat close --session <sessionId> --json'
+    ]
   }
 ]
