@@ -10,10 +10,14 @@
 // Part 1, the guards: Claude OAuth calls leave only through the proxy Claude uses with the login;
 // Orca's own Codex account reads stay off; the build carries no telemetry identity or key, and --built
 // confirms its telemetry transport was compiled out.
+// Every usage meter stays off (hub EW1346): the usage policy enables no provider, Claude's meter
+// sends no OAuth usage read, and each provider's usage read returns before it reaches the provider.
 // Part 2, the tripwire: every source file that names an account endpoint, an account RPC, a
 // borrowed client identity or an analytics service is listed with its counts in
 // privacy-goal-sites.json. A file or count that differs is new upstream code to review: make it
 // send nothing outside those guards (extend the fix), then record it with --write.
+// Provider usage endpoints and usage commands are listed too: each stays behind
+// ORCA_READS_NO_PROVIDER_USAGE (src/main/rate-limits/usage-meters-off.ts).
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { join, relative, sep } from 'node:path'
 import { ORCA_CLIENT_IDENTITY_MARKER, checkChatGuards } from './privacy-goal-chat-guards.mjs'
@@ -26,6 +30,10 @@ const SKIP =
   /(\.test\.|\.spec\.|\.fixture\.|test-fixture|test-harness|[\\/]__fixtures__[\\/]|[\\/]__mocks__[\\/]|[\\/]node_modules[\\/]|[\\/]out[\\/])/
 
 const MARKERS = {
+  'provider-usage-endpoint':
+    /copilot_internal|\/api\/usage|get-current-period-usage|grok\.com\/v1|cloudcode-pa|user\/balance|billing\/budget|\/usages`|coding_plan\/remains|token_plan\/remains|monitor\/usage|getCustomerInfo|zen\/go\/v1\/usage|console\/api\/(?:go|billing)\/status/g,
+  'provider-usage-command':
+    /['"`]usage['"`],\s*['"`]--(?:output-format|json)['"`]|['"`]-p['"`],\s*['"`]\/usage['"`]/g,
   'anthropic-account-api': /api\.anthropic\.com\/api\//g,
   'anthropic-oauth-header': /oauth-20\d\d-\d\d-\d\d/g,
   'oauth-token-endpoint':
@@ -108,8 +116,72 @@ function functionBody(text, header) {
   return null
 }
 
+// Fork (hub EW1346): where Orca's own usage reads stop, and the statement each must open with.
+const PROVIDERS = 'src/main/rate-limits/providers'
+const USAGE_READS_OFF = 'if (ORCA_READS_NO_PROVIDER_USAGE)'
+const USAGE_METER_GUARDS = [
+  ['src/main/rate-limits/service/provider-usage-gate.ts', '  getPolicy(\n', USAGE_READS_OFF],
+  [
+    'src/main/rate-limits/service/service-fetch-policy.ts',
+    'protected isClaudeOAuthUsageEnabled(',
+    'return !ORCA_READS_NO_PROVIDER_USAGE &&'
+  ],
+  ...[
+    ['antigravity/antigravity-usage-fetcher.ts', 'fetchAntigravityRateLimits'],
+    ['antigravity/antigravity-inactive-account-usage.ts', 'fetchInactiveAntigravityAccountUsage'],
+    ['claude/claude-managed-account-usage.ts', 'fetchInactiveClaudeAccountUsage'],
+    ['copilot/copilot-fetcher.ts', 'resolveCopilotUsage'],
+    ['copilot/copilot-wsl-usage.ts', 'readCopilotUsageForTarget'],
+    ['cursor/cursor-fetcher.ts', 'fetchCursorRateLimits'],
+    ['deepseek/deepseek-fetcher.ts', 'fetchDeepSeekUsage'],
+    ['gemini/gemini-usage-fetcher.ts', 'fetchGeminiRateLimits'],
+    ['grok/grok-fetcher.ts', 'fetchGrokRateLimits'],
+    ['kimi/kimi-fetcher.ts', 'fetchKimiRateLimits'],
+    ['minimax/minimax-fetcher.ts', 'fetchMiniMaxRateLimits'],
+    ['mistral-vibe/mistral-vibe-usage-fetcher.ts', 'fetchMistralVibeRateLimits'],
+    ['muse/muse-usage-fetcher.ts', 'fetchMuseRateLimits'],
+    ['opencode-go/opencode-go-usage-source-selection.ts', 'fetchOpenCodeGoUsage'],
+    ['zcode/zcode-usage-fetcher.ts', 'fetchZcodeRateLimits']
+  ].map(([file, name]) => [
+    `${PROVIDERS}/${file}`,
+    `export async function ${name}(`,
+    USAGE_READS_OFF
+  ])
+]
+
+// The first statement past a function's signature and any comment lines.
+function firstStatement(text, header) {
+  const start = text.indexOf(header)
+  if (start === -1) {
+    return null
+  }
+  const lines = text.slice(start).split(/\r?\n/)
+  const open = lines.findIndex((line) => /\)(?:: .*)? \{$/.test(line))
+  if (open === -1) {
+    return null
+  }
+  return (
+    lines
+      .slice(open + 1)
+      .map((line) => line.trim())
+      .find((line) => line && !line.startsWith('//')) ?? null
+  )
+}
+
 function checkGuards() {
   const problems = []
+  if (
+    !/^export const ORCA_READS_NO_PROVIDER_USAGE: boolean = true$/m.test(
+      read('src/main/rate-limits/usage-meters-off.ts')
+    )
+  ) {
+    problems.push('ORCA_READS_NO_PROVIDER_USAGE is not true')
+  }
+  for (const [file, header, guard] of USAGE_METER_GUARDS) {
+    if (!firstStatement(read(file), header)?.startsWith(guard)) {
+      problems.push(`${file}: ${header.trim()} no longer stops before any usage read`)
+    }
+  }
   const claude = read('src/main/rate-limits/providers/claude/claude-oauth-usage-request.ts')
   const endpoint = functionBody(claude, 'export async function requestClaudeOAuthEndpoint(')
   if (!endpoint) {

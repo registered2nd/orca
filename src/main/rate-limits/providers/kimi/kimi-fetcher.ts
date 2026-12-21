@@ -16,6 +16,7 @@ import {
 } from '../auth-filesystem-operation'
 import { classifyThrownUsageRequestError } from '../usage-request-failure-kind'
 import { mapKimiUsageResponse } from './kimi-usage-mapping'
+import { ORCA_READS_NO_PROVIDER_USAGE, usageMeterOff } from '../../usage-meters-off'
 
 const API_TIMEOUT_MS = 10_000
 const CREDENTIALS_READ_TIMEOUT_MS = 5_000
@@ -162,6 +163,10 @@ export async function fetchKimiRateLimits(options?: {
   home?: KimiHomeResolution
   signal?: AbortSignal
 }): Promise<ProviderRateLimits> {
+  // Fork (hub EW1346): Orca reads no Kimi usage; the meter stays off.
+  if (ORCA_READS_NO_PROVIDER_USAGE) {
+    return usageMeterOff('kimi')
+  }
   const signal = options?.signal
   if (signal?.aborted) {
     return result('unavailable', null)

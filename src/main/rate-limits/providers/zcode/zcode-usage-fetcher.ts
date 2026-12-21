@@ -25,6 +25,7 @@ import {
   type ZcodeTeamScope
 } from './zcode-team-plan'
 import { mapZcodeQuotaLimits } from './zcode-usage-mapping'
+import { ORCA_READS_NO_PROVIDER_USAGE, usageMeterOff } from '../../usage-meters-off'
 
 const API_TIMEOUT_MS = 15_000
 
@@ -82,6 +83,10 @@ export async function fetchZcodeRateLimits(
     signal?: AbortSignal
   } = {}
 ): Promise<ProviderRateLimits> {
+  // Fork (hub EW1346): Orca reads no ZCode quota or team plan; the meter stays off.
+  if (ORCA_READS_NO_PROVIDER_USAGE) {
+    return usageMeterOff('zcode')
+  }
   const plan = options.planCredential
   const saved = plan
     ? resolveUsageCredentials(plan.apiKey, plan.baseUrl, ZCODE_PLAN_CREDENTIAL_SOURCE)

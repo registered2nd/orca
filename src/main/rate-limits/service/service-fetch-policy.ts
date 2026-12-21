@@ -22,6 +22,7 @@ import {
 } from '../providers/claude/claude-usage-result'
 import { readUserClaudeConfigDir } from '../../claude-accounts/profiles/claude-profile-paths'
 import { getClaudeProfileRouter } from '../../claude-accounts/profiles/routing/claude-profile-installed-router'
+import { ORCA_READS_NO_PROVIDER_USAGE } from '../usage-meters-off'
 
 import type {
   LiveUsageAccountResolver,
@@ -77,7 +78,8 @@ export abstract class RateLimitServiceFetchPolicy extends RateLimitServiceLiveUs
   }
 
   protected isClaudeOAuthUsageEnabled(): boolean {
-    return this.claudeOAuthUsageEnabledResolver?.() ?? true
+    // Fork (hub EW1346): Orca's Claude meter sends no OAuth usage read, whatever the setting says.
+    return !ORCA_READS_NO_PROVIDER_USAGE && (this.claudeOAuthUsageEnabledResolver?.() ?? true)
   }
 
   protected getProviderUsagePolicy(provider: GatedUsageProvider): ProviderUsagePolicy {

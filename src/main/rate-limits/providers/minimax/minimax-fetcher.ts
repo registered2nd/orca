@@ -21,6 +21,7 @@ import {
   type MiniMaxModelList
 } from './minimax-fetcher-data'
 import { abortSignalWithTimeout } from '../../../lib/abort-signal-with-timeout'
+import { ORCA_READS_NO_PROVIDER_USAGE, usageMeterOff } from '../../usage-meters-off'
 
 const API_TIMEOUT_MS = 15_000
 const CN_COOKIE_PRIMARY_MAX_TIMEOUT_MS = 7_500
@@ -110,6 +111,10 @@ async function fetchMiniMaxAcrossEndpoints(
 export async function fetchMiniMaxRateLimits(
   options: FetchMiniMaxRateLimitsOptions
 ): Promise<ProviderRateLimits> {
+  // Fork (hub EW1346): Orca reads no MiniMax plan usage; the meter stays off.
+  if (ORCA_READS_NO_PROVIDER_USAGE) {
+    return usageMeterOff('minimax')
+  }
   if (options.signal?.aborted) {
     return makeMiniMaxUnavailable('MiniMax usage request cancelled')
   }

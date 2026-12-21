@@ -14,6 +14,7 @@
     "./scripts/test-runtime/environment/vitest-bun-node-builtins.ts",
     "./scripts/test-runtime/environment/vitest-orcad-feature-readiness-reset.ts",
     "./scripts/test-runtime/environment/vitest-headless-emulator-preload.ts",
+    "./scripts/test-runtime/environment/vitest-fork-usage-meters-on.ts",
     "./scripts/test-runtime/dom/vitest-dom-setup.ts",
     "./scripts/test-runtime/dom/happy-dom-offscreen-canvas.ts",
     "./scripts/test-runtime/dom/happy-dom-mutation-observer-retention.ts",
