@@ -12,6 +12,13 @@ export class OAuthUsageError extends Error {
   }
 }
 
+/** Fork (hub EW1276): Claude Code would reach the endpoint without a proxy, so Orca sent nothing. */
+export class ClaudeOAuthNoProxyRouteError extends OAuthUsageError {
+  constructor() {
+    super('Claude usage is read only through the proxy Claude uses for this login.', 0, true)
+  }
+}
+
 /** The usage request threw before a usable body: a transport failure or malformed JSON. */
 export class ClaudeUsageRequestError extends Error {
   readonly failureKind: 'network' | 'parse'
