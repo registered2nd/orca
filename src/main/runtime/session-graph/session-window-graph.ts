@@ -2,6 +2,7 @@ import { OrcaRuntimeWithIncrementalWindowGraph } from './session-window-graph-in
 import {
   HEADLESS_RUNTIME_WINDOW_ID,
   type RuntimeRendererSyncWindowGraph,
+  type RuntimeSyncedLeaf,
   type RuntimeSyncWindowGraph,
   type RuntimeSyncWindowGraphResult
 } from '../../../shared/remote-runtime/session-graph/runtime-session-contracts'
@@ -15,6 +16,7 @@ import { keepDetachedPreAllocatedLeaves } from './detached-pre-allocated-leaves'
 import { assertBrowserPageInventoryFrames } from '../session-tabs/inventory/mobile-session-inventory-base'
 import { haveOrchestrationRelevantLeavesChanged } from './sync-leaf-record'
 import * as windowGraphLeaves from './window-graph-stale-leaves'
+import { admitUnwatchedLeavesMainRuns } from './unwatched-leaf-admission'
 
 type Graph = RuntimeSyncWindowGraph
 
@@ -27,6 +29,13 @@ export abstract class OrcaRuntimeWithSyncWindowGraph extends OrcaRuntimeWithIncr
   ): Graph
   declare protected terminalGroupGridSizes?: RuntimeSyncWindowGraph['terminalGroupGridSizes']
   declare protected singleGroupWorkspaceGridSize?: RuntimeSyncWindowGraph['singleGroupWorkspaceGridSize']
+
+  /** Keeps an unwatched pane only while main runs its PTY, then applies the mobile fences. */
+  protected admitSyncedGraphLeaves(leaves: readonly RuntimeSyncedLeaf[]): RuntimeSyncedLeaf[] {
+    return this.reconcileMobileSessionRetirementFences(
+      admitUnwatchedLeavesMainRuns(leaves, (id) => this.controllerKnowsPtyIsLive(id), this)
+    )
+  }
 
   /** A serve or orcad host: no owner window here ever answers a card. */
   servesWithoutWindow = (): boolean => this.servesHeadlessGraph
