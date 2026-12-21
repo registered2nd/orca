@@ -226,11 +226,12 @@ export type NativeChatPromptSuggestionSettingsSlice = Pick<
   | 'nativeChatPromptSuggestionPredictor'
 >
 
-/** Only explicit OFF stops this client asking for, and showing, suggested next prompts. */
+/** Fork (hub EW1346): suggested next prompts are each an extra model call on the chat's account
+ *  that the agent's CLI does not make, so only an explicit ON asks for and shows them. */
 export function nativeChatShowsPromptSuggestions(
   settings: { readonly nativeChatPromptSuggestions?: unknown } | null | undefined
 ): boolean {
-  return settings?.nativeChatPromptSuggestions !== false
+  return settings?.nativeChatPromptSuggestions === true
 }
 
 /** Opt-in sidecar suggestions require both the master switch and explicit opt-in. */

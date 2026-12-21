@@ -16,6 +16,7 @@
 // send nothing outside those guards (extend the fix), then record it with --write.
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { join, relative, sep } from 'node:path'
+import { ORCA_CLIENT_IDENTITY_MARKER, checkChatGuards } from './privacy-goal-chat-guards.mjs'
 
 const ROOT = join(import.meta.dirname, '..', '..', '..')
 const SITES_FILE = join(ROOT, 'config', 'scripts', 'fork', 'privacy-goal-sites.json')
@@ -33,6 +34,7 @@ const MARKERS = {
   'codex-account-rpc': /['"`]account\/[A-Za-z/]+['"`]/g,
   'borrowed-client-identity':
     /claude-cli\/|claude-code\/\d|['"`]codex-cli['"`]|Codex Desktop|codex_cli_rs/g,
+  'orca-client-identity': ORCA_CLIENT_IDENTITY_MARKER,
   analytics:
     /posthog|@sentry\/|sentry[._-]dsn|segment\.(?:io|com)|amplitude\.com|mixpanel|bugsnag|honeycomb\.io|browser-intake|http-intake|sendBeacon|google-analytics|googletagmanager|plausible\.io/gi
 }
@@ -261,7 +263,7 @@ if (process.argv.includes('--write')) {
   console.log(`privacy goal: recorded ${Object.keys(current.sites).length} reviewed files`)
   process.exit(0)
 }
-const problems = checkGuards()
+const problems = [...checkGuards(), ...checkChatGuards(read, functionBody)]
 let recorded = { sites: {}, packages: [] }
 try {
   recorded = JSON.parse(readFileSync(SITES_FILE, 'utf8'))
