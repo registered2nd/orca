@@ -28,8 +28,6 @@ import { grokTextTaskPreservesAccount, runGrokTextTask } from '../../grok/grok-t
 
 type TextInput = Parameters<NonNullable<StructuredAgentSessionAdapter['generateText']>>[0]
 
-const NAMING_CLIENT_INFO = { name: 'orca-chat-naming', version: '1' }
-
 /** Disposable native tasks belong to the adapter so shutdown also owns uncertain closes. */
 export class AcpTextTasks {
   private readonly children = new ProviderAcquisitionStarts<AcpStructuredConnection>()
@@ -160,7 +158,7 @@ export class AcpTextTasks {
             envToDelete: [...launch.envToDelete, ...TASK_ENV_TO_DELETE]
           },
           {
-            ...acpConnectionProtocolOptions(launch.spec, NAMING_CLIENT_INFO),
+            ...acpConnectionProtocolOptions(launch.spec),
             signIn: spec.signIn,
             onPermission: (request) =>
               spec.agent === 'antigravity' ? denyAcpTextTaskPermission(request) : reject(),

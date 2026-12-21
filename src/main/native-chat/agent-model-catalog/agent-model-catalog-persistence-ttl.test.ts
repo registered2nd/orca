@@ -20,6 +20,11 @@ import {
   type AgentModelCatalogSuccess
 } from './agent-model-catalog-store'
 
+// Fork (hub EW1346): the fork lists no models at startup; these upstream cases cover that dormant path.
+vi.mock('./agent-model-catalog-unasked-listing-off', () => ({
+  ORCA_LISTS_NO_MODELS_UNASKED: false
+}))
+
 const HOME = { variable: 'CODEX_HOME', path: '/account' }
 
 const models = (ids: readonly string[], withEfforts = false): AgentModelCatalogSuccess['models'] =>
