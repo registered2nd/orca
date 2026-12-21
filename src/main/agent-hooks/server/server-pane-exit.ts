@@ -1,4 +1,5 @@
 import type { AgentProcessPresence } from '../../../shared/agent-status/process/agent-process-presence'
+import type { SleepingAgentSessionRecord } from '../../../shared/agent-session/lifecycle/agent-session-resume'
 import { isSystemSessionEnding } from '../../crash-reporting/process-exits/expected-teardown-state'
 import { isHostShuttingDown } from '../../startup/quit/host-shutdown-state'
 import type { AgentHookEventPayload } from '../../../shared/agent-hook-listener/listener-event'
@@ -102,25 +103,30 @@ export abstract class AgentHookServerPaneExit extends AgentHookServerState {
   }
 
   /** A pane main closed still has a resume in every live window. Forget its exact session,
-   *  including the old numeric keys, before provider teardown clears that identity. */
-  retireUserClosedPaneResume(paneKey: string): void {
+   *  including the old numeric keys, before provider teardown clears that identity.
+   *  `savedBeforeClose`: main's record of the pane, which a tab close drops before this runs. */
+  retireUserClosedPaneResume(paneKey: string, savedBeforeClose?: SleepingAgentSessionRecord): void {
     if (this.resolvePaneKeyAlias(paneKey) !== paneKey || this.preservesStoppingAgent(paneKey)) {
       return
     }
     this.retirePaneResume(
       this.paneKeysWithAliases(paneKey),
       this.paneAgentIdentity(paneKey)?.status,
-      Date.now()
+      Date.now(),
+      savedBeforeClose
     )
   }
 
   protected retirePaneResume(
     paneKeys: Set<string>,
     status: PaneAgentIdentity['status'] | undefined,
-    exitedAt: number
+    exitedAt: number,
+    savedBeforeClose?: SleepingAgentSessionRecord
   ): void {
     for (const key of paneKeys) {
-      const saved = this.terminalPaneLifecycle?.retireSavedRecord?.(key, exitedAt)
+      const saved =
+        this.terminalPaneLifecycle?.retireSavedRecord?.(key, exitedAt) ??
+        (savedBeforeClose?.paneKey === key ? savedBeforeClose : undefined)
       const agent = status?.agentType ?? saved?.agent
       const providerSession = status?.providerSession ?? saved?.providerSession
       if (agent && providerSession) {

@@ -15,6 +15,7 @@ import { markAgentLaunchesClosedByUser } from '../../../agent-launch/agent-launc
 import { isWslMoveWorkspaceSessionFrozen } from '../../../persistence/moving-wsl-projects/quiescence/wsl-move-scope-guard'
 import { applyWindowPaneMove } from './runtime-layout-pane-move'
 import type { RuntimeStore } from '../../construction/runtime-store-contract'
+import { userClosedTabPanes, type UserClosedTabPane } from './user-closed-tab-panes'
 
 /** Route tab commands to their holding partitions; group trees and browser records use the workspace partition. */
 export type WindowLayoutCommand =
@@ -51,6 +52,8 @@ export type WindowLayoutCommandFollowUps = {
   onPaneMoved?: (move: TerminalLeafMoveRequest) => void
   /** Every pane close main applies is the user's; effects name the terminal it ended. */
   onUserPaneClose?: (close: CommandOf<'closePane'>, effects: LayoutEffects) => void
+  /** A user's tab close main committed, from any client: the panes it held, read before it. */
+  onUserTabClose?: (panes: UserClosedTabPane[]) => void
 }
 
 /** Apply to tab holders, routed partition first; workspace commands use its partition. Only main records user closes.
@@ -101,6 +104,10 @@ export async function applyWindowLayoutCommand(
     // Window closes already confirmed/stopped terminals: force removal without killing shared PTYs. Honor pinned-tab and unsaved-draft refusals.
     // Read intent before close removes the record.
     const terminalTabId = terminalIdOf(store, hostIds[0], command.workspace, command.tabIds[0])
+    const closingPanes =
+      command.recordClose === 'user' && followUps.onUserTabClose
+        ? userClosedTabPanes(store.getWorkspaceSession?.(hostIds[0]), terminalTabId)
+        : []
     const reply = await store.applyLayoutCommand(
       {
         ...command,
@@ -119,6 +126,12 @@ export async function applyWindowLayoutCommand(
       reply.result.closed?.includes(command.tabIds[0])
     ) {
       markAgentLaunchesClosedByUser(command.workspace, { kind: 'tab', tabId: terminalTabId })
+      // The close committed; a window's resume copy of its panes must not reopen them as new tabs.
+      try {
+        followUps.onUserTabClose?.(closingPanes)
+      } catch (error) {
+        console.warn('[layout] a closed tab kept some of its resumes:', error)
+      }
     }
     // Missing workspaces have no tab to close; let windows handle this as tab_not_found.
     return reply.ok && reply.result.alreadyClosed
