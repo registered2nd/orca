@@ -6,11 +6,17 @@
     "src/main/ai-vault/scanners/codex/session-scanner-codex-non-user-origin.ts": {
       "borrowed-client-identity": 1
     },
+    "src/main/bots/tool-oauth/bot-tool-oauth-discovery.ts": {
+      "orca-client-identity": 1
+    },
     "src/main/codex-accounts/login/codex-copy-login.ts": {
       "codex-account-rpc": 2
     },
     "src/main/codex/app-server/codex-app-server-notification-schema.ts": {
       "codex-account-rpc": 4
+    },
+    "src/main/codex/app-server/codex-terminal-client-info.ts": {
+      "borrowed-client-identity": 1
     },
     "src/main/codex/app-server/shared-servers/codex-shared-server-router.ts": {
       "codex-account-rpc": 6
@@ -23,6 +29,9 @@
     },
     "src/main/codex/structured/session-lifecycle/codex-session-account-usage.ts": {
       "codex-account-rpc": 2
+    },
+    "src/main/mcp-servers/shared-process/shared-mcp-peer.ts": {
+      "orca-client-identity": 1
     },
     "src/main/native-chat/agent-session-wire/providers/provider-frame-disposition.ts": {
       "codex-account-rpc": 4
@@ -49,7 +58,8 @@
       "chatgpt-backend": 1
     },
     "src/main/rate-limits/providers/codex/codex-rpc-rate-limit-probe.ts": {
-      "codex-account-rpc": 3
+      "codex-account-rpc": 3,
+      "orca-client-identity": 1
     },
     "src/main/rate-limits/providers/codex/codex-usage-routing.ts": {
       "chatgpt-backend": 2

@@ -1,4 +1,5 @@
 import { spawnManagedProviderProcess } from '../../provider-process/managed-provider-process'
+import { initializeCodexOneShot } from './codex-terminal-client-info'
 import { withLostProviderOutcome } from '../../provider-process/provider-process-exit-status'
 import { resolveProviderChildEnv } from '../../provider-process/provider-process-launch'
 import { providerStderrDetail } from '../../provider-process/provider-stderr-tail'
@@ -293,10 +294,7 @@ async function runCodexAppServerSessionOnce<T>(
 
   try {
     const session = async (): Promise<T> => {
-      const initializeResult = await requestRpc('initialize', {
-        clientInfo: { name: 'orca_desktop', title: 'Orca', version: '0.0.0' },
-        ...(invocation.experimentalApi ? { capabilities: { experimentalApi: true } } : {})
-      })
+      const initializeResult = await initializeCodexOneShot(requestRpc, invocation.experimentalApi)
       notify('initialized')
       return body({ request: requestRpc, notify, signal: lifetime.signal, initializeResult })
     }
