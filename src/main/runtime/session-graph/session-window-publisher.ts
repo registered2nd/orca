@@ -10,7 +10,6 @@ import { OrcaRuntimeWithAttachWindow } from './session-graph-promotion'
 import type {
   RuntimeMobileSessionTabsSnapshot,
   RuntimeRendererSyncWindowGraph,
-  RuntimeSyncedLeaf,
   RuntimeSyncWindowGraph,
   RuntimeSyncWindowGraphResult
 } from '../../../shared/remote-runtime/session-graph/runtime-session-contracts'
@@ -18,7 +17,6 @@ import { HEADLESS_RUNTIME_WINDOW_ID } from '../../../shared/remote-runtime/sessi
 import { startedMainTerminalSurfaces } from '../terminal/surface/main-terminal-surfaces'
 import { MainRowStatusMembersCollector } from './main-row-status-members'
 import { warmBundledMobileWebBundle } from '../rpc/methods/mobile-delivery/bundled-mobile-web-bundle'
-import { admitUnwatchedLeavesMainRuns } from './unwatched-leaf-admission'
 
 export abstract class OrcaRuntimeWithAdmitWindowPublisher extends OrcaRuntimeWithAttachWindow {
   protected abstract hasTerminalStatusListeners(): boolean
@@ -167,13 +165,6 @@ export abstract class OrcaRuntimeWithAdmitWindowPublisher extends OrcaRuntimeWit
       }
       changedMobileWorktrees.add(worktreeId)
     }
-  }
-
-  /** Keeps an unwatched pane only while main runs its PTY, then applies the mobile fences. */
-  protected admitSyncedGraphLeaves(leaves: readonly RuntimeSyncedLeaf[]): RuntimeSyncedLeaf[] {
-    return this.reconcileMobileSessionRetirementFences(
-      admitUnwatchedLeavesMainRuns(leaves, (id) => this.controllerKnowsPtyIsLive(id), this)
-    )
   }
 
   protected admitWindowPublisher(
