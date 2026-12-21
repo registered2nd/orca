@@ -10,6 +10,7 @@ import {
   type ResumeSpawnAdmission,
   type ResumeSpawnRefusal
 } from '../host-env/saved-resume-admission'
+import { refuseRunningConversationResume } from '../host-env/running-session-resume'
 
 /** Capture the acquired pane's source once; only the physical-fresh branch judges its launch. */
 export async function prepareSavedPtyResume(
@@ -36,6 +37,7 @@ export async function prepareSavedPtyResume(
     ctx.spawnOptions.env = { ...ctx.spawnOptions.env }
     ctx.resumeAdmission =
       inherited ??
+      refuseRunningConversationResume(args, ctx.expectedWslDistro, ctx.spawnOptions) ??
       (await chooseSavedResumeFreshLaunch(
         ctx.deps.runtime,
         args,

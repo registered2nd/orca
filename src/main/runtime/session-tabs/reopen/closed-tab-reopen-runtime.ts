@@ -80,6 +80,14 @@ export abstract class OrcaRuntimeWithClosedTabReopen extends OrcaRuntimeWithRela
       if (pty?.manualTitle !== undefined) {
         pty.manualTitle = title
       }
+    },
+    /** A user's tab close (window, CLI, phone) ends every conversation in it. Each window holds its
+     *  own resume copy of the tab's panes and would reopen them as new tabs on its next workspace
+     *  sweep; main's record, read before the close, names the copy exactly. */
+    onUserTabClose: (panes) => {
+      for (const { paneKey, saved } of panes) {
+        this.retireUserClosedPaneResumeFn?.(paneKey, saved)
+      }
     }
   }
 
