@@ -30,11 +30,18 @@
     "src/main/codex/structured/session-lifecycle/codex-session-account-usage.ts": {
       "codex-account-rpc": 2
     },
+    "src/main/kimi/kimi-code-runtime-auth.ts": {
+      "provider-usage-endpoint": 1
+    },
     "src/main/mcp-servers/shared-process/shared-mcp-peer.ts": {
       "orca-client-identity": 1
     },
     "src/main/native-chat/agent-session-wire/providers/provider-frame-disposition.ts": {
       "codex-account-rpc": 4
+    },
+    "src/main/rate-limits/providers/antigravity/antigravity-usage-command.ts": {
+      "provider-usage-endpoint": 2,
+      "provider-usage-command": 2
     },
     "src/main/rate-limits/providers/claude/claude-oauth-usage-request.ts": {
       "anthropic-account-api": 1,
@@ -64,6 +71,63 @@
     "src/main/rate-limits/providers/codex/codex-usage-routing.ts": {
       "chatgpt-backend": 2
     },
+    "src/main/rate-limits/providers/copilot/copilot-cli-config.ts": {
+      "provider-usage-endpoint": 1
+    },
+    "src/main/rate-limits/providers/copilot/copilot-fetcher.ts": {
+      "provider-usage-endpoint": 2
+    },
+    "src/main/rate-limits/providers/cursor/cursor-fetcher.ts": {
+      "provider-usage-endpoint": 3
+    },
+    "src/main/rate-limits/providers/deepseek/deepseek-fetcher.ts": {
+      "provider-usage-endpoint": 2
+    },
+    "src/main/rate-limits/providers/gemini/gemini-oauth-sources.ts": {
+      "provider-usage-endpoint": 1
+    },
+    "src/main/rate-limits/providers/gemini/gemini-usage-fetcher.ts": {
+      "provider-usage-endpoint": 2
+    },
+    "src/main/rate-limits/providers/grok/grok-cli-usage.ts": {
+      "provider-usage-command": 1
+    },
+    "src/main/rate-limits/providers/grok/grok-fetcher.ts": {
+      "provider-usage-endpoint": 1
+    },
+    "src/main/rate-limits/providers/minimax/minimax-fetcher-data.ts": {
+      "provider-usage-endpoint": 1
+    },
+    "src/main/rate-limits/providers/minimax/minimax-fetcher-parse.ts": {
+      "provider-usage-endpoint": 1
+    },
+    "src/main/rate-limits/providers/minimax/minimax-request-context.ts": {
+      "provider-usage-endpoint": 2
+    },
+    "src/main/rate-limits/providers/mistral-vibe/mistral-vibe-usage-fetcher.ts": {
+      "provider-usage-endpoint": 2
+    },
+    "src/main/rate-limits/providers/muse/muse-usage-fetcher.ts": {
+      "provider-usage-command": 1
+    },
+    "src/main/rate-limits/providers/opencode-go/opencode-go-status-parsing.ts": {
+      "provider-usage-endpoint": 1
+    },
+    "src/main/rate-limits/providers/opencode-go/opencode-go-usage-api.ts": {
+      "provider-usage-endpoint": 1
+    },
+    "src/main/rate-limits/providers/opencode-go/opencode-go-usage-fetcher.ts": {
+      "provider-usage-endpoint": 2
+    },
+    "src/main/rate-limits/providers/zcode/zcode-team-plan.ts": {
+      "provider-usage-endpoint": 1
+    },
+    "src/main/rate-limits/providers/zcode/zcode-usage-credentials.ts": {
+      "provider-usage-endpoint": 1
+    },
+    "src/main/runtime/rpc/methods/accounts/agy-sign-in-proxy.ts": {
+      "provider-usage-endpoint": 1
+    },
     "src/main/telemetry/client.ts": {
       "analytics": 60
     },
@@ -84,6 +148,12 @@
     },
     "src/renderer/src/components/native-chat/composer/pickers/native-chat-codex-slash-command-descriptions.ts": {
       "borrowed-client-identity": 2
+    },
+    "src/renderer/src/components/settings/accounts/usage/DeepSeekAccountsSection.tsx": {
+      "provider-usage-endpoint": 1
+    },
+    "src/renderer/src/components/settings/accounts/usage/accounts-pane-minimax-credentials.tsx": {
+      "provider-usage-endpoint": 2
     },
     "src/renderer/src/components/settings/privacy/privacy-search.ts": {
       "analytics": 1
