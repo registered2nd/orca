@@ -14,6 +14,7 @@ import {
   type OpenCodeGoUsageApiOutcome
 } from './opencode-go-usage-api'
 import { fetchOpenCodeGoRateLimits, normalizeCookieInput } from './opencode-go-usage-fetcher'
+import { ORCA_READS_NO_PROVIDER_USAGE, usageMeterOff } from '../../usage-meters-off'
 
 export type OpenCodeGoUsageSourceInput = {
   /** Explicit Orca override; the highest-precedence key tier. */
@@ -168,6 +169,10 @@ async function fetchConsoleLoginUsage(
 export async function fetchOpenCodeGoUsage(
   input: OpenCodeGoUsageSourceInput
 ): Promise<ProviderRateLimits> {
+  // Fork (hub EW1346): Orca reads no OpenCode Go usage or billing; the meter stays off.
+  if (ORCA_READS_NO_PROVIDER_USAGE) {
+    return usageMeterOff('opencode-go')
+  }
   if (input.signal?.aborted) {
     return emptyResult('OpenCode Go usage request cancelled', 'unavailable')
   }

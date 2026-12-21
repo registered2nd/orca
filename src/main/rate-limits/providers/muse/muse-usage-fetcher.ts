@@ -18,6 +18,7 @@ import {
   parseMuseLoginIdentity
 } from './muse-login-identity'
 import { readMuseVersionFile, resolveMuseInstall } from './muse-install-layout'
+import { ORCA_READS_NO_PROVIDER_USAGE, usageMeterOff } from '../../usage-meters-off'
 
 // `muse usage --json` reads the subscription allowance without a model turn (Muse 1.4.13+).
 const MUSE_USAGE_ARGS: readonly string[] = ['usage', '--json']
@@ -97,6 +98,10 @@ function showsSignedOut(output: string): boolean {
 export async function fetchMuseRateLimits(
   options: FetchMuseRateLimitsOptions = {}
 ): Promise<ProviderRateLimits> {
+  // Fork (hub EW1346): Orca runs no `muse usage`; the meter stays off.
+  if (ORCA_READS_NO_PROVIDER_USAGE) {
+    return usageMeterOff('muse')
+  }
   const now = options.now ?? Date.now
   const run = options.runCommand ?? runProcess
   const resolve = options.resolveCommand ?? resolveCommandOnLocalPath
