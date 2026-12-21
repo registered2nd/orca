@@ -1,4 +1,8 @@
 import type { CommandHandler } from '../dispatch/dispatch'
+import {
+  addEnvironmentFromRelayPairingCode,
+  isRelayPairingCode
+} from '../../shared/remote-runtime/host-store/runtime-environment-relay-store'
 import { formatEnvironment, formatEnvironmentList } from './environment-format'
 import { formatHostList, formatHostName, type HostNameResult } from './host-format'
 import { printResult } from '../output/command-result-output'
@@ -60,7 +64,9 @@ export const ENVIRONMENT_HANDLERS: Record<string, CommandHandler> = {
     const name = getRequiredStringFlag(flags, 'name', usage)
     refuseReservedEnvironmentName(name)
     const pairingCode = getRequiredStringFlag(flags, 'pairing-code', usage)
-    const probe = await probeCliPairingCode(pairingCode)
+    // Why not over relay: a probe or exchange would spend the relay's one-time invite before the save.
+    const relay = isRelayPairingCode(pairingCode)
+    const probe = relay ? null : await probeCliPairingCode(pairingCode)
     const userDataPath = getDefaultUserDataPath()
     // Only a host that just accepted this code may replace a saved pairing (#52599).
     const { environment: saved, updatedExisting } = probe
@@ -71,7 +77,10 @@ export const ENVIRONMENT_HANDLERS: Record<string, CommandHandler> = {
           hostPlatform: probe.hostPlatform
         })
       : {
-          environment: await addEnvironmentFromPairingCode(userDataPath, { name, pairingCode }),
+          // Why async for relay links: the one-time invite is traded for a resume credential before saving.
+          environment: relay
+            ? await addEnvironmentFromRelayPairingCode(userDataPath, { name, pairingCode })
+            : await addEnvironmentFromPairingCode(userDataPath, { name, pairingCode }),
           updatedExisting: false
         }
     // Exchange only once saved: a refused save (taken name) must leave the single-use link unused.

@@ -1,6 +1,7 @@
 import '../pairing/pairing'
 import { pairedTeammateViewAuth } from '../pairing/paired-teammate-views'
 import { PAIRING_OFFER_VERSION, type PairingOffer } from '../pairing/mobile-relay-pairing-offer'
+import { relayRouteFromAccess } from '../relay/runtime-relay-access-schema'
 import {
   pairedRuntimeConnectionFromOffer,
   type PairedRuntimeConnection
@@ -71,8 +72,9 @@ export type RuntimeEnvironmentRemoval = {
 export function redactRuntimeEnvironment(
   environment: KnownRuntimeEnvironment
 ): PublicKnownRuntimeEnvironment {
+  const { relayAccess: _relayAccess, ...rest } = environment
   return {
-    ...environment,
+    ...rest,
     endpoints: environment.endpoints.map(
       ({ deviceToken: _deviceToken, publicKeyB64: _key, ...rest }) => ({
         ...rest,
@@ -186,7 +188,7 @@ export function isListedRemoteServer(
 type PreferredEndpointSource = Pick<
   KnownRuntimeEnvironment,
   'name' | 'endpoints' | 'preferredEndpointId' | 'pairedDeviceId'
-> & { id?: string }
+> & { id?: string } & Partial<Pick<KnownRuntimeEnvironment, 'relayAccess'>>
 
 export function preferredEndpoint(environment: PreferredEndpointSource) {
   const endpoint =
@@ -210,11 +212,14 @@ export function getPreferredPairedRuntimeConnection(
       publicKeyB64: endpoint.publicKeyB64,
       pairedDeviceId: environment.pairedDeviceId
     })
+  const routed = environment.relayAccess
+    ? { ...connection, relay: relayRouteFromAccess(environment.relayAccess) }
+    : connection
   // The owner's paired device viewing a teammate's workspace names it on its own connection there.
   const teammateView = pairedTeammateViewAuth(environment.id)
-  return teammateView && connection.credential.kind === 'token'
-    ? { ...connection, credential: { ...connection.credential, teammateView } }
-    : connection
+  return teammateView && routed.credential.kind === 'token'
+    ? { ...routed, credential: { ...routed.credential, teammateView } }
+    : routed
 }
 
 export function getPreferredPairingOffer(environment: PreferredEndpointSource): PairingOffer {

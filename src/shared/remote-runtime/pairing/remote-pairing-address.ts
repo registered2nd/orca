@@ -4,13 +4,15 @@ import { isPrivateIpv6Address } from '../../network/private-ipv6-address'
 import { isTailnetIPv4Address } from '../../network/tailnet-address'
 
 // `vpn` is 100.64/10: Tailscale's IPv4 range, but Twingate, WARP and carriers use it too.
-export type RemotePairingEndpointKind =
+export type RemotePairingHostnameKind =
   | 'loopback'
   | 'tailscale'
   | 'vpn'
   | 'lan'
   | 'public'
   | 'custom'
+/** A relay route is only ever known from the whole link, never from a bare hostname. */
+export type RemotePairingEndpointKind = RemotePairingHostnameKind | 'relay'
 
 export type ParsedHostAccessLink = {
   pairing: PairingOffer
@@ -73,7 +75,7 @@ function getEmbeddedIPv4Address(hostname: string): string | null {
   return `${high >> 8}.${high & 0xff}.${low >> 8}.${low & 0xff}`
 }
 
-export function classifyRemotePairingHostname(hostname: string): RemotePairingEndpointKind {
+export function classifyRemotePairingHostname(hostname: string): RemotePairingHostnameKind {
   const normalized = hostname
     .toLowerCase()
     .replace(/^\[|\]$/g, '')
@@ -204,6 +206,17 @@ export function parseHostAccessLink(input: string): ParseHostAccessLinkResult {
       ok: false,
       kind: 'non-connectable-destination',
       message: 'This access link contains a non-connectable destination.'
+    }
+  }
+  // Why the relay, not the endpoint: a relay link's endpoint is the server's own loopback.
+  if (pairing.relay) {
+    return {
+      ok: true,
+      value: {
+        pairing,
+        displayEndpoint: new URL(pairing.relay.cellUrl).host,
+        endpointKind: 'relay'
+      }
     }
   }
   return {

@@ -4053,7 +4053,8 @@
         "vpn": "VPN address",
         "lan": "Private LAN address",
         "public": "Public address",
-        "custom": "Custom hostname"
+        "custom": "Custom hostname",
+        "relay": "Orca Relay"
       },
       "ensure": {
         "simulator": {
