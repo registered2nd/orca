@@ -45,8 +45,7 @@
     },
     "src/main/rate-limits/providers/claude/claude-oauth-usage-request.ts": {
       "anthropic-account-api": 1,
-      "anthropic-oauth-header": 1,
-      "borrowed-client-identity": 1
+      "anthropic-oauth-header": 1
     },
     "src/main/rate-limits/providers/claude/claude-reset-grant-client.ts": {
       "anthropic-account-api": 1
