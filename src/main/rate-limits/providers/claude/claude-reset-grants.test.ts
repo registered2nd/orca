@@ -2,8 +2,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { setMainHttpClient, type MainHttpClient } from '../../../network/http-client'
-import type { NetworkProxySettings } from '../../../../shared/network/network-proxy'
+import { setMainHttpClient } from '../../../network/http-client'
 import { PROXY_ENVIRONMENT_KEYS } from '../../../../shared/network/network-proxy'
 import {
   getClaudeResetOffers,
@@ -21,12 +20,11 @@ import { fetchActiveClaudeRateLimits } from './claude-active-usage-fetch'
 import { supplementCodexRateLimitResetCredits } from '../codex/codex-reset-credit-client'
 import { RateLimitService } from '../../service/rate-limit-service'
 import type * as ProxyModule from './claude-settings-proxy'
+import { setRoutedHttpClient, TEST_PROXY, type ProxyRead } from './claude-proxy-test-harness'
 
-const proxyHook: { override: null | (() => Promise<NetworkProxySettings | null>) } = vi.hoisted(
-  () => ({
-    override: null
-  })
-)
+const proxyHook: { override: null | ProxyRead } = vi.hoisted(() => ({
+  override: null
+}))
 
 const cliVersionHook: { value: string | null; override: null | (() => Promise<string | null>) } =
   vi.hoisted(() => ({
@@ -65,19 +63,6 @@ vi.mock('./claude-oauth-credentials', () => ({
   readClaudeOAuthCredentials: async () => ({ token: 'test-token', source: 'credentials-file' }),
   resolveClaudeOAuthCredentialReadOptions: () => undefined
 }))
-
-const TEST_PROXY: NetworkProxySettings = {
-  httpProxyUrl: 'http://127.0.0.1:7890',
-  httpProxyBypassRules: ''
-}
-
-// Fork (hub EW1276): Claude OAuth requests go out only through fetchThroughProxy; hand them to the test's fetch.
-function setRoutedHttpClient(client: MainHttpClient): void {
-  setMainHttpClient({
-    ...client,
-    fetchThroughProxy: (_proxy, url, init) => client.fetch(url, init)
-  })
-}
 
 const NOW = Date.parse('2026-12-06T12:00:00Z')
 const EARLY = '2026-12-10T00:00:00Z'
@@ -682,7 +667,7 @@ describe('RateLimitService.useClaudeResetGrant lifetime, offer validity, and liv
 
     // Account switch during async proxy preparation aborts before transport dispatch.
     const proxyStarted = Promise.withResolvers<void>()
-    const proxyGate = Promise.withResolvers<NetworkProxySettings | null>()
+    const proxyGate = Promise.withResolvers<typeof TEST_PROXY | null>()
     proxyHook.override = () => {
       proxyStarted.resolve()
       return proxyGate.promise
