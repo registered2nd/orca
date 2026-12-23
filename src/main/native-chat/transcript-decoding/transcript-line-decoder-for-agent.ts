@@ -7,9 +7,13 @@ import { decodeCopilotTranscriptLine } from './transcript-line-decoders-copilot'
 import { decodeGrokTranscriptLine } from './transcript-line-decoders-grok'
 import { decodeMuseTranscriptLine } from './transcript-line-decoders-muse'
 import { decodeOmpChatTranscriptLine } from './transcript-line-decoders-omp'
+import { decodeAntigravityTerminalChatLine } from './antigravity-terminal-chat-lines'
 
 // Keep worker-transcript-capability's agent set in step with these decoders.
 export function nativeChatLineDecoderForAgent(agent: AgentType): NativeChatLineDecoder | null {
+  if (agent === 'antigravity') {
+    return decodeAntigravityTerminalChatLine
+  }
   const transcriptAgent = resolveNativeChatTranscriptAgent(agent)
   if (transcriptAgent === 'claude') {
     return decodeClaudeChatTranscriptLine
