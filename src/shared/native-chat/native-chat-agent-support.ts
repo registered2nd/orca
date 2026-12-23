@@ -19,7 +19,9 @@ export const NATIVE_CHAT_SUPPORTED_AGENT_LIST: readonly TuiAgent[] = [
   'omp',
   'opencode',
   'opencode2',
-  'zcode'
+  'zcode',
+  // Fork: a terminal agy reads its transcript through the fork's Antigravity decoder.
+  'antigravity'
 ]
 
 export const NATIVE_CHAT_SUPPORTED_AGENTS: ReadonlySet<string> = new Set(
@@ -35,6 +37,7 @@ export function isNativeChatSupportedAgent(agent: string | null | undefined): bo
 export function nativeChatRequiresLocalTranscript(agent: string | null | undefined): boolean {
   const transcriptAgent = resolveNativeChatTranscriptAgent(agent)
   return (
+    agent === 'antigravity' ||
     transcriptAgent === 'copilot' ||
     transcriptAgent === 'grok' ||
     transcriptAgent === 'muse' ||
