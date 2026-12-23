@@ -37,6 +37,7 @@ import {
 import { parseSshTranscriptPath } from './transcript-filesystem/ssh-transcript-path'
 import { wslTranscriptFsRefusal } from './transcript-filesystem/wsl-transcript-fs-error'
 import type { WslTranscriptFsError } from './transcript-filesystem/wsl-transcript-fs-error'
+import { resolveAntigravityTerminalTranscriptPath } from './transcript-discovery/antigravity-terminal-transcript-path'
 
 // Read shared discovery roots per call; preference order prevents cross-account matches.
 function claudeProjectsDirs(): string[] {
@@ -96,6 +97,9 @@ export async function resolveSessionFilePath(
   signal?: AbortSignal
 ): Promise<string | null> {
   signal?.throwIfAborted()
+  if (agent === 'antigravity') {
+    return resolveAntigravityTerminalTranscriptPath(sessionId, options, signal)
+  }
   const transcriptAgent = resolveNativeChatTranscriptAgent(agent)
   if (!transcriptAgent || transcriptAgent === 'opencode') {
     return null
