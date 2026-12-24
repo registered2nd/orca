@@ -106,8 +106,13 @@
     "src/main/rate-limits/providers/mistral-vibe/mistral-vibe-usage-fetcher.ts": {
       "provider-usage-endpoint": 2
     },
+    "src/main/rate-limits/providers/muse/muse-login-identity.ts": {
+      "codex-account-rpc": 2,
+      "orca-client-identity": 1
+    },
     "src/main/rate-limits/providers/muse/muse-usage-fetcher.ts": {
-      "provider-usage-command": 1
+      "provider-usage-command": 1,
+      "codex-account-rpc": 1
     },
     "src/main/rate-limits/providers/opencode-go/opencode-go-status-parsing.ts": {
       "provider-usage-endpoint": 1
@@ -131,7 +136,7 @@
       "analytics": 60
     },
     "src/main/telemetry/opt-out-capture.ts": {
-      "analytics": 4
+      "analytics": 5
     },
     "src/main/telemetry/posthog-client-start.ts": {
       "analytics": 11
