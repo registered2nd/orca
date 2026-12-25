@@ -12,6 +12,7 @@ import {
 } from './openai-compatible-speech-provider-store'
 import { assertTeamAllowsCloudVoice } from './voice-team-policy'
 import { openAiCompatibleTranscriptionUrl } from '../../shared/speech/openai-compatible-endpoint'
+import { hasVtypesAgentApiFile } from './vtypes-app-client'
 
 export const OPENAI_TRANSCRIPTION_URL = 'https://api.openai.com/v1/audio/transcriptions'
 
@@ -31,6 +32,9 @@ export type CloudTranscriptionTarget = {
 }
 
 export async function hasCloudSpeechCredentials(provider: SpeechModelProvider): Promise<boolean> {
+  if (provider === 'vtypes') {
+    return hasVtypesAgentApiFile()
+  }
   return provider === 'openai-compatible'
     ? await hasOpenAiCompatibleSpeechProvider()
     : await hasOpenAiSpeechApiKey()
@@ -40,6 +44,9 @@ export async function hasCloudSpeechCredentials(provider: SpeechModelProvider): 
 export async function canReadCloudSpeechCredentials(
   provider: SpeechModelProvider
 ): Promise<boolean> {
+  if (provider === 'vtypes') {
+    return hasVtypesAgentApiFile()
+  }
   return provider === 'openai-compatible'
     ? await canReadOpenAiCompatibleSpeechProvider()
     : await canReadOpenAiSpeechApiKey()
