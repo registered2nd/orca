@@ -1,5 +1,5 @@
 import { visibleGraphChangedWorktrees } from './visible-graph-changed-worktrees'
-import { OrcaRuntimeWithIncrementalWindowGraph } from './session-window-graph-incremental'
+import { OrcaRuntimeWithUnwatchedLeafAdmission } from './unwatched-leaf-window-graph'
 import {
   HEADLESS_RUNTIME_WINDOW_ID,
   type RuntimeRendererSyncWindowGraph,
@@ -19,7 +19,7 @@ import * as windowGraphLeaves from './window-graph-stale-leaves'
 
 type Graph = RuntimeSyncWindowGraph
 
-export abstract class OrcaRuntimeWithSyncWindowGraph extends OrcaRuntimeWithIncrementalWindowGraph {
+export abstract class OrcaRuntimeWithSyncWindowGraph extends OrcaRuntimeWithUnwatchedLeafAdmission {
   /** Main's panes in place of the window's (session-tabs-inventory.ts). */
   protected abstract withMainSurfaces(
     windowId: number,
@@ -101,7 +101,7 @@ export abstract class OrcaRuntimeWithSyncWindowGraph extends OrcaRuntimeWithIncr
         const { tabs: previousTabs, leaves: previousLeaves } = this
         const graphWasReady = this.graphStatus === 'ready'
         this.terminalIdentity.replaceTabs(graph.tabs)
-        const lifecycleLeaves = this.sessionSurfaceMembership.fenceLeaves(graph.leaves)
+        const lifecycleLeaves = this.admitSyncedGraphLeaves(graph.leaves)
         const isAuthoritativeGraphPublisher = windowId === this.authoritativeWindowId
         mobileSessionResyncWorktrees = new Set<string>()
         const absorbedMobileAliases = new Map<string, string[]>()
