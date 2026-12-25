@@ -54,6 +54,7 @@ import {
 } from '../../home/list-style/use-simple-workspace-parts'
 import { useLineageFolds } from '../../home/list-style/use-lineage-folds'
 import { useActiveWorktreeScroll } from '../../hooks/use-active-worktree-scroll'
+import { CLASSIC_CARDS, CardSeparator, useClassicHeaders } from './classic-host-cards'
 import { dragDismissesKeyboard } from '../../platform/keyboard/drag-dismisses-keyboard'
 import { SearchScroll } from '../../components/list/SearchScroll'
 
@@ -93,7 +94,7 @@ export function HostWorkspaceList({
   } = controller
   const { sections, repoById } = sectionsResult
   const chatsHidden = useOptionalHostProtocolGates()?.agentSessionsHidden === true
-  const bots = useMobileBotsListParts(controller, botGroupEditor)
+  const bots = useClassicHeaders(useMobileBotsListParts(controller, botGroupEditor), controller)
   const { pending } = settings.pendingViewChanges
   // A collapse the desktop has not answered within SLOW_PENDING_MS spins on its header.
   const pendingCollapseKeys = useSlowPendingKeys(
@@ -148,7 +149,12 @@ export function HostWorkspaceList({
     ({ row }: WorkspaceListItem) => (childrenNeedingYou.get(getWorktreeRowIdentity(row)) ?? 0) > 0,
     [childrenNeedingYou]
   )
-  const inactive = useInactiveFolds(sections, !isSearching, holdsAttention, reduced)
+  const inactive = useInactiveFolds(
+    sections,
+    !isSearching && !CLASSIC_CARDS,
+    holdsAttention,
+    reduced
+  )
   const folds = useHostListFolds({
     sections: inactive.sections,
     collapsedGroups,
@@ -242,7 +248,7 @@ export function HostWorkspaceList({
       <FoldRow phase={folds.phaseOf(section, index)} reduced={reduced}>
         <View style={offline && rowStyles.worktreeRowDimmed}>
           {bots.groupRow(item, view, isReadOnly) ??
-            (!view.botFacts && !view.botChatLine && !view.botWorkspace ? (
+            (!CLASSIC_CARDS && !view.botFacts && !view.botChatLine && !view.botWorkspace ? (
               <FoldRow phase={simplePhase(section, index)} reduced={reduced}>
                 <SimpleWorkspaceRow
                   item={item}
@@ -433,6 +439,7 @@ export function HostWorkspaceList({
             ]}
             renderSectionHeader={renderSectionHeader}
             renderSectionFooter={renderSectionFooter}
+            ItemSeparatorComponent={CLASSIC_CARDS ? CardSeparator : undefined}
             // Why (#8498): manual pull-to-refresh forces a fresh snapshot after a stale-cache reconnect.
             refreshControl={
               <RefreshControl
