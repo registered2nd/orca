@@ -27,13 +27,13 @@ import {
   settleAcceptedAgentPromptDelivery,
   verifyAgentPromptSubmission
 } from './agent-prompt-submission-verification'
-import { OrcaRuntimeWithCreateAgentPromptRenderGate } from './terminal-agent-prompt-render'
+import { OrcaRuntimeWithObserveQueuedAgentPrompt } from './terminal-agent-prompt-queued'
 import { prepareWindowsAntigravityPromptWrite } from './windows-antigravity-prompt-file'
 import type { ResolvedTerminalAgentPromptWrite } from './windows-antigravity-prompt-file'
 import { isShellInFront } from './terminal-command-paint-record'
 import type { AgentPromptSubmissionsHost } from './agent-prompt-submissions'
 
-export abstract class OrcaRuntimeWithWriteTerminalAgentPrompt extends OrcaRuntimeWithCreateAgentPromptRenderGate {
+export abstract class OrcaRuntimeWithWriteTerminalAgentPrompt extends OrcaRuntimeWithObserveQueuedAgentPrompt {
   /** Every prompt write judges a restored permission wait on the screen as it is now (#35962). */
   protected writeTerminalAgentPrompt(...args: Parameters<AgentPromptSubmissionsHost['write']>) {
     const [handle, ptyId] = args
@@ -302,6 +302,6 @@ export abstract class OrcaRuntimeWithWriteTerminalAgentPrompt extends OrcaRuntim
       signal: observationSignal,
       timeoutMs: options.observationTimeoutMs ?? effectTimeoutMs
     })
-    return { submits, bytesWritten, prompt }
+    return this.settleQueued(ptyId, baseline, { submits, bytesWritten, prompt })
   }
 }
