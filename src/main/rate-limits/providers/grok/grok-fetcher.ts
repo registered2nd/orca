@@ -25,6 +25,7 @@ import {
   refreshGrokCliSession,
   type GrokCliCommandOptions
 } from './grok-cli-usage'
+import { ORCA_READS_NO_PROVIDER_USAGE, usageMeterOff } from '../../usage-meters-off'
 
 // xAI requires the billing endpoint/headers used by Grok CLI.
 const GROK_CLI_PROXY_BASE =
@@ -213,6 +214,10 @@ export async function fetchGrokRateLimits(
     onBeforeAuthReread?: () => Promise<void>
   } = {}
 ): Promise<ProviderRateLimits> {
+  // Fork (hub EW1346): Orca runs no `grok usage`, session refresh or billing read; the meter stays off.
+  if (ORCA_READS_NO_PROVIDER_USAGE) {
+    return usageMeterOff('grok')
+  }
   const readResult = options.authReadResult ?? (await readGrokAuthSessionAsync())
   if (readResult.status === 'missing') {
     return result('unavailable', 'Not signed in to Grok — run grok login')

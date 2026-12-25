@@ -15,8 +15,6 @@ import {
   TASK_ENV_TO_DELETE
 } from './acp-text-task-policy'
 
-const SIDECAR_CLIENT_INFO = { name: 'orca-prompt-suggestion', version: '1' }
-
 export type WarmSidecarWorker = {
   key: string
   connection: AcpStructuredConnection
@@ -227,7 +225,7 @@ export async function openWarmSidecarWorker(input: {
           envToDelete: [...launch.envToDelete, ...TASK_ENV_TO_DELETE]
         },
         {
-          ...acpConnectionProtocolOptions(launch.spec, SIDECAR_CLIENT_INFO),
+          ...acpConnectionProtocolOptions(launch.spec),
           signIn: spec.signIn,
           onPermission: (request) =>
             spec.agent === 'antigravity'

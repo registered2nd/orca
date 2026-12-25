@@ -24,7 +24,9 @@ export const UNIT_SETUP_FILES = [
   'config/scripts/test-runtime/environment/inherited-git-env-setup.ts',
   'config/scripts/test-runtime/environment/vitest-process-worker-setup.ts',
   'config/scripts/test-runtime/environment/vitest-orcad-feature-readiness-reset.ts',
-  'config/scripts/test-runtime/environment/vitest-headless-emulator-preload.ts'
+  'config/scripts/test-runtime/environment/vitest-headless-emulator-preload.ts',
+  // Fork (hub EW1346): upstream's tests run with Orca's own provider usage reads on.
+  'config/scripts/test-runtime/environment/vitest-fork-usage-meters-on.ts'
 ]
 
 export const UNIT_EXCLUDE = [...defaultExclude, `${CROSS_VERSION_WIRE_DIR}**`]

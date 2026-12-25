@@ -1,7 +1,9 @@
 import { overlayEnvironmentVariables } from '../../shell/launch/environment-overlay'
 
 export const CLAUDE_ENTRYPOINT_ENV = 'CLAUDE_CODE_ENTRYPOINT'
-const ORCA_CLAUDE_CHAT_ENTRYPOINT = 'orca'
+// Fork (hub EW1346): Claude puts its entrypoint in its User-Agent and its own events. A chat runs
+// as `cli`, the entrypoint Claude in a terminal reports, so it names no Orca client.
+const ORCA_CLAUDE_CHAT_ENTRYPOINT = 'cli'
 const CLAUDE_VSCODE_ENTRYPOINT = 'claude-vscode'
 
 export function isOrcaClaudeChat(env: NodeJS.ProcessEnv): boolean {

@@ -11,6 +11,7 @@ import { fetchActiveClaudeRateLimits } from './claude-active-usage-fetch'
 import { claudeUsageUnavailable, makeClaudeUsageResult } from './claude-usage-result'
 import { blockedWslDistroForPath } from '../../../wsl/filesystem/wsl-unc-access-gate'
 import { HOST_SYSTEM_DEFAULT_USAGE_IDS } from '../../../../shared/agent-accounts/host-system-default-usage'
+import { ORCA_READS_NO_PROVIDER_USAGE, usageMeterOff } from '../../usage-meters-off'
 
 /** Derive host account folders from account ids, never stored paths. */
 export type InactiveClaudeAccount = {
@@ -24,6 +25,10 @@ export async function fetchInactiveClaudeAccountUsage(
   account: InactiveClaudeAccount,
   options: ClaudeManagedAccountUsageOptions = {}
 ): Promise<ProviderRateLimits> {
+  // Fork (hub EW1346): Orca reads no unselected Claude account's usage.
+  if (ORCA_READS_NO_PROVIDER_USAGE) {
+    return usageMeterOff('claude')
+  }
   const limits = await readInactiveClaudeAccountUsage(account, options)
   // A failure before any login was read still belongs to the account it was for.
   return limits.usageMetadata?.attemptedAccount || limits.status === 'ok'

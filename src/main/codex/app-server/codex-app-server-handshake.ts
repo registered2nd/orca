@@ -1,4 +1,5 @@
 import type { CodexAppServerConnection } from './codex-app-server-connection-types'
+import { codexTerminalClientInfo, learnCodexVersion } from './codex-terminal-client-info'
 
 /** The caller owns the bound; null leaves cancellation to its startup signal. */
 export async function initializeCodexAppServerConnection(
@@ -8,7 +9,7 @@ export async function initializeCodexAppServerConnection(
   const result = await connection.request(
     'initialize',
     {
-      clientInfo: { name: 'orca_desktop', title: 'Orca', version: '0.0.0' },
+      clientInfo: codexTerminalClientInfo(),
       capabilities: {
         experimentalApi: true,
         requestAttestation: false,
@@ -19,6 +20,7 @@ export async function initializeCodexAppServerConnection(
     },
     { timeoutMs }
   )
+  learnCodexVersion(result)
   connection.notify('initialized')
   return result
 }

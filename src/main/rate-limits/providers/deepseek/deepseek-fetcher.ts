@@ -9,6 +9,7 @@ import type {
 import { readFetchResponseJsonWithinLimit } from '../../../../shared/network/fetch-response-body'
 import { getMainHttpClient } from '../../../network/http-client'
 import { parseUsageRetryAfterMs } from '../usage-retry-after'
+import { ORCA_READS_NO_PROVIDER_USAGE, usageMeterOff } from '../../usage-meters-off'
 
 export const DEEPSEEK_BALANCE_URL = 'https://api.deepseek.com/user/balance'
 const DEEPSEEK_REQUEST_TIMEOUT_MS = 15_000
@@ -103,6 +104,10 @@ export async function fetchDeepSeekUsage(
   credentialSource: 'saved' | 'env' | null,
   signal?: AbortSignal
 ): Promise<ProviderRateLimits> {
+  // Fork (hub EW1346): Orca reads no DeepSeek balance; the meter stays off.
+  if (ORCA_READS_NO_PROVIDER_USAGE) {
+    return usageMeterOff('deepseek')
+  }
   if (!apiKey) {
     return deepSeekBalanceFailure(null, 'missing-credentials', 'unavailable')
   }
