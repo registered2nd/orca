@@ -1,10 +1,13 @@
 import { ipcMain } from 'electron'
+import { setAppIpcHost } from '../app-functions/app-ipc-host'
+import { createElectronAppIpcHost } from '../app-functions/electron-app-ipc-host'
 import { logStartupMilestone } from './diagnostics/startup-diagnostics'
 import { mainProcessState as state } from './main-process-state'
 import { parseOpenInMainWindowRequest } from '../../shared/window-ownership/main-window-view-request'
 import { registerDesktopCoreOwnerIpcHandlers } from '../ipc/desktop-core-owner-setting-ipc'
 import { isFullTrustRendererSender } from '../ipc/renderer-requests/main-renderer-sender-trust'
 import { sendToAllFullWindows } from '../window/app-window-routing'
+import { mainWindow } from '../window/app-window-registry'
 import {
   consumePendingOpenMainView,
   consumeQuitAndStopAllSessionsRequest,
@@ -19,6 +22,16 @@ import { subscribeAgentSessionUploadRemoval } from '../native-chat/agent-session
 
 export function registerMainProcessIpcHandlers(): void {
   registerDesktopCoreOwnerIpcHandlers()
+  // Why: `orca app invoke` calls these handlers as the main window would.
+  setAppIpcHost(
+    createElectronAppIpcHost({
+      ipc: ipcMain,
+      getSender: () => {
+        const window = mainWindow()
+        return window && !window.isDestroyed() ? window.webContents : null
+      }
+    })
+  )
   ipcMain.handle('app:awaitFirstWindowStartupServices', async () => {
     await Promise.all([
       state.firstWindowStartupServicesReady,
