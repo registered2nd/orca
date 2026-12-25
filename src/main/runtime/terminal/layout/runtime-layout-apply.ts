@@ -16,6 +16,7 @@ import { markAgentLaunchesClosedByUser } from '../../../agent-launch/agent-launc
 import { isWslMoveWorkspaceSessionFrozen } from '../../../persistence/moving-wsl-projects/quiescence/wsl-move-scope-guard'
 import { applyWindowPaneMove } from './runtime-layout-pane-move'
 import type { RuntimeStore } from '../../construction/runtime-store-contract'
+import { watchUserTabClose, type UserClosedTabPane } from './user-closed-tab-panes'
 
 /** Route tab commands to their holding partitions; group trees and browser records use the workspace partition. */
 export type WindowLayoutCommand =
@@ -58,6 +59,8 @@ export type WindowLayoutCommandFollowUps = {
   ) => void
   /** Someone named a terminal's tab, or reset its name (null); only a tab's sole pane takes it. */
   onTabNamed?: (terminalTabId: string, title: string | null) => void
+  /** A user's tab close main committed, from any client: the panes it held, read before it. */
+  onUserTabClose?: (panes: UserClosedTabPane[]) => void
 }
 
 /** Apply to tab holders, routed partition first; workspace commands use its partition. Only main records user closes.
@@ -108,6 +111,7 @@ export async function applyWindowLayoutCommand(
     // Window closes already confirmed/stopped terminals: force removal without killing shared PTYs. Honor pinned-tab and unsaved-draft refusals.
     // Read intent before close removes the record.
     const terminalTabId = terminalIdOf(store, hostIds[0], command.workspace, command.tabIds[0])
+    const committed = watchUserTabClose(store, hostIds[0], command, terminalTabId, followUps)
     const reply = await store.applyLayoutCommand(
       {
         ...command,
@@ -119,14 +123,7 @@ export async function applyWindowLayoutCommand(
       holders,
       run
     )
-    // Cancel launches only for tabs actually closed; refused pinned tabs still receive theirs.
-    if (
-      command.recordClose === 'user' &&
-      reply.ok &&
-      reply.result.closed?.includes(command.tabIds[0])
-    ) {
-      markAgentLaunchesClosedByUser(command.workspace, { kind: 'tab', tabId: terminalTabId })
-    }
+    committed(reply)
     // Missing workspaces have no tab to close; let windows handle this as tab_not_found.
     return reply.ok && reply.result.alreadyClosed
       ? { ok: false, code: 'workspace_not_found' }
