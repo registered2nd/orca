@@ -57,6 +57,7 @@ import {
   formatAgyErrorForDisplay,
   stderrShowsInteractiveSignIn
 } from './antigravity-usage-error'
+import { ORCA_READS_NO_PROVIDER_USAGE, usageMeterOff } from '../../usage-meters-off'
 
 // Unsupported /usage spends quota; latch each runtime for the process lifetime.
 const unsupportedUsageRuntimes = new Set<string>()
@@ -104,6 +105,10 @@ type AgyRun = (args: readonly string[], timeoutMs: number) => Promise<AgyResult>
 export async function fetchAntigravityRateLimits(
   options: FetchAntigravityRateLimitsOptions = {}
 ): Promise<ProviderRateLimits> {
+  // Fork (hub EW1346): Orca runs no `agy usage` of its own; the meter stays off.
+  if (ORCA_READS_NO_PROVIDER_USAGE) {
+    return usageMeterOff('antigravity')
+  }
   let target = options.target ?? { runtime: 'host', wslDistro: null }
   let result: ProviderRateLimits
   try {

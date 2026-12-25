@@ -11,8 +11,9 @@ import { RateLimitService } from '../../service/rate-limit-service'
 import type * as ProxyModule from './claude-settings-proxy'
 // Loaded up front: the code under test imports it lazily, and a cold load outlasts the wait.
 import './claude-active-usage-fetch'
+import { setRoutedHttpClient, TEST_PROXY, type ProxyRead } from './claude-proxy-test-harness'
 
-const proxyHook: { override: null | (() => Promise<null>) } = vi.hoisted(() => ({
+const proxyHook: { override: null | ProxyRead } = vi.hoisted(() => ({
   override: null
 }))
 
@@ -43,8 +44,9 @@ vi.mock('./claude-settings-proxy', async (importOriginal) => {
   const actual = await importOriginal<typeof ProxyModule>()
   return {
     ...actual,
-    readClaudeSettingsProxy: (...args: Parameters<typeof actual.readClaudeSettingsProxy>) =>
-      proxyHook.override ? proxyHook.override() : actual.readClaudeSettingsProxy(...args)
+    // Fork (hub EW1276): a token leaves only through Claude's proxy; these tests give every login one.
+    readClaudeOAuthProxy: () =>
+      proxyHook.override ? proxyHook.override() : Promise.resolve(TEST_PROXY)
   }
 })
 
@@ -117,7 +119,7 @@ describe('claimClaudeResetGrant and org UUID folder isolation', () => {
     const calls: { url: string; body: unknown; headers: Record<string, string> }[] = []
     let nextResponse: () => Response | Promise<Response> = () =>
       Response.json({ result: 'reset', resets_left: 1, cleared: ['five_hour'] })
-    setMainHttpClient({
+    setRoutedHttpClient({
       fetch: async (input, init) => {
         calls.push({
           url: String(input),
@@ -131,6 +133,7 @@ describe('claimClaudeResetGrant and org UUID folder isolation', () => {
 
     expect(
       await claimClaudeResetGrant({
+        account: { configDir: tempDir },
         token: 'tok',
         organizationUuid: '../admin',
         grantId: 'g_1',
@@ -139,6 +142,7 @@ describe('claimClaudeResetGrant and org UUID folder isolation', () => {
     ).toBe('authError')
     expect(
       await claimClaudeResetGrant({
+        account: { configDir: tempDir },
         token: 'tok',
         organizationUuid: 'org-1',
         grantId: 'BAD/GRANT',
@@ -147,6 +151,7 @@ describe('claimClaudeResetGrant and org UUID folder isolation', () => {
     ).toBe('failed')
     expect(
       await claimClaudeResetGrant({
+        account: { configDir: tempDir },
         token: 'tok',
         organizationUuid: 'org-1',
         grantId: 'g_1',
@@ -157,6 +162,7 @@ describe('claimClaudeResetGrant and org UUID folder isolation', () => {
 
     expect(
       await claimClaudeResetGrant({
+        account: { configDir: tempDir },
         token: 'tok',
         organizationUuid: 'org-1',
         grantId: 'g_1',
@@ -173,6 +179,7 @@ describe('claimClaudeResetGrant and org UUID folder isolation', () => {
     const callsBeforeUnknown = calls.length
     expect(
       await claimClaudeResetGrant({
+        account: { configDir: tempDir },
         token: 'tok',
         organizationUuid: 'org-1',
         grantId: 'g_1',
@@ -192,6 +199,7 @@ describe('claimClaudeResetGrant and org UUID folder isolation', () => {
       })
     expect(
       await claimClaudeResetGrant({
+        account: { configDir: tempDir },
         token: 'secret-redeem-token',
         organizationUuid: 'org-1',
         grantId: 'g_1',
@@ -228,6 +236,7 @@ describe('claimClaudeResetGrant and org UUID folder isolation', () => {
       clearClaudeResetGrantBackoffForTests()
       nextResponse = responder
       const outcome = await claimClaudeResetGrant({
+        account: { configDir: tempDir },
         token: 'tok',
         organizationUuid: 'org-1',
         grantId: 'g_1',
@@ -253,7 +262,7 @@ describe('RateLimitService.useClaudeResetGrant lifetime, offer validity, and liv
     )
     let getCount = 0
     let postCount = 0
-    setMainHttpClient({
+    setRoutedHttpClient({
       fetch: async (input, init) => {
         const url = String(input)
         if (init?.method === 'POST') {
@@ -342,7 +351,7 @@ describe('RateLimitService.useClaudeResetGrant lifetime, offer validity, and liv
 
     // Account switch during async proxy preparation aborts before transport dispatch.
     const proxyStarted = Promise.withResolvers<void>()
-    const proxyGate = Promise.withResolvers<null>()
+    const proxyGate = Promise.withResolvers<typeof TEST_PROXY | null>()
     proxyHook.override = () => {
       proxyStarted.resolve()
       return proxyGate.promise
@@ -355,7 +364,7 @@ describe('RateLimitService.useClaudeResetGrant lifetime, offer validity, and liv
     await proxyStarted.promise
     setSelected('acct-2')
     proxyHook.override = null
-    proxyGate.resolve(null)
+    proxyGate.resolve(TEST_PROXY)
     expect((await switchedSpend).outcome).toBe('staleOffer')
     expect(counts().postCount).toBe(0)
     setSelected('acct-1')

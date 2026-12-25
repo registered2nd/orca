@@ -5,7 +5,6 @@ import {
   createAcpAgentConnection,
   type AcpAgentConnection
 } from '../acp/process/acp-agent-connection'
-import { ORCA_ACP_CLIENT_INFO } from '../acp/launch/acp-client-info'
 import type { InitializeResponse } from '../acp/generated/acp-protocol.generated'
 import { runAgentModelCatalogSession } from '../native-chat/agent-model-catalog/agent-model-catalog-probe-runner'
 import { waitForProviderExitUntil } from '../provider-process/provider-process-exit-deadline'
@@ -62,10 +61,7 @@ async function initializeFromDisposableFolder(
     const launchedAtMs = Date.now()
     outcome.initialized = await runAgentModelCatalogSession(
       () => {
-        connection = createAcpAgentConnection(
-          { ...launch, args, cwd: folder.path },
-          { clientInfo: ORCA_ACP_CLIENT_INFO }
-        )
+        connection = createAcpAgentConnection({ ...launch, args, cwd: folder.path })
         return connection
       },
       async (started, ready) => {

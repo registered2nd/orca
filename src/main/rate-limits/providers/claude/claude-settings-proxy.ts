@@ -4,7 +4,6 @@ import { z } from 'zod'
 import { lazyZodSchema } from '../../../../shared/schema/lazy-zod-schema'
 import { withoutByteOrderMark } from '../../../../shared/text/byte-order-mark'
 import {
-  buildConfiguredProxyEnv,
   buildLaunchProxyEnv,
   normalizeNoProxyRules,
   normalizeProxyUrl,
@@ -78,24 +77,29 @@ function resolveClaudeProxy(env: Env): NetworkProxySettings {
   }
 }
 
-/** The proxy Claude uses when its settings or agent env change it from the app-wide route; null keeps the app-wide path. */
-export async function readClaudeSettingsProxy(
+// A NO_PROXY entry exempts its host and subdomains; `*` exempts everything. Ports and CIDRs never name the API host.
+function exemptsHost(noProxy: string | undefined, host: string): boolean {
+  return (noProxy ?? '').split(/[,\s]+/).some((raw) => {
+    const entry = raw
+      .trim()
+      .toLowerCase()
+      .replace(/^\*?\./, '')
+      .replace(/:\d+$/, '')
+    return raw.trim() === '*' || (entry !== '' && (host === entry || host.endsWith(`.${entry}`)))
+  })
+}
+
+/** The proxy Claude Code uses to reach `url` with this login, or null when it would connect directly.
+ *  Fork: a login's token leaves Orca only through this proxy, never directly (hub EW1276). */
+export async function readClaudeOAuthProxy(
   configDir: string,
   networkProxySettings: ClaudeUsageProxySettings | undefined,
-  options?: { appWideAppliesConfiguredProxy?: boolean }
+  url: string
 ): Promise<NetworkProxySettings | null> {
   const [user, managed] = await Promise.all([
     readClaudeSettingsFile(join(configDir, 'settings.json')),
     readClaudeSettingsFile(claudeManagedSettingsFile())
   ])
-  const settingsEnv = layerEnv(user.env, managed.env)
-  const agentEnv = resolveTuiAgentLaunchEnv('claude', networkProxySettings)
-  const hasProxyKey = (env: Env): boolean =>
-    Object.keys(env).some((key) => CLAUDE_PROXY_ENV_KEYS.has(proxyEnvKey(key)))
-  const agentSetsProxy = hasProxyKey(agentEnv)
-  if (!hasProxyKey(settingsEnv) && !agentSetsProxy) {
-    return null
-  }
   // Claude applies settings env over the env Orca launches it with, managed settings last.
   // Read only the proxy names: spreading process.env costs O(n^2) getenv scans.
   const inheritedEnv = Object.fromEntries(
@@ -103,21 +107,19 @@ export async function readClaudeSettingsProxy(
       process.env[key] === undefined ? [] : [[key, process.env[key]]]
     )
   )
-  const appWideSettings =
-    options?.appWideAppliesConfiguredProxy === false ? undefined : networkProxySettings
-  const appWideEnv = layerEnv(inheritedEnv, buildConfiguredProxyEnv(appWideSettings))
-  const launchEnv = layerEnv(
+  // The env of Claude's own agent settings replaces Orca's proxy in what it launches Claude with.
+  const agentEnv = resolveTuiAgentLaunchEnv('claude', networkProxySettings)
+  const env = layerEnv(
     inheritedEnv,
-    buildLaunchProxyEnv(
-      agentSetsProxy ? networkProxySettings : appWideSettings,
-      agentEnv,
-      process.platform
-    )
+    buildLaunchProxyEnv(networkProxySettings, agentEnv, process.platform),
+    user.env,
+    managed.env
   )
-  const proxy = resolveClaudeProxy(layerEnv(launchEnv, settingsEnv))
-  const appWide = resolveClaudeProxy(appWideEnv)
-  const unchanged =
-    proxy.httpProxyUrl === appWide.httpProxyUrl &&
-    proxy.httpProxyBypassRules === appWide.httpProxyBypassRules
-  return proxy.httpProxyUrl && !unchanged ? proxy : null
+  const proxy = resolveClaudeProxy(env)
+  const host = new URL(url).hostname.toLowerCase()
+  if (!proxy.httpProxyUrl || exemptsHost(env.no_proxy, host) || exemptsHost(env.NO_PROXY, host)) {
+    return null
+  }
+  // No bypass list: a request Orca sends this way must reach the proxy.
+  return { httpProxyUrl: proxy.httpProxyUrl, httpProxyBypassRules: '' }
 }

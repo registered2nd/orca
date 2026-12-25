@@ -18,6 +18,7 @@ import {
   mapCopilotUserToRateLimits,
   type CopilotUserResponse
 } from './copilot-usage-mapping'
+import { ORCA_READS_NO_PROVIDER_USAGE, copilotUsageOff } from '../../usage-meters-off'
 
 const GH_COPILOT_USER_TIMEOUT_MS = 8_000
 
@@ -156,6 +157,10 @@ export async function resolveCopilotUsage(
     fetchGh?: (host: string, signal?: AbortSignal) => Promise<GhCopilotRead>
   } = {}
 ): Promise<CopilotUsageResolution> {
+  // Fork (hub EW1346): Orca sends no `gh api /copilot_internal/user`; the meter stays off.
+  if (ORCA_READS_NO_PROVIDER_USAGE) {
+    return copilotUsageOff()
+  }
   const cliLogin = await (options.readCliLogin ?? readCopilotCliLogin)()
   const host = normalizeGitHubHost(cliLogin?.host)
   const cliCache = await (

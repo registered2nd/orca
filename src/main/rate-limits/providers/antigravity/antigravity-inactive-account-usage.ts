@@ -30,6 +30,7 @@ import {
   projectAntigravityUsageLimits,
   stdoutShowsModelTurn
 } from './antigravity-usage-response'
+import { ORCA_READS_NO_PROVIDER_USAGE } from '../../usage-meters-off'
 
 // AGY_CLI_FORCE_FILE_TOKEN_STORAGE is honored by agy starting in 1.5.16.
 export const ANTIGRAVITY_MIN_INACTIVE_USAGE_VERSION = '1.5.16'
@@ -183,6 +184,10 @@ export async function fetchInactiveAntigravityAccountUsage(
     now?: () => number
   } = {}
 ): Promise<InactiveAntigravityReadResult> {
+  // Fork (hub EW1346): Orca reads no saved agy account's usage.
+  if (ORCA_READS_NO_PROVIDER_USAGE) {
+    return { kind: 'skipped' }
+  }
   if (!supportsInactiveAntigravityUsageOnPlatform(runner.platform) || options.signal?.aborted) {
     return { kind: 'skipped' }
   }

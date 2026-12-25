@@ -1,4 +1,8 @@
 import { StringDecoder } from 'node:string_decoder'
+import {
+  codexTerminalClientInfo,
+  learnCodexVersion
+} from '../../codex/app-server/codex-terminal-client-info'
 import type { Writable } from 'node:stream'
 import type { AgentSessionModelOption } from '../../../shared/agent-session/options/model-catalog/agent-session-model-option'
 import type { CommitMessageModel } from '../../../shared/source-control/ai/generation/commit-message-agent-spec'
@@ -83,9 +87,7 @@ export function startCodexModelListDiscovery(stdin: Writable): CodexModelListDis
         })
 
   const models = (async (): Promise<CommitMessageModel[] | null> => {
-    await request('initialize', {
-      clientInfo: { name: 'orca_desktop', title: 'Orca', version: '0.0.0' }
-    })
+    learnCodexVersion(await request('initialize', { clientInfo: codexTerminalClientInfo() }))
     write({ method: 'initialized' })
     const listing = await listCodexModelPages((params) => request('model/list', params))
     if (!listing.complete || listing.models.length === 0) {
