@@ -2,7 +2,8 @@ import { pairedRuntimeConnectionFromOffer } from '../../../../shared/remote-runt
 import {
   addOrUpdateEnvironmentFromPairingCode,
   resolveEnvironment,
-  updateEnvironmentFromPairingCode
+  updateEnvironmentFromPairingCode,
+  type AddEnvironmentOutcome
 } from '../../../../shared/remote-runtime/host-store/runtime-environment-store'
 import { RuntimeEnvironmentStoreError } from '../../../../shared/remote-runtime/host-store/runtime-environment-store-records'
 import {
@@ -17,6 +18,7 @@ import {
 import { RemoteRuntimeClientError } from '../../../../shared/remote-runtime/remote-runtime-client-error'
 import { exchangeSavedEnvironmentPairing } from '../../../../shared/remote-runtime/host-store/runtime-environment-pairing-exchange'
 import { sendRemoteRuntimeRequestOnSocket } from '../../../../shared/remote-runtime/requests/remote-runtime-request-socket'
+import { addOrUpdateEnvironmentFromRelayPairingCode } from '../../../../shared/remote-runtime/host-store/runtime-environment-relay-store'
 import { ELECTRON_REMOTE_RUNTIME_CLIENT_CAPABILITIES } from '../../../../shared/remote-runtime/protocol/electron-remote-runtime-client-capabilities'
 import {
   getPreferredPairingOffer,
@@ -101,25 +103,41 @@ export async function verifyAndAddRuntimeEnvironmentFromPairingCode(
   }
   const { link, runtimeStatus } = verified
   const usesSshTunnel = link.endpointKind === 'loopback' && args.allowLoopback === true
-  let outcome: Awaited<ReturnType<typeof addOrUpdateEnvironmentFromPairingCode>>
+  let outcome: AddEnvironmentOutcome
   try {
-    outcome = await addOrUpdateEnvironmentFromPairingCode(userDataPath, {
-      ...args,
-      // Only a verified key match permits updating an existing server identity.
-      runtimeId: runtimeStatus.runtimeId,
-      hostPlatform: runtimeStatus.hostPlatform,
-      ...(usesSshTunnel ? { connectionDependency: 'ssh-tunnel' as const } : {})
-    })
+    // Why async for relay links: the one-time invite is traded for a resume credential before saving.
+    outcome = link.pairing.relay
+      ? await addOrUpdateEnvironmentFromRelayPairingCode(userDataPath, {
+          name: args.name,
+          pairingCode: args.pairingCode,
+          clientCapabilities: ELECTRON_REMOTE_RUNTIME_CLIENT_CAPABILITIES,
+          runtimeId: runtimeStatus.runtimeId,
+          hostPlatform: runtimeStatus.hostPlatform
+        })
+      : await addOrUpdateEnvironmentFromPairingCode(userDataPath, {
+          ...args,
+          // Only a verified key match permits updating an existing server identity.
+          runtimeId: runtimeStatus.runtimeId,
+          hostPlatform: runtimeStatus.hostPlatform,
+          ...(usesSshTunnel ? { connectionDependency: 'ssh-tunnel' as const } : {})
+        })
   } catch (error) {
+    if (error instanceof RemoteRuntimeClientError) {
+      return { ok: false, kind: 'connection-interrupted', message: error.message }
+    }
     return pairingSaveFailure(error, 'hostSaveFailed')
   }
   // Save a token only this computer holds; the link stops working once it is used.
-  const environment = await exchangeSavedEnvironmentPairing({
-    userDataPath,
-    saved: outcome.environment,
-    offer: link.pairing,
-    hostCapabilities: runtimeStatus.capabilities
-  })
+  // Why not over relay: the saved server already holds this client's own resume credential, and the
+  // exchange's two connections would spend the relay's one-time invite.
+  const environment = link.pairing.relay
+    ? outcome.environment
+    : await exchangeSavedEnvironmentPairing({
+        userDataPath,
+        saved: outcome.environment,
+        offer: link.pairing,
+        hostCapabilities: runtimeStatus.capabilities
+      })
   return {
     ok: true,
     environment: redactRuntimeEnvironment(environment),
@@ -164,12 +182,14 @@ export async function verifyAndRepairRuntimeEnvironmentFromPairingCode(
   } catch (error) {
     return pairingSaveFailure(error, 'repairSaveFailed')
   }
-  const environment = await exchangeSavedEnvironmentPairing({
-    userDataPath,
-    saved,
-    offer: verified.link.pairing,
-    hostCapabilities: verified.runtimeStatus.capabilities
-  })
+  const environment = verified.link.pairing.relay
+    ? saved
+    : await exchangeSavedEnvironmentPairing({
+        userDataPath,
+        saved,
+        offer: verified.link.pairing,
+        hostCapabilities: verified.runtimeStatus.capabilities
+      })
   return {
     ok: true,
     environment: redactRuntimeEnvironment(environment),

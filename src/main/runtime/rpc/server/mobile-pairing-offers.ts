@@ -1,5 +1,5 @@
 import type { MobilePairingConnectionMode } from '../../../../shared/remote-runtime/pairing/mobile-pairing-connection-mode'
-import { withTestRelayInvite } from './pairing/runtime-relay-test-invite'
+import { withRelayInvite, withTestRelayInvite } from './pairing/runtime-relay-test-invite'
 import { NETWORK_EXPOSURE_FAILED_GUIDANCE } from './pairing/network/network-exposure-guidance'
 import {
   hasPendingMobileOfferRequiringRotation,
@@ -249,7 +249,16 @@ export class MobilePairingOffers {
 
   /** Test-only, dev builds (runtime-relay-endpoint.ts): a paired-desktop offer with a Relay invite. */
   withTestRelayInvite<T extends { pairingUrl: string; deviceId: string }>(offer: T) {
-    return withTestRelayInvite(offer, {
+    return withTestRelayInvite(offer, this.relayInviteHost())
+  }
+
+  /** A paired-desktop offer that reaches this host through Orca Relay. */
+  withRelayInvite<T extends { pairingUrl: string; deviceId: string }>(offer: T) {
+    return withRelayInvite(offer, this.relayInviteHost())
+  }
+
+  private relayInviteHost(): Parameters<typeof withRelayInvite>[1] {
+    return {
       provider: async () => {
         const install = this.host.getRelayProviderInstaller()
         if (!this.host.getRelayProvider() && install) {
@@ -259,7 +268,7 @@ export class MobilePairingOffers {
       },
       bind: this.host.setRelayDeviceBinding,
       retain: (deviceId, binding) => this.queueOrRetainRelayDeviceRevoke(deviceId, binding)
-    })
+    }
   }
 
   /** Drop a never-scanned mobile pending credential after a failed Anywhere mint. */
