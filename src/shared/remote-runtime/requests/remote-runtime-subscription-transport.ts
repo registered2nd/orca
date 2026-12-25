@@ -43,7 +43,9 @@ export async function subscribeRemoteRuntimeTransport<TResult>(
   })
   const deadline = performance.now() + timeoutMs
   for (let retried = false; ; retried = true) {
-    const handshake = createRemoteRuntimeClientHandshake(connection.hostPublicKeyB64)
+    const handshake = createRemoteRuntimeClientHandshake(connection.hostPublicKeyB64, {
+      relay: connection.relay
+    })
     const attemptTimeoutMs = retried ? Math.ceil(deadline - performance.now()) : timeoutMs
     try {
       return await dialRemoteRuntimeSubscription({

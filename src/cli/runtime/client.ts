@@ -28,6 +28,7 @@ import {
   attachUnverifiedTerminalPromptRecovery,
   didAnotherRuntimeHandleTerminalPrompt
 } from './connection/terminal-prompt-mutation-recovery'
+import { renewRelayAccessAfterUse } from './pairing/relay-access-renewal'
 import {
   createRuntimeSourceFence,
   type RuntimeSourceFence
@@ -198,7 +199,7 @@ export class RuntimeClient {
       if (response.ok === false) {
         throw recover(new RuntimeRpcFailureError(response), null)
       }
-      return response
+      return renewRelayAccessAfterUse(this, response)
     }
     const { metadata, response } = await sendLocalRuntimeRequest<TResult>({
       userDataPath: this.userDataPath,

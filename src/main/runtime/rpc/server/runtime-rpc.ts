@@ -148,6 +148,10 @@ export class OrcaRuntimeRpcServer extends RuntimeRpcPairing implements BotShareD
     return this.mobilePairingOffers.withTestRelayInvite(offer)
   }
 
+  withRelayInvite<T extends { pairingUrl: string; deviceId: string }>(offer: T) {
+    return this.mobilePairingOffers.withRelayInvite(offer)
+  }
+
   discardPendingMobilePairingDevice(deviceId: string): void {
     this.mobilePairingOffers.discardPending(deviceId)
   }
