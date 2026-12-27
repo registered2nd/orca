@@ -73,7 +73,9 @@ export class IncrementalGraphInstall {
       this.deps.window.graphStatus === 'ready' &&
       incoming.windowId !== HEADLESS_RUNTIME_WINDOW_ID &&
       this.deps.records.detachedPreAllocatedLeaves.size === 0 &&
-      incoming.mainOwnership.isStill(delta.mainWorktreeIds)
+      incoming.mainOwnership.isStill(delta.mainWorktreeIds) &&
+      // Only the full install checks that main runs an unwatched pane's PTY.
+      !delta.upsertLeaves.some((leaf) => leaf.unwatched)
     )
   }
 
