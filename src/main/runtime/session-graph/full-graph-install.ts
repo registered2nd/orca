@@ -17,6 +17,7 @@ import type { AppliedGraph, IncomingWindowGraph } from './incoming-window-graph'
 import type { InstalledWindowGraph } from './installed-window-graph'
 import { haveOrchestrationRelevantLeavesChanged } from './sync-leaf-record'
 import { visibleGraphChangedWorktrees } from './visible-graph-changed-worktrees'
+import { admitUnwatchedLeavesMainRuns } from './unwatched-leaf-admission'
 import type { WindowGraphDeps } from './window-graph-contract'
 import { reconcileStaleWindowGraphLeaves } from './window-graph-stale-leaves'
 
@@ -25,7 +26,7 @@ export class FullGraphInstall {
   constructor(
     private readonly deps: Pick<
       WindowGraphDeps,
-      'window' | 'records' | 'sessions' | 'tabs' | 'registry'
+      'window' | 'records' | 'ptyHost' | 'sessions' | 'tabs' | 'registry'
     >,
     private readonly installed: InstalledWindowGraph,
     private readonly leafTerminals: GraphLeafTerminals,
@@ -33,12 +34,18 @@ export class FullGraphInstall {
   ) {}
 
   install(incoming: IncomingWindowGraph): AppliedGraph {
-    const { window, records, sessions } = this.deps
+    const { window, records, ptyHost, sessions } = this.deps
     this.installed.beginFull()
     const { windowTabs: previousTabs, leaves: previousLeaves } = records
     const graphWasReady = window.graphStatus === 'ready'
     records.terminalIdentity.replaceTabs(incoming.graph.tabs)
-    const syncedLeaves = sessions.sessionSurfaceMembership.fenceLeaves(incoming.graph.leaves)
+    const syncedLeaves = sessions.sessionSurfaceMembership.fenceLeaves(
+      admitUnwatchedLeavesMainRuns(
+        incoming.graph.leaves,
+        (ptyId) => records.leafPtyAbsence.controllerKnowsPtyIsLive(ptyId),
+        ptyHost
+      )
+    )
     const tabLists = this.syncTabLists(incoming)
     const { changedMobileWorktrees, mobileSessionResyncWorktrees } = tabLists
 
