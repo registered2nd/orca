@@ -12,6 +12,7 @@ import {
   SYNC_FOREGROUND_FLUSH_CHARS
 } from './pane-terminal-cursor-sequencing'
 import { enqueueChunk } from './pane-terminal-output-queue-chunks'
+import { noteTerminalOutputProducer } from './terminal-escape-tail-detector'
 import {
   exposeTerminalOutputSchedulerDebugApi,
   terminalOutputSchedulerDebugEnabled,
@@ -61,6 +62,7 @@ export function writeTerminalOutputImpl(
     options.ackCredit?.()
     return
   }
+  noteTerminalOutputProducer(terminal, data)
   if (!options.foreground) {
     queueBackgroundOutput(terminal, data, options)
     return
