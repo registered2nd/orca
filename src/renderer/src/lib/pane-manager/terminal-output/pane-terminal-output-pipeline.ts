@@ -1,5 +1,6 @@
 import { writeForegroundTerminalChunk } from './pane-terminal-foreground-render-settle'
 import { runGuardedWriteCompletionStep, submitTerminalWrite } from './xterm-write-callback-guard'
+import { observeTerminalWrite } from './terminal-escape-tail-detector'
 import { registerTerminalOutputAckCredits } from './pane-terminal-output-ack-credit'
 import {
   armTerminalWriteStallWatch,
@@ -40,6 +41,7 @@ export function writeBackgroundTerminalChunk(
       runGuardedWriteCompletionStep('background-on-parsed', onParsed)
     }
   }
+  observeTerminalWrite(terminal, data, 'bg')
   if (terminal.write.length >= 2) {
     return submitTerminalWrite(terminal, data, runOnParsed, onWriteFailure)
   }
