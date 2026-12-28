@@ -22,6 +22,7 @@ import {
 import { shouldSendInteractiveOutputNow } from '../../../pty/delivery/interactive'
 import { requestDeliveryResyncForGatedPty } from './accounting'
 import { warnIfDroppingHiddenBytesForVisiblePty } from './debug-snapshot'
+import { revealHiddenPtyShownInFocusedWindow } from './shown-pty-reveal'
 import { clearFlushTimerIfIdle } from './flush'
 import { invalidateHiddenRendererPtyTail } from './hidden-transition'
 import {
@@ -150,6 +151,9 @@ export function acceptPtyDataForRenderer(
     warnIfDroppingHiddenBytesForVisiblePty(session, payload.id, droppedChars)
     if (drop.shouldEmitActivityNotice) {
       sendPtyHiddenOutputActivity(session, payload.id, slot)
+    }
+    if (revealHiddenPtyShownInFocusedWindow(session, payload.id, outputSeq)) {
+      return
     }
     if (drop.shouldEmitRestoreMarker) {
       sendModelRestoreNeededMarker(
