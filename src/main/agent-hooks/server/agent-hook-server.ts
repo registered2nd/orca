@@ -381,8 +381,8 @@ export class AgentHookServer {
     this.parts.endings.noteUserEnded(...args)
   }
 
-  retireUserClosedPaneResume(paneKey: string): void {
-    this.parts.endings.retireClosedPaneResume(paneKey)
+  retireUserClosedPaneResume(...args: Args<'endings', 'retireClosedPaneResume'>): void {
+    this.parts.endings.retireClosedPaneResume(...args)
   }
 
   /** A successor or worker attach invalidates the old agent's exit. */
