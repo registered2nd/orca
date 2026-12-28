@@ -72,10 +72,12 @@ const GROUPS: readonly HandlerGroup[] = [
     name: 'browser-storage',
     keys: ORCA_BROWSER_CLI_COMMAND_KEYS['browser-storage'],
     load: async () => (await import('./browser-storage.js')).BROWSER_STORAGE_HANDLERS
-  },
-  // Fork-only: rides this list because handler-group-manifest.ts sits at its line limit.
+  }
+]
+
+export const BROWSER_HANDLER_GROUPS: readonly HandlerGroup[] = [
+  ...GROUPS.map(underBrowserCommand),
+  // Fork-only root commands, listed here because handler-group-manifest.ts is near its line limit.
   VOICE_HANDLER_GROUP,
   PREFERENCES_HANDLER_GROUP
 ]
-
-export const BROWSER_HANDLER_GROUPS = GROUPS.map(underBrowserCommand)
