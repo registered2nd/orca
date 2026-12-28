@@ -56,9 +56,9 @@ export function resolveBunAotTarget(
   return { platform, arch }
 }
 
-/** The published Windows file is unsigned, so Windows runs only the signed one inside the installer. */
+/** Fork: the published file is upstream's build without the fork's changes, so the platforms the fork ships never run it. */
 export function canDownloadBunAotRuntime(platform: NodeJS.Platform = process.platform): boolean {
-  return platform !== 'win32'
+  return platform !== 'win32' && platform !== 'darwin'
 }
 
 export function bunAotRuntimeInstallPath(
