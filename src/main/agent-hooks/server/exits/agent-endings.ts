@@ -1,3 +1,4 @@
+import type { SleepingAgentSessionRecord } from '#shared/agent-session/lifecycle/agent-session-resume'
 import type { AgentProcessPresence } from '#shared/agent-status/process/agent-process-presence'
 import { isSystemSessionEnding } from '../../../crash-reporting/process-exits/expected-teardown-state'
 import { isHostShuttingDown } from '../../../host/host-shutdown-state'
@@ -89,8 +90,9 @@ export class AgentEndings {
   }
 
   /** A pane main closed still has a resume in every live window. Forget its exact session,
-   *  including the old numeric keys, before provider teardown clears that identity. */
-  retireClosedPaneResume(paneKey: string): void {
+   *  including the old numeric keys, before provider teardown clears that identity.
+   *  `savedBeforeClose`: main's record of the pane, which a tab close drops before this runs. */
+  retireClosedPaneResume(paneKey: string, savedBeforeClose?: SleepingAgentSessionRecord): void {
     if (
       this.parts.aliases.resolve(paneKey) !== paneKey ||
       this.parts.agents.preservesStoppingAgent(paneKey)
@@ -100,7 +102,8 @@ export class AgentEndings {
     this.retirePaneResume(
       this.parts.aliases.withAliases(paneKey),
       this.parts.agents.identityOf(paneKey)?.status,
-      Date.now()
+      Date.now(),
+      savedBeforeClose
     )
     // Its shell can run on after its agent, as when only the conversation was deleted.
     this.forgetKeptExit(this.parts.exits.get(paneKey))
@@ -110,10 +113,13 @@ export class AgentEndings {
   private retirePaneResume(
     paneKeys: Set<string>,
     status: PaneAgentIdentity['status'] | undefined,
-    exitedAt: number
+    exitedAt: number,
+    savedBeforeClose?: SleepingAgentSessionRecord
   ): void {
     for (const key of paneKeys) {
-      const saved = this.parts.terminals.lifecycle?.retireSavedRecord?.(key, exitedAt)
+      const saved =
+        this.parts.terminals.lifecycle?.retireSavedRecord?.(key, exitedAt) ??
+        (savedBeforeClose?.paneKey === key ? savedBeforeClose : undefined)
       const agent = status?.agentType ?? saved?.agent
       const providerSession = status?.providerSession ?? saved?.providerSession
       if (agent && providerSession) {
