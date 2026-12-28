@@ -1,5 +1,6 @@
 import { AgentPromptAttempt, type AgentPromptSubmission } from './agent-prompt-attempt'
 import type { AgentPromptControls } from './agent-prompt-controls'
+import { settleQueuedAgentPrompt } from './agent-prompt-queued'
 import {
   agentPromptObservationSignal,
   assertAgentPromptRequestActive,
@@ -167,6 +168,11 @@ export class AgentPromptWriter {
       markTurnStarted: () => promptFiles.markTurnStarted(attempt.write.filePath),
       ...watch
     })
-    return { ...written, prompt: inputAccepted, observeTurnStart }
+    return {
+      ...written,
+      prompt: inputAccepted,
+      observeTurnStart: async () =>
+        settleQueuedAgentPrompt(this.deps, correlation, ptyId, baseline, await observeTurnStart())
+    }
   }
 }
