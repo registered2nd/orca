@@ -259,7 +259,8 @@ describe('macOS runtime SQLite library', () => {
       expect(await find('darwin')).toBeNull()
       expect(await find('linux')).toEqual({ path: installPath, bundled: false })
       await writeFile(`${installPath}.libsqlite3.dylib`, 'library')
-      expect(await find('darwin')).toEqual({ path: installPath, bundled: false })
+      // Fork: a downloaded runtime is upstream's build, so macOS never runs one.
+      expect(await find('darwin')).toBeNull()
     } finally {
       server.close()
       await rm(dir, { recursive: true, force: true })
