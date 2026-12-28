@@ -17,6 +17,7 @@ import { makePtyDataPayload, sendModelRestoreNeededMarker, sendPtyDataToRenderer
 import { dropHiddenPendingPtyData } from './hidden-transition'
 import { warnIfDroppingHiddenBytesForVisiblePty } from './debug-snapshot'
 import { isPtyWindowSlotLive, type PtyWindowDeliverySlot } from './pty-window-holder'
+import { revealHiddenPtyShownInFocusedWindow } from './shown-pty-reveal'
 import type { PtyIpcSession } from '../session'
 
 export function schedulePendingDataFlush(session: PtyIpcSession, delayMs: number): void {
@@ -136,6 +137,15 @@ export function flushPendingData(session: PtyIpcSession): void {
         const drop = dropHiddenPendingPtyData(session, id, pending)
         session.updateProducerFlowControl(id)
         warnIfDroppingHiddenBytesForVisiblePty(session, id, pendingPtyDataLength(pending))
+        if (
+          revealHiddenPtyShownInFocusedWindow(
+            session,
+            id,
+            session.runtime?.parts.output.getPtyOutputSequence(id)
+          )
+        ) {
+          continue
+        }
         if (drop.shouldEmitRestoreMarker) {
           sendModelRestoreNeededMarker(
             session,
