@@ -11,6 +11,7 @@ import {
   type ResumeSpawnRefusal
 } from '../../../pty/host-env/saved-resume-admission'
 import { followMovedClaudeResume } from '../../../pty/host-env/claude-saved-resume'
+import { refuseRunningConversationResume } from '../../../pty/host-env/running-session-resume'
 
 /** Capture the acquired pane's source once; only the physical-fresh branch judges its launch. */
 export async function prepareSavedPtyResume(
@@ -53,6 +54,10 @@ export async function prepareSavedPtyResume(
     }
     ctx.resumeAdmission =
       inherited ??
+      // Claude itself takes a moved session over from its background process.
+      refuseRunningConversationResume(args, ctx.expectedWslDistro, ctx.spawnOptions, {
+        backgroundYields: moved !== null
+      }) ??
       moved?.admission ??
       (await chooseSavedResumeFreshLaunch(
         ctx.deps.runtime,
