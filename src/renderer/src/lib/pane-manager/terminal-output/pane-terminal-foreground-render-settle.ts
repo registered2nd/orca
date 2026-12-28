@@ -6,6 +6,7 @@ import {
   type ParsedDirtyRowSpan
 } from '../terminal-rendering/terminal-parsed-dirty-rows'
 import { runGuardedWriteCompletionStep, submitTerminalWrite } from './xterm-write-callback-guard'
+import { observeTerminalWrite } from './terminal-escape-tail-detector'
 
 export type ForegroundTerminalOutputTarget = {
   buffer?: {
@@ -242,6 +243,7 @@ export function writeForegroundTerminalChunk(
       runGuardedWriteCompletionStep('foreground-on-parsed', options.onParsed)
     }
   }
+  observeTerminalWrite(terminal, data, 'fg')
   return submitTerminalWrite(terminal, data, runParsedSteps, options.onWriteFailure)
 }
 
