@@ -29,7 +29,6 @@ import {
 import { manuallyDisconnectedResponse } from '../../../runtime/environments/requests/runtime-environment-call-failure'
 import { desktopChatCreationHistory } from '../../../runtime/client/navigation/desktop-chat-creation-history'
 import {
-  addEnvironmentFromPairingCode,
   listEnvironments,
   resolveEnvironment
 } from '#shared/remote-runtime/host-store/runtime-environment-store'
@@ -39,6 +38,7 @@ import {
 } from '#shared/remote-runtime/host-catalog/runtime-environments'
 import { connectThroughOwningService } from '../../../runtime/environments/connectivity/runtime-environment-host-service-ops'
 import { connectRuntimeEnvironmentStatus } from '../../../runtime/environments/connectivity/runtime-environment-connect-status'
+import { addDesktopEnvironmentFromPairingCode } from '../pairing/runtime-environment-desktop-pairing-add'
 import type { RuntimeRpcResponse } from '#shared/remote-runtime/rpc/runtime-rpc-envelope'
 import type { RuntimeStatus } from '#shared/remote-runtime/session-graph/runtime-session-contracts'
 import { readSettingsWithRuntimeEnvironmentPreference } from '../../../runtime/environments/catalog/runtime-environment-preference'
@@ -131,7 +131,7 @@ export function registerRuntimeEnvironmentConnectivityHandlers(
         throw new Error('Adding a paired server requires a full Orca window.')
       }
       // An unverified code must not replace a working pairing.
-      const environment = await addEnvironmentFromPairingCode(getUserDataPath(), {
+      const environment = await addDesktopEnvironmentFromPairingCode(getUserDataPath(), {
         ...args,
         pairingCode: withTestRelayReach(args.pairingCode)
       })
