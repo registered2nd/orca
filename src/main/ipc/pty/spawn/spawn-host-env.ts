@@ -20,6 +20,7 @@ import { buildPtyHostEnv } from '../../../pty/host-env/assembly'
 import { detectBareShellPluginAgentsOnPath } from '../../../agent-hooks/installation/bare-shell-plugin-agent-presence'
 import { blockedWslDistroForPath } from '../../../wsl/filesystem/wsl-unc-access-gate'
 import { runAsWslLaunchUserAct } from '../../../wsl/discovery/wsl-background-exec-gate'
+import { resolveModelRouteLaunch } from '../../../pty/host-env/model-route-launch'
 import {
   codexAccountOfLaunchHome,
   codexHomePathsEqual,
@@ -76,8 +77,7 @@ async function resolvePtySpawnHostEnvForAct(args: PtySpawnHostEnvArgs): Promise<
   // Time provenance/hook repair, auth selection and env assembly separately to attribute their different costs.
   args.mark?.('codex_resume')
   const codexResumeHome = codexResumeLaunch.codexResumeHome
-  const launchCommand = codexResumeLaunch.command
-  const launchEnv = deps.stripSequencedStartupResumeArgv(args.env, codexResumeLaunch)
+  const { launchCommand, baseEnv: launchEnv } = resolveModelRouteLaunch(args, codexResumeLaunch)
   // A WSL agent has another home folder; ORCA_ values are prompts and commands, not paths.
   const baseEnv =
     launchEnv && args.launchAgent && target.runtime !== 'wsl'
