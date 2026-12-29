@@ -18,7 +18,8 @@ export const TERMINAL_CLOSE_COMMAND_SPEC: CommandSpec = {
     'For a terminal that has exited, --tab closes the tab only when every other terminal in it is confirmed ended; otherwise it fails with terminal_tab_live and stops nothing. If none is running, close each terminal without --tab.',
     'With --worktree <selector> --all, stops every terminal process owned by that workspace and durably removes its terminal tabs, layouts, and resume records.',
     'Use workspace Sleep when the terminals and agent sessions should resume later.',
-    'If --all cannot confirm that every process stopped, treat them as possibly still running: do not report them stopped or retry against another host.'
+    'If --all cannot confirm that every process stopped, treat them as possibly still running: do not report them stopped or retry against another host.',
+    'A chat tab has no terminal handle; close it with `orca chat close --session <id>`.'
   ],
   examples: [
     'orca terminal close --terminal term_abc123',
