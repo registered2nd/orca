@@ -5,7 +5,6 @@ import {
   createAcpAgentConnection,
   type AcpAgentConnection
 } from '../../acp/process/acp-agent-connection'
-import { ORCA_ACP_CLIENT_INFO } from '../../acp/launch/acp-client-info'
 import type { InitializeResponse } from '../../acp/generated/acp-protocol.generated'
 import { runAgentModelCatalogSession } from '../../native-chat/agent-model-catalog/agent-model-catalog-probe-runner'
 import { modelCatalogWorkerSpawner } from '../../native-chat/agent-model-catalog/agent-model-catalog-worker-spawn'
@@ -64,7 +63,7 @@ async function initializeFromDisposableFolder(
     const workerSpawner = modelCatalogWorkerSpawner()
     const opened = createAcpAgentConnection(
       { ...launch, args, cwd: folder.path },
-      { clientInfo: ORCA_ACP_CLIENT_INFO },
+      {},
       workerSpawner
     )
     connection = opened

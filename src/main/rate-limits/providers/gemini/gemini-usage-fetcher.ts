@@ -22,6 +22,7 @@ import {
   deriveSessionSummary
 } from './gemini-bucket-formatting'
 import { classifyThrownUsageRequestError } from '../usage-request-failure-kind'
+import { ORCA_READS_NO_PROVIDER_USAGE, usageMeterOff } from '../../usage-meters-off'
 
 const RETRIEVE_QUOTA_URL = 'https://cloudcode-pa.googleapis.com/v1internal:retrieveUserQuota'
 
@@ -230,6 +231,10 @@ export async function fetchGeminiRateLimits(
   geminiCliOAuthEnabled = false,
   signal?: AbortSignal
 ): Promise<ProviderRateLimits> {
+  // Fork (hub EW1346): Orca sends no Google token refresh or cloudcode-pa quota read; the meter stays off.
+  if (ORCA_READS_NO_PROVIDER_USAGE) {
+    return usageMeterOff('gemini')
+  }
   if (!geminiCliOAuthEnabled) {
     // OAuth sources include other apps' macOS folders; background polling requires user opt-in.
     return {

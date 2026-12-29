@@ -10,6 +10,10 @@ import {
   type CodexBackendRequest
 } from './codex-backend-auth'
 import type { CodexRateLimitFetchOptions } from './codex-rate-limit-fetch-options'
+import {
+  CODEX_ACCOUNT_READS_OFF_MESSAGE,
+  ORCA_SENDS_NO_CODEX_ACCOUNT_READS
+} from './codex-account-reads-off'
 
 const REDEEM_BACKEND_TIMEOUT_MS = 30_000
 
@@ -230,6 +234,9 @@ export async function consumeCodexRateLimitResetCreditFromBackend(
   },
   request: CodexBackendRequest
 ): Promise<CodexRateLimitResetOutcome> {
+  if (ORCA_SENDS_NO_CODEX_ACCOUNT_READS) {
+    throw new Error(CODEX_ACCOUNT_READS_OFF_MESSAGE)
+  }
   if (!options.idempotencyKey.trim()) {
     throw new Error('Codex reset idempotency key is required')
   }

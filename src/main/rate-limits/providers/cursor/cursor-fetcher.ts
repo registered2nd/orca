@@ -36,6 +36,7 @@ import {
   type CursorUsageSession,
   type CursorDashboardJsonOutcome
 } from './cursor-request-session'
+import { ORCA_READS_NO_PROVIDER_USAGE, usageMeterOff } from '../../usage-meters-off'
 
 const USAGE_SUMMARY_URL = `${CURSOR_DASHBOARD_ORIGIN}/api/usage-summary`
 const USAGE_STATUS_URL = `${CURSOR_DASHBOARD_ORIGIN}/api/dashboard/v2/usage-status?scope=user`
@@ -216,6 +217,10 @@ export async function fetchCursorRateLimits(
     retryLinuxKeyringError?: boolean
   } = {}
 ): Promise<ProviderRateLimits> {
+  // Fork (hub EW1346): Orca reads no Cursor dashboard usage; the meter stays off.
+  if (ORCA_READS_NO_PROVIDER_USAGE) {
+    return usageMeterOff('cursor')
+  }
   if (options.retryLinuxKeyringError) {
     clearRejectedCursorTokens()
   }
