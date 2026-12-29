@@ -3,6 +3,7 @@ import type { Store } from '../persistence/loading-store/store'
 import type { CommitMessageAgentEnvironmentResolvers } from '../text-generation/execution/commit-message-agent-environment'
 import { ensureSpeechServiceFactories } from '../speech/speech-runtime-service'
 import { registerLazyIpcHandleGroup } from './lazy-ipc-handle-group'
+import { registerSpeakRepliesHandlers } from './speak-replies-ipc'
 
 import { SPEECH_IPC_CHANNELS } from '#shared/backend/backend-document-ipc'
 
@@ -24,6 +25,9 @@ export function registerLazySpeechHandlers(
   store: Store,
   agentEnvResolvers?: CommitMessageAgentEnvironmentResolvers
 ): void {
+  // Eager: the read-aloud RPC methods need the store before any dictation channel loads speech.ts.
+  registerSpeakRepliesHandlers(store)
+
   let audioPortHandler: ((event: IpcMainEvent, sessionId: string) => void) | null = null
   const pendingAudioPortEvents: { event: IpcMainEvent; sessionId: string }[] = []
 

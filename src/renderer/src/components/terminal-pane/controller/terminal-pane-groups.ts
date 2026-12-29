@@ -48,6 +48,7 @@ export type TerminalPaneGroups = ReturnType<typeof useTerminalPaneFoundation> & 
   processExitActions: ReturnType<typeof useTerminalPaneProcessExitActions>
   renameActions: ContextActions['renameActions']
   paneMenu: ContextActions['paneMenu']
+  selectionAsk: ContextActions['selectionAsk']
   paneActions: ReturnType<typeof useTerminalPaneMobileActions>
   appearance: Projection['appearance']
   activeView: Projection['activeView']

@@ -1,6 +1,8 @@
 export const ROOT_HELP_SECTIONS = [
   'Startup',
   'Diagnostics',
+  'Voice',
+  'Settings',
   'Agent Discovery',
   'References',
   'Agent Sessions',
