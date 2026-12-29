@@ -26,7 +26,8 @@ export const ENVIRONMENT_STORE_READ_OPERATIONS = new Set<EnvironmentStoreCommand
   'resolveEnvironmentPairingOffer',
   'findWslHostDeployment',
   'readEnvironmentStoreRecords',
-  'readWslHostDeployments'
+  'readWslHostDeployments',
+  'assertRelayPairingSavable'
 ])
 
 const MAX_CACHE_ENTRIES = 16
