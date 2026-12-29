@@ -23,6 +23,7 @@ import type {
   SpeechPendingEvent,
   SpeechTranscriptEvent
 } from '#shared/speech/speech-types'
+import { speakRepliesBridge } from './speak-replies-bridge'
 import { SpeechReplay } from './speech-replay'
 import type { PreloadApi } from '../../api-types'
 
@@ -348,5 +349,6 @@ export const speechApi = {
     subscribeCore<SpeechErrorEvent>('speech:error', (data) => {
       retire(data.sessionId)
       callback(data)
-    })
+    }),
+  ...speakRepliesBridge
 } satisfies PreloadApi['speech']
