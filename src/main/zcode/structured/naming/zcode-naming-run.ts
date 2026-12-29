@@ -80,7 +80,7 @@ async function generateViaWorkspaceRpc(input: {
   }
   const raw = await connection.request<unknown>(
     'workspace/generateText',
-    { workspace, selection, prompt, querySource: 'orca-chat-naming', maxOutputTokens: 128 },
+    { workspace, selection, prompt, maxOutputTokens: 128 },
     { timeoutMs: NAMING_TIMEOUT_MS, signal }
   )
   const rec = asJsonRecord(raw)

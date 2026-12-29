@@ -11,6 +11,7 @@ import { classifyThrownUsageRequestError } from '../usage-request-failure-kind'
 import { parseUsageRetryAfterMs } from '../usage-retry-after'
 import { isPlainRecord } from '../../../../shared/validation/plain-record'
 import { readMistralVibeCredential, type MistralVibeCredential } from './mistral-vibe-credentials'
+import { ORCA_READS_NO_PROVIDER_USAGE, usageMeterOff } from '../../usage-meters-off'
 
 // Vibe's footer gauge reads this public billing endpoint (vibe/app_server/_billing.py).
 const BUDGET_URL = 'https://api.mistral.ai/v1/billing/budget'
@@ -100,6 +101,10 @@ export async function fetchMistralVibeRateLimits(options?: {
   signal?: AbortSignal
   force?: boolean
 }): Promise<ProviderRateLimits> {
+  // Fork (hub EW1346): Orca reads no Mistral budget; the meter stays off.
+  if (ORCA_READS_NO_PROVIDER_USAGE) {
+    return usageMeterOff('mistral-vibe')
+  }
   const read = await readMistralVibeCredential({
     signal: options?.signal,
     force: options?.force

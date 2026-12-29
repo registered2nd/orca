@@ -30,6 +30,7 @@ import {
   projectAntigravityUsageLimits,
   stdoutShowsModelTurn
 } from './antigravity-usage-response'
+import { ORCA_READS_NO_PROVIDER_USAGE } from '../../usage-meters-off'
 
 import {
   activeInactiveAntigravityHomeNames,
@@ -158,6 +159,10 @@ export async function fetchInactiveAntigravityAccountUsage(
     saveRenewal?: (input: InactiveAntigravityUsageRecordInput) => Promise<void>
   } = {}
 ): Promise<InactiveAntigravityReadResult> {
+  // Fork (hub EW1346): Orca reads no saved agy account's usage.
+  if (ORCA_READS_NO_PROVIDER_USAGE) {
+    return { kind: 'skipped' }
+  }
   if (!supportsInactiveAntigravityUsageOnPlatform(runner.platform) || options.signal?.aborted) {
     return { kind: 'skipped' }
   }

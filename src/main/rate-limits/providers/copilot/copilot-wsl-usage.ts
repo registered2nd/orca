@@ -9,6 +9,7 @@ import { stoppedWslUsageReason } from '../../../wsl/discovery/wsl-stopped-usage-
 import { readCopilotCliUserCache } from './copilot-cli-config'
 import { fetchCopilotRateLimits, resolveCopilotUsage } from './copilot-fetcher'
 import { COPILOT_LOGIN_FIELDS_FUNCTIONS, parseCopilotLoginFields } from './copilot-wsl-login-fields'
+import { ORCA_READS_NO_PROVIDER_USAGE, usageMeterOff } from '../../usage-meters-off'
 
 const CACHE = 'cache'
 const FIELD = 'field:'
@@ -160,6 +161,10 @@ export async function readCopilotUsageForTarget(
   target: RateLimitRuntimeTarget,
   signal: AbortSignal
 ): Promise<ProviderRateLimits | null> {
+  // Fork (hub EW1346): Orca reads no runtime's Copilot usage; the meter stays off.
+  if (ORCA_READS_NO_PROVIDER_USAGE) {
+    return usageMeterOff('copilot')
+  }
   if (target.runtime !== 'wsl') {
     return (await fetchCopilotRateLimits({ signal })).rateLimits
   }
