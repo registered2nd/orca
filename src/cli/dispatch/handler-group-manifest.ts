@@ -1,5 +1,6 @@
 import type { CommandHandler } from './dispatch'
 import { AGENT_HANDLER_GROUPS } from '../agents/agent-handler-groups'
+import { APP_FUNCTIONS_HANDLER_GROUP } from '../app-functions/app-functions-handler-group'
 import { AUTH_HANDLER_GROUP } from '../accounts/auth-handler-group'
 import { BOT_HANDLER_GROUPS } from '../bots/bot-handler-groups'
 import { BROWSER_HANDLER_GROUPS } from '../browser/browser-handler-groups'
@@ -22,6 +23,7 @@ export const HANDLER_GROUPS: readonly HandlerGroup[] = [
   JIRA_HANDLER_GROUP,
   LINEAR_HANDLER_GROUP,
   REFERENCE_HANDLER_GROUP,
+  APP_FUNCTIONS_HANDLER_GROUP,
   {
     name: 'core',
     keys: ['claude-teams', 'open', 'serve', 'status'],
