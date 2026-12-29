@@ -18,6 +18,7 @@ import {
   type BrowserChromeNoteActions
 } from './browser-annotate-tool-button'
 import { MarkupDrawButton } from '../../annotate/markup-tools/MarkupDrawButton'
+import { BrowserChromeAskButton } from './browser-chrome-ask-button'
 
 const BASE_FOLD_STAGES: readonly BrowserChromeFoldStage[] = [
   'annotate',
@@ -55,7 +56,8 @@ export function BrowserChromeToolbar({
   notes,
   shareControl,
   overflowMenu,
-  showTourAnchors = false
+  showTourAnchors = false,
+  showAskButton = false
 }: {
   controls: BrowserNavigationControls
   addressSlot: React.ReactNode
@@ -80,6 +82,8 @@ export function BrowserChromeToolbar({
   overflowMenu: (props: BrowserChromeOverflowMenuProps) => React.ReactNode
   /** Only the browsing pane anchors the contextual tour; a second anchor would steal its steps. */
   showTourAnchors?: boolean
+  /** Only the browsing pane mounts the Ask panel. */
+  showAskButton?: boolean
 }): React.JSX.Element {
   const t = useTranslate()
   const rowRef = useRef<HTMLDivElement>(null)
@@ -149,12 +153,21 @@ export function BrowserChromeToolbar({
       {shareControl}
       {!annotateFolded ? (
         elementTools ? (
-          <BrowserAnnotateToolButton
-            tools={elementTools}
-            markup={markup}
-            notes={notes}
-            showTourAnchors={showTourAnchors}
-          />
+          <>
+            {/* Ask has its own toolbar button, so an Ask pick leaves this one idle. */}
+            <BrowserAnnotateToolButton
+              tools={
+                elementTools.activeIntent === 'ask'
+                  ? { ...elementTools, activeIntent: null }
+                  : elementTools
+              }
+              markup={markup}
+              notes={notes}
+              showTourAnchors={showTourAnchors}
+            />
+            {/* Folds with Annotate; the page's right-click menu still offers Ask. */}
+            {showAskButton ? <BrowserChromeAskButton tools={elementTools} /> : null}
+          </>
         ) : (
           <MarkupDrawButton
             onClick={markup.onToggle}

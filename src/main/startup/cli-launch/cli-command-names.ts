@@ -76,7 +76,9 @@ export const CLI_COMMAND_NAMES = [
   'select-all',
   'serve',
   'set',
+  'settings',
   'sheets',
+  'shortcut',
   'skills',
   'slack',
   'snapshot',
@@ -91,6 +93,7 @@ export const CLI_COMMAND_NAMES = [
   'upload',
   'viewport',
   'vm',
+  'voice',
   'wait',
   'webhooks',
   'worktree'

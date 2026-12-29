@@ -1,5 +1,7 @@
 import { ORCA_BROWSER_CLI_COMMAND_KEYS } from '../../shared/browser/automation/orca-browser-cli-commands'
 import type { HandlerGroup } from '../dispatch/handler-group-manifest'
+import { VOICE_HANDLER_GROUP } from '../speech/voice-handler-group'
+import { PREFERENCES_HANDLER_GROUP } from '../preferences/preferences-handler-group'
 
 // `open-url` opens on the paired client, not in a tab, so it stays a root command.
 function browserCommandKey(key: string): string {
@@ -70,7 +72,10 @@ const GROUPS: readonly HandlerGroup[] = [
     name: 'browser-storage',
     keys: ORCA_BROWSER_CLI_COMMAND_KEYS['browser-storage'],
     load: async () => (await import('./browser-storage.js')).BROWSER_STORAGE_HANDLERS
-  }
+  },
+  // Fork-only: rides this list because handler-group-manifest.ts sits at its line limit.
+  VOICE_HANDLER_GROUP,
+  PREFERENCES_HANDLER_GROUP
 ]
 
 export const BROWSER_HANDLER_GROUPS = GROUPS.map(underBrowserCommand)

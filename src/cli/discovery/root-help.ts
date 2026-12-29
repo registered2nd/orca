@@ -7,6 +7,33 @@ type LabeledRow = RootHelpRow & { label: string; summary: string }
 // Rows for a command family or an alias, which have no spec of their own.
 export const ROOT_HELP_GROUP_ROWS: LabeledRow[] = [
   {
+    label: 'voice speak on|off',
+    section: 'Voice',
+    summary: 'Read finished agent replies aloud, or stop doing so'
+  },
+  {
+    label: 'voice azure-key set|clear',
+    section: 'Voice',
+    order: 1,
+    summary: 'Store or remove the Azure Speech key'
+  },
+  {
+    label: 'voice dictation on|off',
+    section: 'Voice',
+    order: 1,
+    summary: 'Turn voice dictation on or off'
+  },
+  {
+    label: 'settings show|set',
+    section: 'Settings',
+    summary: 'Show or change settings in the running app'
+  },
+  {
+    label: 'shortcut list|set',
+    section: 'Settings',
+    summary: 'List keyboard shortcuts, or rebind one'
+  },
+  {
     label: 'artifacts',
     section: 'Artifacts',
     summary: 'Publish, list, update, and manage shared Orca artifacts'
