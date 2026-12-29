@@ -154,5 +154,44 @@ it('walks for paused-watch polls only while a link uses the list', async () => {
   await resync(true)
   expect(listings).toBe(3)
   await resync(false)
+  expect(listings).toBe(3)
+  showLink()
+  await settle()
   expect(listings).toBe(4)
+})
+
+// Agents add and remove folders all the time; each one used to walk the workspace while any document was open.
+it('walks for changes only when a link uses the list, and then rests between walks', async () => {
+  const { result } = await mount('/repo/docs/a.md')
+  const showLink = (): void => {
+    resolveMarkdownDocLink('a', getMarkdownDocumentIndex(result.current.markdownDocuments))
+  }
+  const addFolder = (): Promise<void> =>
+    watchEvent({ kind: 'create', absolutePath: '/repo/runs/new', isDirectory: true })
+  for (let i = 0; i < 20; i++) {
+    await addFolder()
+  }
+  expect(listings).toBe(1)
+
+  // The first use walks at once, for the change it missed.
+  listFiles = async () => {
+    await new Promise((resolve) => setTimeout(resolve, 2_000))
+    return [...listed]
+  }
+  showLink()
+  await settle()
+  expect(listings).toBe(2)
+  await settle()
+  await settle()
+
+  // A walk took 2 s, so the next one waits 20 s however many changes arrive.
+  showLink()
+  for (let i = 0; i < 15; i++) {
+    await addFolder()
+  }
+  expect(listings).toBe(2)
+  for (let i = 0; i < 8; i++) {
+    await addFolder()
+  }
+  expect(listings).toBe(3)
 })
