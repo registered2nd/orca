@@ -6,6 +6,7 @@ import { BACKGROUND_PROBE_NO_INSTALL_ENV } from '../../../lib/background-probe-n
 import { runWslProcess, type WslResult } from '../../../wsl/execution/wsl-runner'
 import { usageReadError } from '../../service/target-usage-read-error'
 import { stoppedWslUsageReason } from '../../../wsl/discovery/wsl-stopped-usage-read'
+import { ORCA_READS_NO_PROVIDER_USAGE, usageMeterOff } from '../../usage-meters-off'
 import { CURSOR_LOGIN_SKEW_MS } from './grok-auth'
 import { fetchGrokRateLimits } from './grok-fetcher'
 import {
@@ -154,6 +155,10 @@ export async function readGrokUsageForTarget(
   target: RateLimitRuntimeTarget,
   signal: AbortSignal
 ): Promise<ProviderRateLimits | null> {
+  // Fork (hub EW1346): Orca runs no `grok usage` in a distro; the meter stays off.
+  if (ORCA_READS_NO_PROVIDER_USAGE) {
+    return usageMeterOff('grok')
+  }
   if (target.runtime !== 'wsl') {
     return fetchGrokRateLimits({ signal })
   }

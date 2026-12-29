@@ -36,6 +36,7 @@ import {
   consumeCodexResetCreditViaRpc,
   readCodexRateLimitsViaRpc
 } from './codex-rpc-rate-limit-probe'
+import { codexAccountReadsOff, throwIfCodexAccountReadsOff } from './codex-account-reads-off'
 import {
   fetchBackendUsage,
   processEnvWithoutCodexHome,
@@ -111,6 +112,7 @@ export async function consumeCodexRateLimitResetCredit(options: {
   idempotencyKey: string
   networkProxySettings?: CodexUsageProxySettings
 }): Promise<CodexRateLimitResetOutcome> {
+  throwIfCodexAccountReadsOff()
   if (!options.idempotencyKey.trim()) {
     throw new Error('Codex reset idempotency key is required')
   }
@@ -168,8 +170,8 @@ function missingCodexCredentials(options?: CodexRateLimitFetchOptions): Provider
 async function readCodexRateLimits(
   options?: CodexRateLimitFetchOptions
 ): Promise<ProviderRateLimits> {
-  if (options?.signal?.aborted) {
-    return abortedCodexRateLimitResult()
+  if (codexAccountReadsOff() || options?.signal?.aborted) {
+    return codexAccountReadsOff() ?? abortedCodexRateLimitResult()
   }
   const authPresence = await probeCodexAuthPresence(options?.codexHomePath, {
     signal: options?.signal

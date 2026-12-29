@@ -3,19 +3,18 @@ import type {
   ProviderRateLimits,
   RateLimitWindow
 } from '#shared/agent-usage/rate-limits/rate-limit-types'
-import { errorMessage } from '#shared/errors/error-message'
-import { ensureElectronProxyFromEnvironment } from '../../../network/proxy-settings'
 import type { MainHttpFetchInit } from '../../../network/http-client'
 import { abortSignalWithTimeout } from '../../../lib/abort-signal-with-timeout'
 import {
+  ClaudeOAuthNoProxyRouteError,
   ClaudeUsageRequestError,
   createOAuthUsageError,
   OAuthUsageError
 } from './claude-oauth-usage-error'
-import { ClaudeAdmissionHeldError, ClaudeDispatchCancelledError } from './claude-usage-holds'
+import { ClaudeDispatchCancelledError } from './claude-usage-holds'
 import { mapClaudeUsageWindow, type ClaudeUsageWindowInput } from './claude-usage-window'
 import { abortedClaudeRateLimitResult } from './claude-usage-result'
-import { readClaudeSettingsProxy, type ClaudeUsageProxySettings } from './claude-settings-proxy'
+import { readClaudeOAuthProxy, type ClaudeUsageProxySettings } from './claude-settings-proxy'
 import {
   mapClaudeExtraUsage,
   mapClaudeSpendLimitWindow,
@@ -43,12 +42,6 @@ type OAuthUsageResponse = {
   spend?: ClaudeOAuthSpend
   extra_usage?: ClaudeOAuthExtraUsage
   limits?: OAuthUsageLimit[] | null
-}
-
-async function ensureProxyFromEnvironment(): Promise<void> {
-  await ensureElectronProxyFromEnvironment({
-    probeUrl: OAUTH_USAGE_URL
-  }).catch(() => {})
 }
 
 function mapFableWeeklyWindow(data: OAuthUsageResponse): RateLimitWindow | null {
@@ -99,31 +92,9 @@ export type ClaudeUsageAccount = {
   networkProxySettings?: ClaudeUsageProxySettings
 }
 
-const FAILED_PROXY_BACKOFF_MS = 60_000
-const MAX_FAILED_PROXY_ENTRIES = 64
-const failedAccountProxyBackoff = new Map<string, { until: number; message: string }>()
-
-function recordFailedAccountProxy(proxyUrl: string, error: unknown, now: number): void {
-  const message = errorMessage(error)
-  if (
-    !failedAccountProxyBackoff.has(proxyUrl) &&
-    failedAccountProxyBackoff.size >= MAX_FAILED_PROXY_ENTRIES
-  ) {
-    for (const [key, entry] of failedAccountProxyBackoff) {
-      if (entry.until <= now) {
-        failedAccountProxyBackoff.delete(key)
-      }
-    }
-    if (failedAccountProxyBackoff.size >= MAX_FAILED_PROXY_ENTRIES) {
-      const oldest = failedAccountProxyBackoff.keys().next().value
-      if (oldest !== undefined) {
-        failedAccountProxyBackoff.delete(oldest)
-      }
-    }
-  }
-  failedAccountProxyBackoff.set(proxyUrl, { until: now + FAILED_PROXY_BACKOFF_MS, message })
-}
-
+/** Fork (hub EW1276): a login's token leaves only through the proxy Claude Code uses with it.
+ *  Claude would connect directly, the account is a WSL guest's, or the host has no per-request
+ *  proxy: no request. A proxy that refuses fails the read; nothing retries it directly. */
 async function requestClaudeOAuthUsage(
   token: string,
   hooks: ClaudeOAuthRequestHooks | undefined,
@@ -131,13 +102,10 @@ async function requestClaudeOAuthUsage(
   account: ClaudeUsageAccount | undefined
 ): Promise<Response> {
   const client = getRateLimitHttpClient()
-  // Headless client.fetch does not apply app networkProxySettings, so compare only against process.env there.
-  const accountProxy = account
-    ? await readClaudeSettingsProxy(account.configDir, account.networkProxySettings, {
-        appWideAppliesConfiguredProxy:
-          client.appliesConfiguredProxy !== false && Boolean(client.fetchThroughProxy)
-      })
-    : null
+  const proxy =
+    account && client.fetchThroughProxy
+      ? await readClaudeOAuthProxy(account.configDir, account.networkProxySettings, OAUTH_USAGE_URL)
+      : null
   const abortIf = (): void => {
     if (signal?.aborted) {
       throw new DOMException('Request aborted before send', 'AbortError')
@@ -146,38 +114,16 @@ async function requestClaudeOAuthUsage(
   const guard = (dispatch?: () => void) =>
     void (abortIf(), hooks?.checkBeforeSend?.(), dispatch?.())
   const beforeSend = (): void => guard(hooks?.onBeforeDispatch)
-  if (accountProxy?.httpProxyUrl) {
-    abortIf()
-    // Fail closed: a resolved Claude proxy must never leak tokens onto the app-wide route.
-    if (!client.fetchThroughProxy) {
-      throw new Error('Claude configures a proxy that this host cannot enforce for usage checks.')
-    }
-    const proxyKey = `${accountProxy.httpProxyUrl}\0${accountProxy.httpProxyBypassRules}`
-    const failed = failedAccountProxyBackoff.get(proxyKey)
-    if (failed && failed.until > Date.now()) {
-      throw new Error(failed.message)
-    }
-    guard()
-    try {
-      const response = await client.fetchThroughProxy(
-        accountProxy,
-        OAUTH_USAGE_URL,
-        oauthRequestInit(token, signal, beforeSend)
-      )
-      failedAccountProxyBackoff.delete(proxyKey)
-      return response
-    } catch (error) {
-      const skip =
-        error instanceof ClaudeAdmissionHeldError || error instanceof ClaudeDispatchCancelledError
-      if (!skip && !signal?.aborted) {
-        recordFailedAccountProxy(proxyKey, error, Date.now())
-      }
-      throw error
-    }
+  abortIf()
+  if (!proxy || !client.fetchThroughProxy) {
+    throw new ClaudeOAuthNoProxyRouteError()
   }
-  await ensureProxyFromEnvironment()
   guard()
-  return client.fetch(OAUTH_USAGE_URL, oauthRequestInit(token, signal, beforeSend))
+  return client.fetchThroughProxy(
+    proxy,
+    OAUTH_USAGE_URL,
+    oauthRequestInit(token, signal, beforeSend)
+  )
 }
 
 export async function fetchClaudeOAuthUsage(

@@ -1,6 +1,7 @@
 import { spawnManagedProviderProcess } from '../../provider-process/managed-provider-process'
 import { armDeadlineAfterSpawn } from '../../provider-process/provider-child'
 import { withProviderSpawnAbsence } from '../../provider-process/provider-executable-missing'
+import { initializeCodexOneShot } from './codex-terminal-client-info'
 import { withLostProviderOutcome } from '../../provider-process/provider-process-exit-status'
 import { resolveProviderChildEnv } from '../../provider-process/provider-process-launch'
 import { providerStderrDetail } from '../../provider-process/provider-stderr-tail'
@@ -295,10 +296,10 @@ async function runCodexAppServerSessionOnce<T>(
 
   try {
     const session = async (): Promise<T> => {
-      const initializeResult = await requestRpc('initialize', {
-        clientInfo: { name: 'orca_desktop', title: 'Orca', version: '0.0.0' },
-        ...(invocation.experimentalApi ? { capabilities: { experimentalApi: true } } : {})
-      }).finally(() => {
+      const initializeResult = await initializeCodexOneShot(
+        requestRpc,
+        invocation.experimentalApi
+      ).finally(() => {
         clearTimeout(pipeTimer)
         child.stdin.off('error', onStartupPipeError).on('error', failPending)
       })
