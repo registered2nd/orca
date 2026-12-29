@@ -4,6 +4,7 @@ import type {
   AgentModelCatalogServiceDeps
 } from './agent-model-catalog-service-contract'
 import { agentModelCatalogFingerprint } from './agent-model-catalog-fingerprint'
+import { ORCA_LISTS_NO_MODELS_UNASKED } from './agent-model-catalog-unasked-listing-off'
 
 export async function newChatCatalogKey(
   deps: Pick<AgentModelCatalogServiceDeps, 'resolveAccountHome'>,
@@ -42,6 +43,9 @@ export async function prewarmAgentModelCatalog(
   signal: AbortSignal,
   read: AgentModelCatalogService['read']
 ): Promise<void> {
+  if (ORCA_LISTS_NO_MODELS_UNASKED) {
+    return
+  }
   if (signal.aborted) {
     return
   }

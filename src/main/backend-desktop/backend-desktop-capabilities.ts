@@ -35,11 +35,7 @@ import {
 } from '../../shared/backend/desktop-http-contract'
 import { DESKTOP_TELEMETRY_HAS_BROWSER_EXTENSIONS_METHOD } from '#shared/backend/backend-telemetry-ipc-channels'
 import { createDesktopSecretsHost, type DesktopSecretsHost } from '../host/desktop-secrets-host'
-import {
-  beginSavedProxyWaitForBackendRun,
-  relayDesktopHttpFetch,
-  relayTelemetryHttpFetch
-} from '../host/desktop-http-relay'
+import { beginSavedProxyWaitForBackendRun, relayDesktopHttpFetch } from '../host/desktop-http-relay'
 import type {
   BackendConnectionPurpose,
   BackendDocumentRole,
@@ -142,7 +138,7 @@ export function createBackendDesktopCapabilities(
       return relayDesktopHttpFetch(params, signal)
     }
     if (method === DESKTOP_TELEMETRY_HTTP_FETCH_METHOD) {
-      return relayTelemetryHttpFetch(params, signal)
+      throw new Error('Telemetry is disabled in this build.')
     }
     if (method === DESKTOP_TELEMETRY_HAS_BROWSER_EXTENSIONS_METHOD) {
       const { getBrowserExtensionInstallStore } =

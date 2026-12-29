@@ -16,6 +16,7 @@ import {
   isClaudeNonSubscriptionUsage
 } from '../providers/claude/claude-usage-result'
 import { resolveClaudeUsageHomeKey } from '../providers/claude/claude-usage-holds'
+import { ORCA_READS_NO_PROVIDER_USAGE } from '../usage-meters-off'
 import type { ActiveReadings } from './active-readings'
 import type { CredentialChangeWatcher } from './credential-change-fingerprint'
 import { providerDisabledUsageSnapshot } from './disabled-usage-snapshot'
@@ -145,7 +146,8 @@ export class ClaudeUsageAccount {
   }
 
   isOAuthEnabled(): boolean {
-    return this.oauthEnabledResolver?.() ?? true
+    // Fork (hub EW1346): Orca's Claude meter sends no OAuth usage read, whatever the setting says.
+    return !ORCA_READS_NO_PROVIDER_USAGE && (this.oauthEnabledResolver?.() ?? true)
   }
 
   fetchSignal(signal: AbortSignal): AbortSignal {

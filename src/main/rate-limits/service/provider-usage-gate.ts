@@ -12,6 +12,7 @@ import type {
   ProviderUsagePolicyResolver,
   ZcodePlanResolvedConfig
 } from './service-types'
+import { ORCA_READS_NO_PROVIDER_USAGE } from '../usage-meters-off'
 
 export const GATED_PROVIDER_STATE_SLOTS: readonly (readonly [
   GatedUsageProvider,
@@ -96,6 +97,10 @@ export class ProviderUsageGate {
     provider: GatedUsageProvider,
     context: ProviderUsagePolicyContext
   ): ProviderUsagePolicy {
+    // Fork (hub EW1346): every usage meter is off, so no provider is polled or read.
+    if (ORCA_READS_NO_PROVIDER_USAGE) {
+      return 'disabled'
+    }
     if (provider === 'muse' && this.hasDisabledMuseOverride()) {
       return 'disabled'
     }
