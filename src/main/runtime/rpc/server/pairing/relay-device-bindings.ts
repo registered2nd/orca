@@ -1,7 +1,4 @@
-import {
-  isTestRelayRuntimeDevice,
-  runtimeRelayPairingTestSwitchOn
-} from '#shared/remote-runtime/pairing/runtime-relay-endpoint'
+import { isTestRelayRuntimeDevice } from '#shared/remote-runtime/pairing/runtime-relay-endpoint'
 import type { RelayDeviceBinding } from '../../../mobile-cloud-relay/pairing/relay-revoke-outbox'
 import type { HostPairingIdentity } from './host-pairing-identity'
 import type { RelayPairingLink } from './relay-pairing-link'
@@ -37,8 +34,8 @@ export class RelayDeviceBindings {
       this.host.identity.deviceRegistry?.getMobilePairingConnectionMode(deviceId) !== 'local-only'
         ? phone
         : null) ??
-      // Test-only: a paired desktop takes a Relay binding in a dev build (runtime-relay-endpoint.ts).
-      (phone?.scope === 'runtime' && runtimeRelayPairingTestSwitchOn() ? phone : null)
+      // A paired desktop takes one for a Relay pairing link (runtime-relay-endpoint.ts).
+      (phone?.scope === 'runtime' ? phone : null)
     if (!current) {
       return false
     }

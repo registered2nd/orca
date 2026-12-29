@@ -9,7 +9,7 @@ import { OrcaRuntimeRpcServer } from '../../runtime/rpc/server/runtime-rpc'
 import { resolveServePinnedBindHost } from '../serve-launch/serve-pinned-bind-host'
 import { isOrcadSidecarLaunch } from '../../window/activation/foreground-activation-policy'
 import type { MainWindowOpenOptions } from '../../window/main-window/main-window-contracts'
-import { registerLazyMobileHandlers } from '../../ipc/register-lazy-mobile-handlers'
+import { registerMobileAndRuntimeRelayPairingHandlers } from '../../ipc/runtime-relay-pairing-ipc'
 import { prepareRuntimeEnvironmentBrowserPlacement } from '../../runtime/environments/browser-hosting/runtime-environment-browser-placement'
 import { getRuntimeEnvironmentRegistryRoot } from '../../runtime/environments/catalog/runtime-environment-registry-root'
 import { createRuntimeEnvironmentMobileRelayHosts } from '../../runtime/environments/mobile-relay/runtime-environment-mobile-relay-hosts'
@@ -104,7 +104,7 @@ function installRuntimeRpc(
         })
     )
   )
-  registerLazyMobileHandlers(runtimeRpc, serveOptions !== null)
+  registerMobileAndRuntimeRelayPairingHandlers(runtimeRpc, serveOptions !== null)
   return runtimeRpc
 }
 
