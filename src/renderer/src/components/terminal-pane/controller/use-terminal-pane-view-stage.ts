@@ -27,8 +27,8 @@ export function useTerminalPaneViewStage(
     | 'mount'
   >
 ) {
-  const { renameActions, paneMenu } = useTerminalPaneContextActions(groups)
+  const { renameActions, paneMenu, selectionAsk } = useTerminalPaneContextActions(groups)
   const paneActions = useTerminalPaneMobileActions(groups)
   const { appearance, activeView, chatView } = useTerminalPaneProjection({ ...groups, paneMenu })
-  return { renameActions, paneMenu, paneActions, appearance, activeView, chatView }
+  return { renameActions, paneMenu, selectionAsk, paneActions, appearance, activeView, chatView }
 }

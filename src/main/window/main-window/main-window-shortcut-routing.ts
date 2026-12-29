@@ -1,6 +1,7 @@
 import { app } from 'electron'
 import { rendererKeybindings } from '../renderer-focus-mirror'
 import type { BrowserWindow } from 'electron'
+import { handleSpeakRepliesShortcut } from '../../speech/speak-replies-shortcut'
 import {
   ModifierDoubleTapDetector,
   toModifierDoubleTapEvent
@@ -208,6 +209,10 @@ export function installMainWindowShortcutRouting(args: {
       (process.platform === 'darwin' ? !input.control : !input.meta) &&
       (input.code === 'KeyB' || keyTokenFromInput(input, process.platform) === 'K')
     ) {
+      return
+    }
+
+    if (handleSpeakRepliesShortcut(event, input, keybindings, terminalShortcutContext)) {
       return
     }
 
