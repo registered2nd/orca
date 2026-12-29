@@ -14,6 +14,10 @@ import type { MarkdownDocumentListTracking } from './use-markdown-document-list-
 import { MARKDOWN_DOCUMENT_LIST_JOIN_WINDOW_MS } from './markdown-document-list-request'
 
 const DOCUMENT_WATCH_DEBOUNCE_MS = 125
+// A listing walks the whole workspace, ignored folders included: seconds of CPU in a large one, where agents add and
+// remove folders all the time. Automatic listings rest this many times as long as the last one took.
+const LISTING_REST_FACTOR = 10
+const MAX_LISTING_REST_MS = 60_000
 const isNeverListed = (): boolean => false
 
 // Remounted panes must bypass scans older than the latest observed change because unmount cancels their predecessor’s follow-up.
@@ -98,6 +102,8 @@ export function useMarkdownDocumentWatchRefresh({
     let scanWatchdog: ReturnType<typeof setTimeout> | undefined
     let watchdogScale = 1
     let changedDuringScan = false
+    let scanStartedAt = 0
+    let restUntil = 0
     let disposed = false
     const endScan = (scan: number): void => {
       if (activeScan !== scan) {
@@ -105,20 +111,27 @@ export function useMarkdownDocumentWatchRefresh({
       }
       activeScan = null
       clearTimeout(scanWatchdog)
+      const now = performance.now()
+      restUntil = now + Math.min((now - scanStartedAt) * LISTING_REST_FACTOR, MAX_LISTING_REST_MS)
       // Why: one scan at a time — overlapping scans supersede each other and publish nothing.
       if (changedDuringScan && !disposed) {
         scheduleScan()
       }
     }
-    const scheduleScan = (delayMs = DOCUMENT_WATCH_DEBOUNCE_MS): void => {
+    const scheduleScan = (immediately = false): void => {
       // Why: never push an armed scan back; watch batches arrive faster than the debounce under sustained writes.
-      if (timer !== undefined) {
+      if (timer !== undefined && !immediately) {
         return
       }
+      clearTimeout(timer)
+      const delayMs = immediately
+        ? 0
+        : Math.max(DOCUMENT_WATCH_DEBOUNCE_MS, restUntil - performance.now())
       timer = setTimeout(() => {
         timer = undefined
         const scan = ++scanSeq
         activeScan = scan
+        scanStartedAt = performance.now()
         changedDuringScan = false
         // Why: listings have no timeout; a doubling watchdog frees a hung scan yet lets a slow one publish.
         scanWatchdog = setTimeout(() => {
@@ -144,8 +157,8 @@ export function useMarkdownDocumentWatchRefresh({
       latestChangeAt = performance.now()
       latestMembershipChangeAt.set(membershipChangeKey(owner, worktreePath), latestChangeAt)
       // After the timestamps, so a later foreground listing never joins a scan older than this poll.
-      // Main polls every 10 s while a watch is down; walk the folder only for a list something draws on.
-      if (payload.watchStillDown && !isMarkdownDocumentListUsed(shownListRef.current)) {
+      // Walk the folder only for a list something draws on; the first link or suggestion to use it starts the walk.
+      if (!isMarkdownDocumentListUsed(shownListRef.current)) {
         relistOverdueRef.current = true
         return
       }
@@ -164,7 +177,7 @@ export function useMarkdownDocumentWatchRefresh({
         changedDuringScan = true
         return true
       }
-      scheduleScan(0)
+      scheduleScan(true)
       return true
     })
     return () => {
