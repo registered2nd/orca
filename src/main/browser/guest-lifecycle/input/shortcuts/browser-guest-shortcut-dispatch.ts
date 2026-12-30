@@ -195,7 +195,7 @@ export function forwardGuestShortcutInput(
   action: WindowShortcutAction | null,
   keybindings: KeybindingOverrides | undefined
 ): boolean {
-  if (handleSpeakRepliesShortcut(event, input, ctx.getKeybindings?.())) {
+  if (handleSpeakRepliesShortcut(event, input, keybindings)) {
     return true
   }
   const { browserTabId, resolveRenderer } = ctx
