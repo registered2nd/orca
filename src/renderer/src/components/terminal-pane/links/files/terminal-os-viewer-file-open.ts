@@ -1,5 +1,5 @@
-import { hasOsViewerOnlyFileExtension } from '../../../../../../shared/file-preview/binary-file-extensions'
-import { LOCAL_EXECUTION_HOST_ID } from '../../../../../../shared/execution-host/execution-host'
+import { hasOsViewerOnlyFileExtension } from '#shared/file-preview/binary-file-extensions'
+import { LOCAL_EXECUTION_HOST_ID } from '#shared/execution-host/execution-host'
 import { usePluginPanelsStore } from '@/store/plugins/catalog/plugin-contribution-catalog'
 import {
   collectActivePluginCustomEditors,
