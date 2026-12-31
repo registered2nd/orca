@@ -130,7 +130,7 @@ function reuseTerminalTabIdsByPtyIdIndex(
 }
 
 /** Saved layout reverse index (`ptyId -> tabIds`) so parked-tab sync visits only live PTYs. */
-function indexTerminalTabIdsByPtyId(
+export function indexTerminalTabIdsByPtyId(
   terminalLayoutsByTabId: AppState['terminalLayoutsByTabId']
 ): ReadonlyMap<string, readonly string[]> {
   const index = terminalTabIdsByPtyIdIndex
