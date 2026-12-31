@@ -12,6 +12,7 @@ import { isCustomAgentId } from '../source-control/ai/generation/commit-message-
 import type { CommitMessageAiSettings } from '../source-control/ai/generation/commit-message-ai-types'
 import type { SourceControlAiSettings } from '../source-control/ai/settings/source-control-ai-settings-types'
 import type { VoiceSettings } from '../speech/speech-types'
+import { speakRepliesFieldChecks } from './speak-replies-field-checks'
 import type {
   ClaudeManagedAccount,
   CodexManagedAccount
@@ -237,6 +238,7 @@ export const DICTATION_TERM_SPEC = {
 const salvageDictationTerms = salvageArrayOf(salvagePersistedRecord(DICTATION_TERM_SPEC))
 
 export const VOICE_FIELD_CHECKS: { readonly [K in keyof VoiceSettings]-?: ValueCheck } = {
+  ...speakRepliesFieldChecks,
   enabled: isBool,
   sttModel: isStr,
   modelsDir: isStr,
