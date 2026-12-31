@@ -590,8 +590,8 @@
       }
     },
     "app:desktopCoreOwner:getStatus": {
-      "source": null,
-      "params": null,
+      "source": "src/main/ipc/desktop-core-owner-setting-ipc.ts:14",
+      "params": [],
       "preload": {
         "api": "window.api.app.desktopCoreOwner.getStatus",
         "source": "src/preload/api/app-bridge.ts:70",
@@ -600,8 +600,15 @@
       }
     },
     "app:desktopCoreOwner:setEnabled": {
-      "source": null,
-      "params": null,
+      "source": "src/main/ipc/desktop-core-owner-setting-ipc.ts:21",
+      "params": [
+        {
+          "name": "enabled",
+          "type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
       "preload": {
         "api": "window.api.app.desktopCoreOwner.setEnabled",
         "source": "src/preload/api/app-bridge.ts:72",
@@ -1170,6 +1177,46 @@
         "returns": null
       }
     },
+    "backend:awayRead": {
+      "source": "src/main/backend-desktop/backend-away-status.ts:34",
+      "params": [],
+      "preload": {
+        "api": "orcaAwayApi.readSince",
+        "source": "src/preload/api/window-ui/orca-away-bridge.ts:11",
+        "params": [],
+        "returns": null
+      }
+    },
+    "backend:awayRetry": {
+      "source": "src/main/backend-desktop/backend-away-status.ts:35",
+      "params": [],
+      "preload": {
+        "api": "orcaAwayApi.retry",
+        "source": "src/preload/api/window-ui/orca-away-bridge.ts:14",
+        "params": [],
+        "returns": null
+      }
+    },
+    "backgroundWorker:isPaused": {
+      "source": "src/main/host/electron-utility-worker-hosts.ts:188",
+      "params": [],
+      "preload": {
+        "api": "window.api.backgroundWorker.isPaused",
+        "source": "src/preload/api/diagnostics/background-worker-bridge.ts:19",
+        "params": [],
+        "returns": null
+      }
+    },
+    "backgroundWorker:retry": {
+      "source": "src/main/host/electron-utility-worker-hosts.ts:186",
+      "params": [],
+      "preload": {
+        "api": "window.api.backgroundWorker.retry",
+        "source": "src/preload/api/diagnostics/background-worker-bridge.ts:20",
+        "params": [],
+        "returns": null
+      }
+    },
     "bitbucket:connect": {
       "source": "src/main/ipc/source-control/bitbucket.ts:38",
       "params": [
@@ -1371,6 +1418,23 @@
           {
             "name": "args",
             "type": "BrowserCancelGrabArgs",
+            "optional": false,
+            "rest": false
+          }
+        ],
+        "returns": "Promise<boolean>"
+      }
+    },
+    "browser:cancelPasskeyRequest": {
+      "source": null,
+      "params": null,
+      "preload": {
+        "api": "window.api.browser.cancelPasskeyRequest",
+        "source": "src/preload/api/browser/browser-bridge-passkey-requests.ts:24",
+        "params": [
+          {
+            "name": "args",
+            "type": "{ browserPageId: string; requestId?: number; }",
             "optional": false,
             "rest": false
           }
@@ -1682,6 +1746,26 @@
         "returns": "Promise<boolean>"
       }
     },
+    "browser:listPasskeyRequests": {
+      "source": null,
+      "params": null,
+      "preload": {
+        "api": "window.api.browser.listPasskeyRequests",
+        "source": "src/preload/api/browser/browser-bridge-passkey-requests.ts:22",
+        "params": [],
+        "returns": "Promise<BrowserPasskeyRequestChangedEvent[]>"
+      }
+    },
+    "browser:listSignInImportOffers": {
+      "source": null,
+      "params": null,
+      "preload": {
+        "api": "window.api.browser.listSignInImportOffers",
+        "source": "src/preload/api/browser/browser-bridge-sign-in-import.ts:19",
+        "params": [],
+        "returns": null
+      }
+    },
     "browser:navigateGrabSelection": {
       "source": "src/main/ipc/browser/browser-grab-ipc.ts:238",
       "params": [
@@ -1808,6 +1892,54 @@
         "returns": "Promise<boolean>"
       }
     },
+    "browser:remoteHostControlDisallow": {
+      "source": "src/main/ipc/browser/desktop-browser-bridge-host-control.ts:91",
+      "params": [
+        {
+          "name": "targetId",
+          "type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "preload": {
+        "api": "window.api.browser.disallowRemoteHostControl",
+        "source": "src/preload/api/browser/browser-bridge-remote-host-control.ts:25",
+        "params": [
+          {
+            "name": "targetId",
+            "type": "string",
+            "optional": false,
+            "rest": false
+          }
+        ],
+        "returns": "Promise<boolean>"
+      }
+    },
+    "browser:remoteHostControlStop": {
+      "source": "src/main/ipc/browser/desktop-browser-bridge-host-control.ts:86",
+      "params": [
+        {
+          "name": "targetId",
+          "type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "preload": {
+        "api": "window.api.browser.stopRemoteHostControl",
+        "source": "src/preload/api/browser/browser-bridge-remote-host-control.ts:23",
+        "params": [
+          {
+            "name": "targetId",
+            "type": "string",
+            "optional": false,
+            "rest": false
+          }
+        ],
+        "returns": "Promise<void>"
+      }
+    },
     "browser:repairGuestRegistration": {
       "source": null,
       "params": null,
@@ -1874,6 +2006,23 @@
           }
         ],
         "returns": "Promise<BrowserPagePromptResult>"
+      }
+    },
+    "browser:respondSignInImportOffer": {
+      "source": null,
+      "params": null,
+      "preload": {
+        "api": "window.api.browser.respondSignInImportOffer",
+        "source": "src/preload/api/browser/browser-bridge-sign-in-import.ts:21",
+        "params": [
+          {
+            "name": "args",
+            "type": null,
+            "optional": false,
+            "rest": false
+          }
+        ],
+        "returns": null
       }
     },
     "browser:respondWebAuthnAccount": {
@@ -2873,6 +3022,30 @@
         "returns": null
       }
     },
+    "browser:streamedClipboardWrite": {
+      "source": "src/main/browser/guest-lifecycle/prompts/browser-system-dialogs.ts:68",
+      "params": [
+        {
+          "name": "payload",
+          "type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "preload": {
+        "api": "send",
+        "source": "src/preload/browser/clipboard/browser-streamed-clipboard.ts:170",
+        "params": [
+          {
+            "name": "payload",
+            "type": "unknown",
+            "optional": false,
+            "rest": false
+          }
+        ],
+        "returns": "Promise<unknown>"
+      }
+    },
     "browser:unregisterGuest": {
       "source": null,
       "params": null,
@@ -2939,6 +3112,76 @@
           }
         ],
         "returns": "Promise<BrowserPageSiteDisplay | null>"
+      }
+    },
+    "browserExtension:activeTabs": {
+      "source": "src/main/browser/extensions/api-runtime/browser-extension-api-host.ts:97",
+      "params": [],
+      "preload": {
+        "api": "activeTabsSync.subscribe",
+        "source": "src/preload/browser-extension-preload.ts:120",
+        "params": [],
+        "returns": null
+      }
+    },
+    "browserExtension:invoke": {
+      "source": "src/main/browser/extensions/api-runtime/browser-extension-api-host.ts:77",
+      "params": [
+        {
+          "name": "request",
+          "type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "userGesture",
+          "type": "unknown",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "preload": {
+        "api": null,
+        "source": "src/preload/browser-extension-preload.ts:63",
+        "params": [
+          {
+            "name": "request",
+            "type": "unknown",
+            "optional": false,
+            "rest": false
+          }
+        ],
+        "returns": "Promise<BrowserExtensionInvokeReply>"
+      }
+    },
+    "browserExtension:webStore": {
+      "source": "src/main/browser/extensions/browser-extension-startup.ts:248",
+      "params": [
+        {
+          "name": "request",
+          "type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "preload": {
+        "api": "bridge.call",
+        "source": "src/preload/browser/extensions/web-store/browser-extension-web-store-bridge.ts:32",
+        "params": [
+          {
+            "name": "method",
+            "type": null,
+            "optional": false,
+            "rest": false
+          },
+          {
+            "name": "args",
+            "type": null,
+            "optional": false,
+            "rest": false
+          }
+        ],
+        "returns": null
       }
     },
     "browserExtensions:actionContextMenu": {
@@ -5018,6 +5261,90 @@
         "returns": null
       }
     },
+    "docPreview:authorizeDirectory": {
+      "source": "src/main/ipc/doc-preview-grant-ipc.ts:91",
+      "params": [
+        {
+          "name": "grantId",
+          "type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "relativePath",
+          "type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "preload": {
+        "api": "window.api.docPreview.authorizeDirectory",
+        "source": "src/preload/api/document-preview/doc-preview-bridge.ts:21",
+        "params": [
+          {
+            "name": "grantId",
+            "type": "string",
+            "optional": false,
+            "rest": false
+          },
+          {
+            "name": "relativePath",
+            "type": "string",
+            "optional": false,
+            "rest": false
+          }
+        ],
+        "returns": "Promise<boolean>"
+      }
+    },
+    "docPreview:mintGrant": {
+      "source": "src/main/ipc/doc-preview-grant-ipc.ts:55",
+      "params": [
+        {
+          "name": "request",
+          "type": "DocPreviewGrantRequest",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "preload": {
+        "api": "window.api.docPreview.mintGrant",
+        "source": "src/preload/api/document-preview/doc-preview-bridge.ts:17",
+        "params": [
+          {
+            "name": "request",
+            "type": "DocPreviewGrantRequest",
+            "optional": false,
+            "rest": false
+          }
+        ],
+        "returns": "Promise<{ grantId: string; url: string; }>"
+      }
+    },
+    "docPreview:revokeGrant": {
+      "source": "src/main/ipc/doc-preview-grant-ipc.ts:87",
+      "params": [
+        {
+          "name": "grantId",
+          "type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "preload": {
+        "api": "window.api.docPreview.revokeGrant",
+        "source": "src/preload/api/document-preview/doc-preview-bridge.ts:19",
+        "params": [
+          {
+            "name": "grantId",
+            "type": "string",
+            "optional": false,
+            "rest": false
+          }
+        ],
+        "returns": "Promise<boolean>"
+      }
+    },
     "e2e:menuBar": {
       "source": "src/main/ipc/app.ts:87",
       "params": [
@@ -5076,7 +5403,19 @@
           "rest": false
         }
       ],
-      "preload": null
+      "preload": {
+        "api": "window.api.emulator.sendScrcpyKeyboard",
+        "source": "src/preload/api/emulator/emulator-bridge.ts:112",
+        "params": [
+          {
+            "name": "input",
+            "type": "{ deviceId: string; text: string; paste?: boolean; hid?: { usage: number; shift: boolean; }; } | { deviceId: string; key: string; shift: boolean; hid?: { usage: number; shift: boolean; }; }",
+            "optional": false,
+            "rest": false
+          }
+        ],
+        "returns": "Promise<boolean>"
+      }
     },
     "emulator:scrcpyTouch": {
       "source": "src/main/ipc/emulator/emulator-handler-group.ts:45",
@@ -5088,7 +5427,19 @@
           "rest": false
         }
       ],
-      "preload": null
+      "preload": {
+        "api": "window.api.emulator.sendScrcpyTouch",
+        "source": "src/preload/api/emulator/emulator-bridge.ts:103",
+        "params": [
+          {
+            "name": "touch",
+            "type": "{ deviceId: string; type: 'begin' | 'move' | 'end'; x: number; y: number; }",
+            "optional": false,
+            "rest": false
+          }
+        ],
+        "returns": "void"
+      }
     },
     "emulator:videoStreamStart": {
       "source": "src/main/ipc/emulator/emulator-video-stream.ts:42",
@@ -10680,6 +11031,52 @@
         "returns": "Promise<KeybindingFileSnapshot>"
       }
     },
+    "legacyRelayBridge:attach": {
+      "source": "src/main/ssh/legacy-relay/bridge/legacy-relay-bridge-ipc.ts:73",
+      "params": [
+        {
+          "name": "payload",
+          "type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "preload": null
+    },
+    "legacyRelayBridge:close": {
+      "source": "src/main/ssh/legacy-relay/bridge/legacy-relay-bridge-ipc.ts:103",
+      "params": [
+        {
+          "name": "payload",
+          "type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "preload": {
+        "api": "window.api.legacyRelayBridge.close",
+        "source": "src/preload/api/mobile/legacy-relay-bridge-api.ts:41",
+        "params": [
+          {
+            "name": "args",
+            "type": null,
+            "optional": false,
+            "rest": false
+          }
+        ],
+        "returns": null
+      }
+    },
+    "legacyRelayBridge:listPanes": {
+      "source": "src/main/ssh/legacy-relay/bridge/legacy-relay-bridge-ipc.ts:72",
+      "params": [],
+      "preload": {
+        "api": "window.api.legacyRelayBridge.listPanes",
+        "source": "src/preload/api/mobile/legacy-relay-bridge-api.ts:36",
+        "params": [],
+        "returns": null
+      }
+    },
     "linear:addIssueComment": {
       "source": "src/main/ipc/linear/issue-handlers.ts:184",
       "params": [
@@ -11698,7 +12095,19 @@
           "rest": false
         }
       ],
-      "preload": null
+      "preload": {
+        "api": "window.api.nativeChat.getConversationNameFailureOutput",
+        "source": "src/preload/api/native-chat/native-chat-bridge.ts:87",
+        "params": [
+          {
+            "name": "sessionId",
+            "type": "string",
+            "optional": false,
+            "rest": false
+          }
+        ],
+        "returns": "Promise<string | null>"
+      }
     },
     "nativeChat:readSession": {
       "source": "src/main/ipc/native-chat.ts:279",
@@ -11710,7 +12119,43 @@
           "rest": false
         }
       ],
-      "preload": null
+      "preload": {
+        "api": "window.api.nativeChat.readSession",
+        "source": "src/preload/api/native-chat/native-chat-bridge.ts:37",
+        "params": [
+          {
+            "name": "agent",
+            "type": "AgentType",
+            "optional": false,
+            "rest": false
+          },
+          {
+            "name": "sessionId",
+            "type": "string",
+            "optional": false,
+            "rest": false
+          },
+          {
+            "name": "limit",
+            "type": "number",
+            "optional": true,
+            "rest": false
+          },
+          {
+            "name": "transcriptPath",
+            "type": "string",
+            "optional": true,
+            "rest": false
+          },
+          {
+            "name": "options",
+            "type": "NativeChatReadSessionOptions",
+            "optional": true,
+            "rest": false
+          }
+        ],
+        "returns": "Promise<NativeChatReadSessionResult>"
+      }
     },
     "nativeChat:resolveGrokTranscriptPath": {
       "source": "src/main/ipc/native-chat.ts:282",
@@ -11722,7 +12167,19 @@
           "rest": false
         }
       ],
-      "preload": null
+      "preload": {
+        "api": "window.api.nativeChat.resolveGrokTranscriptPath",
+        "source": "src/preload/api/native-chat/native-chat-bridge.ts:46",
+        "params": [
+          {
+            "name": "lookup",
+            "type": "GrokTranscriptLookup",
+            "optional": false,
+            "rest": false
+          }
+        ],
+        "returns": "Promise<string | null>"
+      }
     },
     "notebook:createVenv": {
       "source": "src/main/ipc/notebook.ts:157",
@@ -12875,6 +13332,54 @@
           },
           {
             "name": "options",
+            "type": null,
+            "optional": false,
+            "rest": false
+          }
+        ],
+        "returns": null
+      }
+    },
+    "ownership:tabSpot": {
+      "source": "src/main/window/ownership/window-drop-highlight.ts:349",
+      "params": [
+        {
+          "name": "x",
+          "type": "number",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "y",
+          "type": "number",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "raw",
+          "type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "preload": {
+        "api": "window.api.ownership.tabSpot",
+        "source": "src/preload/api/window-ui/ownership-bridge.ts:54",
+        "params": [
+          {
+            "name": "x",
+            "type": null,
+            "optional": false,
+            "rest": false
+          },
+          {
+            "name": "y",
+            "type": null,
+            "optional": false,
+            "rest": false
+          },
+          {
+            "name": "tab",
             "type": null,
             "optional": false,
             "rest": false
@@ -19332,7 +19837,25 @@
     "speech:cancelDictation": {
       "source": "src/main/ipc/speech.ts:441",
       "params": null,
-      "preload": null
+      "preload": {
+        "api": null,
+        "source": "src/preload/api/speech/speech-bridge.ts:68",
+        "params": [
+          {
+            "name": "sessionId",
+            "type": "string",
+            "optional": false,
+            "rest": false
+          },
+          {
+            "name": "run",
+            "type": "Recording",
+            "optional": false,
+            "rest": false
+          }
+        ],
+        "returns": "void"
+      }
     },
     "speech:cancelDictationCleanup": {
       "source": "src/main/ipc/speech.ts:77",
@@ -19344,7 +19867,19 @@
           "rest": false
         }
       ],
-      "preload": null
+      "preload": {
+        "api": "window.api.speech.cancelDictationCleanup",
+        "source": "src/preload/api/speech/speech-bridge.ts:331",
+        "params": [
+          {
+            "name": "requestId",
+            "type": "string",
+            "optional": false,
+            "rest": false
+          }
+        ],
+        "returns": "Promise<void>"
+      }
     },
     "speech:cancelDownload": {
       "source": "src/main/ipc/speech.ts:153",
@@ -19356,7 +19891,19 @@
           "rest": false
         }
       ],
-      "preload": null
+      "preload": {
+        "api": "window.api.speech.cancelDownload",
+        "source": "src/preload/api/speech/speech-bridge.ts:160",
+        "params": [
+          {
+            "name": "modelId",
+            "type": "string",
+            "optional": false,
+            "rest": false
+          }
+        ],
+        "returns": "Promise<void>"
+      }
     },
     "speech:cleanUpDictation": {
       "source": "src/main/ipc/speech.ts:51",
@@ -19368,17 +19915,51 @@
           "rest": false
         }
       ],
-      "preload": null
+      "preload": {
+        "api": "window.api.speech.cleanUpDictation",
+        "source": "src/preload/api/speech/speech-bridge.ts:329",
+        "params": [
+          {
+            "name": "text",
+            "type": "string",
+            "optional": false,
+            "rest": false
+          },
+          {
+            "name": "context",
+            "type": "DictationContext | undefined",
+            "optional": false,
+            "rest": false
+          },
+          {
+            "name": "requestId",
+            "type": "string",
+            "optional": false,
+            "rest": false
+          }
+        ],
+        "returns": "Promise<DictationCleanupResult>"
+      }
     },
     "speech:clearOpenAiApiKey": {
       "source": "src/main/ipc/speech.ts:106",
       "params": [],
-      "preload": null
+      "preload": {
+        "api": "window.api.speech.clearOpenAiApiKey",
+        "source": "src/preload/api/speech/speech-bridge.ts:150",
+        "params": [],
+        "returns": "Promise<{ configured: boolean; }>"
+      }
     },
     "speech:clearOpenAiCompatibleProvider": {
       "source": "src/main/ipc/speech.ts:125",
       "params": [],
-      "preload": null
+      "preload": {
+        "api": "window.api.speech.clearOpenAiCompatibleProvider",
+        "source": "src/preload/api/speech/speech-bridge.ts:156",
+        "params": [],
+        "returns": "Promise<void>"
+      }
     },
     "speech:deleteModel": {
       "source": "src/main/ipc/speech.ts:157",
@@ -19390,7 +19971,19 @@
           "rest": false
         }
       ],
-      "preload": null
+      "preload": {
+        "api": "window.api.speech.deleteModel",
+        "source": "src/preload/api/speech/speech-bridge.ts:161",
+        "params": [
+          {
+            "name": "modelId",
+            "type": "string",
+            "optional": false,
+            "rest": false
+          }
+        ],
+        "returns": "Promise<void>"
+      }
     },
     "speech:downloadModel": {
       "source": "src/main/ipc/speech.ts:127",
@@ -19402,7 +19995,19 @@
           "rest": false
         }
       ],
-      "preload": null
+      "preload": {
+        "api": "window.api.speech.downloadModel",
+        "source": "src/preload/api/speech/speech-bridge.ts:158",
+        "params": [
+          {
+            "name": "modelId",
+            "type": "string",
+            "optional": false,
+            "rest": false
+          }
+        ],
+        "returns": "Promise<void>"
+      }
     },
     "speech:feedAudio": {
       "source": "src/main/ipc/speech.ts:409",
@@ -19426,7 +20031,31 @@
           "rest": false
         }
       ],
-      "preload": null
+      "preload": {
+        "api": "window.api.speech.feedAudio",
+        "source": "src/preload/api/speech/speech-bridge.ts:298",
+        "params": [
+          {
+            "name": "samples",
+            "type": "Float32Array",
+            "optional": false,
+            "rest": false
+          },
+          {
+            "name": "sampleRate",
+            "type": "number",
+            "optional": false,
+            "rest": false
+          },
+          {
+            "name": "sessionId",
+            "type": null,
+            "optional": true,
+            "rest": false
+          }
+        ],
+        "returns": "Promise<boolean>"
+      }
     },
     "speech:getCatalog": {
       "source": "src/main/ipc/speech.ts:83",
@@ -19438,7 +20067,19 @@
           "rest": false
         }
       ],
-      "preload": null
+      "preload": {
+        "api": "window.api.speech.getCatalog",
+        "source": "src/preload/api/speech/speech-bridge.ts:140",
+        "params": [
+          {
+            "name": "options",
+            "type": "{ recommend?: boolean; }",
+            "optional": true,
+            "rest": false
+          }
+        ],
+        "returns": "Promise<SpeechModelManifest[]>"
+      }
     },
     "speech:getModelStates": {
       "source": "src/main/ipc/speech.ts:93",
@@ -19450,22 +20091,49 @@
           "rest": false
         }
       ],
-      "preload": null
+      "preload": {
+        "api": "window.api.speech.getModelStates",
+        "source": "src/preload/api/speech/speech-bridge.ts:142",
+        "params": [
+          {
+            "name": "request",
+            "type": "string | { setup: string; }",
+            "optional": true,
+            "rest": false
+          }
+        ],
+        "returns": "Promise<SpeechModelState[]>"
+      }
     },
     "speech:getOpenAiApiKeyStatus": {
       "source": "src/main/ipc/speech.ts:98",
       "params": [],
-      "preload": null
+      "preload": {
+        "api": "window.api.speech.getOpenAiApiKeyStatus",
+        "source": "src/preload/api/speech/speech-bridge.ts:146",
+        "params": [],
+        "returns": "Promise<{ configured: boolean; protection: SecretAtRestProtection | null; }>"
+      }
     },
     "speech:getOpenAiCompatibleProvider": {
       "source": "src/main/ipc/speech.ts:110",
       "params": [],
-      "preload": null
+      "preload": {
+        "api": "window.api.speech.getOpenAiCompatibleProvider",
+        "source": "src/preload/api/speech/speech-bridge.ts:152",
+        "params": [],
+        "returns": "Promise<OpenAiCompatibleSpeechProviderSummary | null>"
+      }
     },
     "speech:getSpeakRepliesStatus": {
       "source": "src/main/ipc/speak-replies-ipc.ts:41",
       "params": [],
-      "preload": null
+      "preload": {
+        "api": "window.api.speech.getSpeakRepliesStatus",
+        "source": "src/preload/api/speech/speak-replies-bridge.ts:15",
+        "params": [],
+        "returns": "Promise<SpeakRepliesStatus>"
+      }
     },
     "speech:replaceAudio": {
       "source": "src/main/ipc/speech.ts:184",
@@ -19495,7 +20163,19 @@
           "rest": false
         }
       ],
-      "preload": null
+      "preload": {
+        "api": "window.api.speech.saveOpenAiApiKey",
+        "source": "src/preload/api/speech/speech-bridge.ts:148",
+        "params": [
+          {
+            "name": "apiKey",
+            "type": "string",
+            "optional": false,
+            "rest": false
+          }
+        ],
+        "returns": "Promise<{ configured: boolean; }>"
+      }
     },
     "speech:saveOpenAiCompatibleProvider": {
       "source": "src/main/ipc/speech.ts:120",
@@ -19507,7 +20187,19 @@
           "rest": false
         }
       ],
-      "preload": null
+      "preload": {
+        "api": "window.api.speech.saveOpenAiCompatibleProvider",
+        "source": "src/preload/api/speech/speech-bridge.ts:154",
+        "params": [
+          {
+            "name": "provider",
+            "type": "OpenAiCompatibleSpeechProvider",
+            "optional": false,
+            "rest": false
+          }
+        ],
+        "returns": "Promise<void>"
+      }
     },
     "speech:setAzureSpeechCredentials": {
       "source": "src/main/ipc/speak-replies-ipc.ts:51",
@@ -19525,7 +20217,25 @@
           "rest": false
         }
       ],
-      "preload": null
+      "preload": {
+        "api": "window.api.speech.setAzureSpeechCredentials",
+        "source": "src/preload/api/speech/speak-replies-bridge.ts:19",
+        "params": [
+          {
+            "name": "key",
+            "type": "string | null",
+            "optional": false,
+            "rest": false
+          },
+          {
+            "name": "region",
+            "type": "string",
+            "optional": true,
+            "rest": false
+          }
+        ],
+        "returns": "Promise<SpeakRepliesStatus>"
+      }
     },
     "speech:startDictation": {
       "source": "src/main/ipc/speech.ts:241",
@@ -19549,12 +20259,48 @@
           "rest": false
         }
       ],
-      "preload": null
+      "preload": {
+        "api": "window.api.speech.startDictation",
+        "source": "src/preload/api/speech/speech-bridge.ts:240",
+        "params": [
+          {
+            "name": "modelId",
+            "type": "string",
+            "optional": false,
+            "rest": false
+          },
+          {
+            "name": "context",
+            "type": "DictationContext | undefined",
+            "optional": false,
+            "rest": false
+          },
+          {
+            "name": "sessionId",
+            "type": "string",
+            "optional": false,
+            "rest": false
+          }
+        ],
+        "returns": "Promise<void>"
+      }
     },
     "speech:stopDictation": {
       "source": "src/main/ipc/speech.ts:440",
       "params": null,
-      "preload": null
+      "preload": {
+        "api": "window.api.speech.stopDictation",
+        "source": "src/preload/api/speech/speech-bridge.ts:312",
+        "params": [
+          {
+            "name": "sessionId",
+            "type": null,
+            "optional": true,
+            "rest": false
+          }
+        ],
+        "returns": "Promise<void>"
+      }
     },
     "speech:synthesizeReply": {
       "source": "src/main/ipc/speak-replies-ipc.ts:34",
@@ -19566,7 +20312,19 @@
           "rest": false
         }
       ],
-      "preload": null
+      "preload": {
+        "api": "window.api.speech.synthesizeReply",
+        "source": "src/preload/api/speech/speak-replies-bridge.ts:11",
+        "params": [
+          {
+            "name": "text",
+            "type": "string",
+            "optional": false,
+            "rest": false
+          }
+        ],
+        "returns": "Promise<SpeakSynthesisResult>"
+      }
     },
     "speech:turnReplyText": {
       "source": "src/main/ipc/speak-replies-ipc.ts:43",
@@ -19578,7 +20336,19 @@
           "rest": false
         }
       ],
-      "preload": null
+      "preload": {
+        "api": "window.api.speech.turnReplyText",
+        "source": "src/preload/api/speech/speak-replies-bridge.ts:13",
+        "params": [
+          {
+            "name": "transcriptPath",
+            "type": "string",
+            "optional": false,
+            "rest": false
+          }
+        ],
+        "returns": "Promise<string | null>"
+      }
     },
     "speech:updateSpeakReplies": {
       "source": "src/main/ipc/speak-replies-ipc.ts:47",
@@ -19590,7 +20360,19 @@
           "rest": false
         }
       ],
-      "preload": null
+      "preload": {
+        "api": "window.api.speech.updateSpeakReplies",
+        "source": "src/preload/api/speech/speak-replies-bridge.ts:17",
+        "params": [
+          {
+            "name": "update",
+            "type": "SpeakRepliesUpdate",
+            "optional": false,
+            "rest": false
+          }
+        ],
+        "returns": "Promise<SpeakRepliesStatus>"
+      }
     },
     "ssh:addPortForward": {
       "source": null,
@@ -21981,6 +22763,30 @@
           }
         ],
         "returns": null
+      }
+    },
+    "wsl:confirmUnregisteredDistro": {
+      "source": "src/main/ipc/wsl/wsl-distro-unregistered-handler.ts:10",
+      "params": [
+        {
+          "name": "distro",
+          "type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "preload": {
+        "api": "window.api.wsl.confirmUnregisteredDistro",
+        "source": "src/preload/api/wsl/wsl-bridge.ts:7",
+        "params": [
+          {
+            "name": "distro",
+            "type": "string",
+            "optional": false,
+            "rest": false
+          }
+        ],
+        "returns": "Promise<boolean>"
       }
     },
     "wsl:resolveDriveMountPaths": {
