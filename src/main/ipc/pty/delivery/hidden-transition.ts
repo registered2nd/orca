@@ -76,7 +76,8 @@ export function revealHiddenRendererPty(
   session: PtyIpcSession,
   id: string,
   caller: string,
-  sentEpisode?: number
+  sentEpisode?: number,
+  outputSeq?: number
 ): number | undefined {
   const transition = session.transitionHiddenRendererPtyDeliveryState(id, false)
   if (transition.policyChanged) {
@@ -87,7 +88,7 @@ export function revealHiddenRendererPty(
   if (!transition.droppedWhileHidden || transition.hiddenDropEpisode === sentEpisode) {
     return undefined
   }
-  const markerSeq = session.runtime?.parts.output.getPtyOutputSequence(id)
+  const markerSeq = outputSeq ?? session.runtime?.parts.output.getPtyOutputSequence(id)
   // The latch stays until the painted ACK either way; a tail the renderer cannot continue falls back to its snapshot.
   const sent = sendModelRestoreNeededMarker(
     session,

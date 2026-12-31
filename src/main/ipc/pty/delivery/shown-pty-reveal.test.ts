@@ -1,17 +1,17 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { PtyRendererDelivery } from '../../../runtime/terminal/pty/pty-host-bindings'
 import { createPtyIpcSession, type PtyIpcSession } from '../session'
-import { mainDeliveryBreadcrumbs } from './debug'
+import { mainDeliveryBreadcrumbs } from '../../../pty/delivery/debug'
 import {
   _resetHiddenRendererPtyDeliveryGateForTest,
   isHiddenRendererPty,
   markHiddenRendererPty
-} from './pty-hidden-delivery-gate'
+} from '../../../pty/delivery/pty-hidden-delivery-gate'
 import {
   activeRendererPtys,
   rendererVisibilityKnownPtys,
   visibleRendererPtys
-} from './visibility-state'
+} from '../../../pty/delivery/visibility-state'
 import { wirePtyIpcSession } from './wire-session'
 
 const PTY_ID = 'repo::/worktree@@shown001'
