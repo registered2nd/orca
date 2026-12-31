@@ -71,10 +71,13 @@ function unwrap(node) {
 }
 
 function resolveModule(fromFile, specifier) {
-  if (!specifier.startsWith('.')) {
+  const shared = specifier.startsWith('#shared/')
+  if (!shared && !specifier.startsWith('.')) {
     return null
   }
-  const base = path.resolve(path.dirname(fromFile), specifier.replace(/\.js$/, ''))
+  const base = shared
+    ? path.resolve(REPO_ROOT, 'src', specifier.slice(1).replace(/\.js$/, ''))
+    : path.resolve(path.dirname(fromFile), specifier.replace(/\.js$/, ''))
   for (const candidate of [`${base}.ts`, path.join(base, 'index.ts')]) {
     if (existsSync(candidate)) {
       return candidate
@@ -305,7 +308,9 @@ function collectPreloadBindings() {
   for (const file of files) {
     const sf = parse(file)
     visit(sf, (node) => {
-      if (!isCallTo(node, 'ipcRenderer', ['invoke']) || node.arguments.length < 1) {
+      const invokes =
+        isCallTo(node, 'ipcRenderer', ['invoke']) || isCallTo(node, 'coreIpc', ['invoke'])
+      if (!invokes || node.arguments.length < 1) {
         return
       }
       const channel = resolveString(node.arguments[0], sf)
