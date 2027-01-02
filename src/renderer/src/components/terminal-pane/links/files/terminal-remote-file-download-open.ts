@@ -106,7 +106,8 @@ export async function downloadAndOpenRemoteTerminalFile(
       download?.destinationPath ?? filePath,
       LOCAL_EXECUTION_HOST_ID
     )
-    if (!opened && isCurrent()) {
+    // Why: null means the OS opener has not answered yet; the file may still open.
+    if (opened === false && isCurrent()) {
       // Why: the downloaded copy stays where the user saved it, so say where when no app took it.
       toast.error(
         download

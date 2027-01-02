@@ -1,5 +1,6 @@
 import { hasOsViewerOnlyFileExtension } from '#shared/file-preview/binary-file-extensions'
 import { LOCAL_EXECUTION_HOST_ID } from '#shared/execution-host/execution-host'
+import type { ShellOpenFilePathResult } from '#shared/shell/opening/shell-open-types'
 import { usePluginPanelsStore } from '@/store/plugins/catalog/plugin-contribution-catalog'
 import {
   collectActivePluginCustomEditors,
@@ -45,7 +46,7 @@ export function openLocalFileInOsApp(
   line: number | null,
   column: number | null,
   htmlHash: string | undefined
-): Promise<boolean> {
+): Promise<ShellOpenFilePathResult> {
   const location = line === null ? undefined : { line, column: column ?? undefined }
   return window.api.shell.openFilePath(filePath, LOCAL_EXECUTION_HOST_ID, location, htmlHash)
 }
